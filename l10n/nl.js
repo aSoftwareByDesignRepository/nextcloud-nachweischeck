@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "Overdracht vastgelegd.",
 	"Carryovers" : "Overdrachten",
 	"Cash" : "Liquide middelen",
-	"Check Partner" : "Controleer partner",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "Voorbeeld controleren",
 	"Choose a CSV file or paste its contents." : "Kies een CSV-bestand of plak de inhoud.",
 	"Choose a passphrase of at least 12 characters." : "Kies een wachtwoordzin van minstens 12 tekens.",

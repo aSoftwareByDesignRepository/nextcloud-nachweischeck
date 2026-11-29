@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "Mittelübertrag erfasst.",
 	"Carryovers" : "Mittelüberträge",
 	"Cash" : "Liquide Mittel",
-	"Check Partner" : "Partner-Check",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "Vorschau prüfen",
 	"Choose a CSV file or paste its contents." : "CSV-Datei wählen oder Inhalt einfügen.",
 	"Choose a passphrase of at least 12 characters." : "Eine Passphrase mit mindestens 12 Zeichen wählen.",

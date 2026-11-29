@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "Report enregistré.",
 	"Carryovers" : "Reports",
 	"Cash" : "Trésorerie",
-	"Check Partner" : "Vérifier le partenaire",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "Vérifier l'aperçu",
 	"Choose a CSV file or paste its contents." : "Choisissez un fichier CSV ou collez son contenu.",
 	"Choose a passphrase of at least 12 characters." : "Choisissez une phrase secrète d’au moins 12 caractères.",

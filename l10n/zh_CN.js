@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "结转已记录。",
 	"Carryovers" : "结转",
 	"Cash" : "现金",
-	"Check Partner" : "Check 合作伙伴",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "检查预览",
 	"Choose a CSV file or paste its contents." : "选择 CSV 文件或粘贴其内容。",
 	"Choose a passphrase of at least 12 characters." : "请选择至少 12 个字符的密码短语。",

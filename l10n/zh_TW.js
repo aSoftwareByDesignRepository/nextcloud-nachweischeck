@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "結轉已記錄。",
 	"Carryovers" : "結轉",
 	"Cash" : "現金",
-	"Check Partner" : "Check 合作夥伴",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "檢查預覽",
 	"Choose a CSV file or paste its contents." : "選擇 CSV 檔案或貼上其內容。",
 	"Choose a passphrase of at least 12 characters." : "請選擇至少 12 個字元的密碼短語。",

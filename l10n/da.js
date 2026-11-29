@@ -136,7 +136,7 @@ OC.L10N.register(
 	"Carryover recorded." : "Overførsel registreret.",
 	"Carryovers" : "Overførsler",
 	"Cash" : "Likvide midler",
-	"Check Partner" : "Tjek Partner",
+	"Check Partner" : "Check Partner",
 	"Check preview" : "Kontrollér forhåndsvisning",
 	"Choose a CSV file or paste its contents." : "Vælg en CSV-fil eller indsæt indholdet.",
 	"Choose a passphrase of at least 12 characters." : "Vælg en adgangssætning på mindst 12 tegn.",
