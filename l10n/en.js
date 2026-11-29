@@ -895,6 +895,7 @@ OC.L10N.register(
 	"—" : "—",
 	"— choose —" : "— choose —",
 	"— none —" : "— none —",
-	"…or paste CSV" : "…or paste CSV"
+	"…or paste CSV" : "…or paste CSV",
+	"Token revoked." : "Token revoked."
 	}
 );

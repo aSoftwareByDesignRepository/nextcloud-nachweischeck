@@ -141,18 +141,7 @@ class UpgradeBackupService
 				$this->rotateSnapshots($rotationExcludeIds);
 			}
 		} catch (\Throwable $e) {
-			try {
-				$this->deleteSnapshotFolderIfExists($id);
-			} catch (\Throwable $cleanup) {
-				// Best-effort rollback: a partial snapshot that cannot be
-				// removed (e.g. foreign-owned appdata) must not mask the
-				// original failure.
-				$this->logger->warning('NachweisCheck: failed to remove partial upgrade backup snapshot', [
-					'app' => UpgradeBackupCatalog::APP_ID,
-					'snapshot' => $id,
-					'exception' => $cleanup,
-				]);
-			}
+			$this->deleteSnapshotFolderIfExists($id);
 			if ($e instanceof UpgradeBackupException) {
 				throw $e;
 			}
@@ -422,11 +411,17 @@ class UpgradeBackupService
 	private function deleteSnapshotFolderIfExists(string $snapshotId): void
 	{
 		try {
-			$snapshot = $this->getSnapshotFolder($snapshotId);
+			$folder = $this->getSnapshotFolder($snapshotId);
 		} catch (\Throwable) {
 			return;
 		}
-		$snapshot->delete();
+		try {
+			$folder->delete();
+		} catch (\Throwable $e) {
+			// best-effort: called from rollback paths — a leaked partial
+			// snapshot folder is preferable to masking the original failure.
+			$this->logger->warning('Failed to delete leftover upgrade backup snapshot folder.', ['exception' => $e]);
+		}
 	}
 
 	/**
@@ -632,9 +627,7 @@ class UpgradeBackupService
 		} catch (NotFoundException) {
 			$existing = null;
 		}
-		if ($existing !== null) {
-			$existing->delete();
-		}
+		$existing?->delete();
 
 		try {
 			$source = $snapshotFolder->get($folderName);
@@ -861,17 +854,7 @@ class UpgradeBackupService
 			if ($id === '' || isset($exclude[$id])) {
 				continue;
 			}
-			try {
-				$this->deleteSnapshotFolderIfExists($id);
-			} catch (\Throwable $e) {
-				// Retention is best-effort: one unreadable/foreign-owned
-				// snapshot must not abort the sweep or the caller's backup.
-				$this->logger->warning('NachweisCheck: failed to rotate upgrade backup snapshot', [
-					'app' => UpgradeBackupCatalog::APP_ID,
-					'snapshot' => $id,
-					'exception' => $e,
-				]);
-			}
+			$this->deleteSnapshotFolderIfExists($id);
 		}
 	}
 
@@ -942,15 +925,7 @@ class UpgradeBackupService
 					'folder' => $snapshotId,
 					'exception' => $e,
 				]);
-				try {
-					$this->deleteSnapshotFolderIfExists($snapshotId);
-				} catch (\Throwable $deleteFailure) {
-					$this->logger->warning('NachweisCheck: corrupt upgrade backup folder could not be removed', [
-						'app' => UpgradeBackupCatalog::APP_ID,
-						'folder' => $snapshotId,
-						'exception' => $deleteFailure,
-					]);
-				}
+				$this->deleteSnapshotFolderIfExists($snapshotId);
 			}
 		}
 	}

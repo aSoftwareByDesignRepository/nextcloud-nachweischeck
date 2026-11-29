@@ -924,7 +924,8 @@
 		"—": "—",
 		"— choose —": "— choose —",
 		"— none —": "— none —",
-		"…or paste CSV": "…or paste CSV"
+		"…or paste CSV": "…or paste CSV",
+		"Token revoked.": "Token revoked."
 	},
 	"pluralForm": "nplurals=2; plural=(n != 1);"
 }
