@@ -895,6 +895,22 @@ OC.L10N.register(
 	"Pending events are dropped — your AI can register a new endpoint any time." : "Ожидающие события удаляются — ваш ИИ может зарегистрировать новую конечную точку в любое время.",
 	"Stop notifications to" : "Остановить уведомления для",
 	"Test" : "Тест",
-	"Test notification queued — check your endpoint." : "Тестовое уведомление поставлено в очередь — проверьте вашу конечную точку."
+	"Test notification queued — check your endpoint." : "Тестовое уведомление поставлено в очередь — проверьте вашу конечную точку.",
+	"AI clients using it stop working within a minute." : "ИИ-клиенты, использующие его, перестанут работать в течение минуты.",
+	"Action failed." : "Действие не удалось.",
+	"Check the label." : "Проверьте название.",
+	"Config copied." : "Конфигурация скопирована.",
+	"Copy failed — select the text and copy it manually." : "Не удалось скопировать — выделите текст и скопируйте его вручную.",
+	"Could not create the token." : "Не удалось создать токен.",
+	"Could not save." : "Не удалось сохранить.",
+	"Enter a label." : "Введите название.",
+	"Only administrators can connect AI assistants." : "Только администраторы могут подключать ИИ-ассистентов.",
+	"Pick at least one permission." : "Выберите хотя бы одно разрешение.",
+	"The old token stops working within a minute — you will get a new one." : "Старый токен перестанет работать в течение минуты — вы получите новый.",
+	"This app exposes no individual permissions." : "Это приложение не предоставляет отдельных разрешений.",
+	"Token copied." : "Токен скопирован.",
+	"Token created." : "Токен создан.",
+	"Users can now create their own AI tokens." : "Теперь пользователи могут создавать собственные ИИ-токены.",
+	"Token revoked." : "Токен отозван."
 	}
 );
