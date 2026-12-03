@@ -1,7 +1,9 @@
 (function () {
 	'use strict';
 
-	var DURATIONS = { success: 4000, warn: 5000, error: 7000 };
+	// Errors persist until dismissed (design-system §3.10/§13.3): long
+	// business-rule explanations are unreadable inside a fixed timer.
+	var DURATIONS = { success: 4000, warn: 5000, error: 0 };
 
 	function live(id, text) {
 		var el = document.getElementById(id);
@@ -19,6 +21,18 @@
 			document.body.appendChild(c);
 		}
 		return c;
+	}
+
+
+	function armDismiss(el, kind) {
+		if (!DURATIONS[kind]) {
+			return;
+		}
+		el._nwDismissTimer = window.setTimeout(function () {
+			if (el.parentNode) {
+				el.parentNode.removeChild(el);
+			}
+		}, DURATIONS[kind]);
 	}
 
 	/**
@@ -42,11 +56,7 @@
 				if (prev._nwDismissTimer) {
 					window.clearTimeout(prev._nwDismissTimer);
 				}
-				prev._nwDismissTimer = window.setTimeout(function () {
-					if (prev.parentNode) {
-						prev.parentNode.removeChild(prev);
-					}
-				}, DURATIONS[kind]);
+				armDismiss(prev, kind);
 				return;
 			}
 		}
@@ -86,11 +96,7 @@
 		}
 		toast.appendChild(close);
 		container.appendChild(toast);
-		toast._nwDismissTimer = window.setTimeout(function () {
-			if (toast.parentNode) {
-				toast.parentNode.removeChild(toast);
-			}
-		}, DURATIONS[kind]);
+		armDismiss(toast, kind);
 	}
 
 	window.NWToasts = {
