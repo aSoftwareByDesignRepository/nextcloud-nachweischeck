@@ -3225,6 +3225,22 @@
 			var kind = blk[0];
 			var fileIn = inputEl('csv_file', { type: 'file' });
 			fileIn.setAttribute('accept', '.csv,text/csv');
+			// DESIGN-SYSTEM file-upload recipe — clipped input + pick row.
+			fileIn.className = 'nw-file-pick__input';
+			fileIn.tabIndex = -1;
+			var fileTrigger = el('button', {
+				type: 'button', 'class': 'nw-btn nw-btn--secondary',
+				'data-file-drop-trigger': '', text: t('Choose file')
+			});
+			var filePick = el('span', { 'class': 'nw-file-pick', 'data-file-drop': '' }, [
+				fileTrigger,
+				el('span', {
+					'class': 'nw-file-pick__name', 'data-file-drop-name': '',
+					role: 'status', 'aria-live': 'polite', text: t('No file chosen')
+				}),
+				fileIn
+			]);
+			if (window.CheckFileDrop) { window.CheckFileDrop.attach(filePick); }
 			var presetSel = selectEl('preset', presets, 'generic');
 			var paste = textareaEl('csv', { rows: '8', placeholder: 'date,ap_code,minutes,note\n2026-01-15,AP1,90,Setup' });
 			var result = el('div', { 'aria-live': 'polite' });
@@ -3269,7 +3285,7 @@
 			host.appendChild(card(blk[1], { children: [
 				el('p', { class: 'nw-muted', text: blk[2] }),
 				fieldEl(t('Preset'), presetSel),
-				fieldEl(t('CSV file'), fileIn),
+				fieldEl(t('CSV file'), { node: filePick, focusEl: fileTrigger }),
 				fieldEl(t('…or paste CSV'), paste),
 				el('div', { class: 'nw-btn-row' }, [submit]),
 				result

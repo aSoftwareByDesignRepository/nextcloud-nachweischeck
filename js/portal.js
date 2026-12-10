@@ -352,11 +352,18 @@
 			}
 			docList.appendChild(el('li', {}, children));
 		});
-		var fileInput = el('input', { id: 'nw-portal-file', name: 'file', type: 'file', required: 'required', accept: '.pdf,.jpg,.jpeg,.png,.zip', 'class': 'nw-portal__input' });
+		var fileInput = el('input', { id: 'nw-portal-file', name: 'file', type: 'file', required: 'required', accept: '.pdf,.jpg,.jpeg,.png,.zip', 'class': 'nw-file-pick__input', tabindex: '-1' });
+		var fileTrigger = el('button', { 'class': 'nw-btn', type: 'button', 'data-file-drop-trigger': '', 'aria-labelledby': 'nw-portal-file-label', text: t('Choose file') });
+		var filePick = el('span', { 'class': 'nw-file-pick', 'data-file-drop': '' }, [
+			fileTrigger,
+			el('span', { 'class': 'nw-file-pick__name', 'data-file-drop-name': '', role: 'status', 'aria-live': 'polite', text: t('No file chosen') }),
+			fileInput,
+		]);
+		if (window.CheckFileDrop) { window.CheckFileDrop.attach(filePick); }
 		var labelInput = el('input', { id: 'nw-portal-doclabel', name: 'label', type: 'text', maxlength: '200', 'class': 'nw-portal__input', placeholder: t('Label (optional)') });
 		var docForm = el('form', { class: 'nw-portal__form' }, [
-			el('label', { for: 'nw-portal-file', text: t('Document (PDF, JPG, PNG or ZIP, max 20 MB)') }),
-			fileInput,
+			el('label', { for: 'nw-portal-file', id: 'nw-portal-file-label', text: t('Document (PDF, JPG, PNG or ZIP, max 20 MB)') }),
+			filePick,
 			labelInput,
 			el('button', { class: 'nw-btn nw-btn--primary nw-portal__wide', type: 'submit', text: t('Upload') }),
 		]);

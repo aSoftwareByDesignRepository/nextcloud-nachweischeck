@@ -68,6 +68,10 @@ final class AssetRegistrar
 	{
 		self::registerStyles();
 		self::registerScripts();
+		if ($pageScript === 'workspace' && is_file(__DIR__ . '/../../css/common/file-drop.css')) {
+			Util::addStyle(Application::APP_ID, 'common/file-drop');
+			Util::addScript(Application::APP_ID, 'common/file-drop');
+		}
 		if ($pageScript !== '') {
 			Util::addScript(Application::APP_ID, 'pages/' . $pageScript);
 		}
