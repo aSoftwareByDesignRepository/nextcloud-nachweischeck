@@ -21,7 +21,6 @@ use OCP\AppFramework\Http\Attribute\NoCSRFRequired;
 use OCP\AppFramework\Http\Attribute\PublicPage;
 use OCP\AppFramework\Http\Template\PublicTemplateResponse;
 use OCP\IRequest;
-use OCP\Util;
 
 class PortalPageController extends Controller
 {
@@ -48,8 +47,9 @@ class PortalPageController extends Controller
 
 	private function render(string $token): PublicTemplateResponse
 	{
-		Util::addScript(Application::APP_ID, 'portal');
-		Util::addStyle(Application::APP_ID, 'portal');
+		// Assets are registered by templates/portal.php at render time —
+		// keeping this method container-free makes the regression test for
+		// the arg#4 'guest' TypeError constructible host-side.
 		// PublicTemplateResponse arg#4 is $status (int); renderAs is fixed
 		// to 'public' internally — passing 'guest' there fatals (live-caught).
 		return new PublicTemplateResponse(Application::APP_ID, 'portal', ['token' => $token]);

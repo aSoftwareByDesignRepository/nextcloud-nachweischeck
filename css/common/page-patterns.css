@@ -40,6 +40,16 @@
 #app-content.nw-app .nw-page-stack > *:not(:modal) {
 	margin: 0;
 }
+/* Same reset at the card rule's own specificity: shell-chrome carries
+   #content.app-nachweischeck #app-content .nw-card { margin-top } (two IDs),
+   which outranks the single-ID universal reset above — cards stacked
+   directly in a page-stack then double-space (row-gap + margin-top,
+   atlas-rendered-surface card-sibling-margin, dashboard 2026-12-10). */
+#content.app-nachweischeck #app-content .nw-page-stack > .nw-card,
+#content.app-nachweischeck #app-content .nw-page-stack > .nw-section,
+#content.app-nachweischeck #app-content .nw-page-stack > .nw-filter-panel {
+	margin-top: 0;
+}
 
 /* ── Two-column page grid (admin stats, side-by-side cards) ─── */
 /* Mobile-first: single column; ≥769px restores 2-col desktop grid */

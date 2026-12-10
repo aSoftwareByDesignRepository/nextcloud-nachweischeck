@@ -350,8 +350,9 @@ test.describe('ATLAS_DELTA_CRAFT', () => {
 
 	test('Grant auditor dialog: Readable-sections fieldset styled in top layer', async () => {
 		await goto(page, `/?project=${pid}&view=team`);
-		// Page actions: Add member (primary), Grant auditor access (secondary).
-		const grant = page.locator('#nw-page-actions button').nth(1);
+		// Page actions change when features land (Add partner arrived between
+		// Add member and Grant auditor access) — never index the action bar.
+		const grant = page.locator('#nw-page-actions button').filter({ hasText: /Grant auditor access|Prüfer-Zugang erteilen/ }).first();
 		await expect(grant).toBeAttached({ timeout: 15_000 });
 		await grant.click();
 		const dlg = page.locator(DIALOG);

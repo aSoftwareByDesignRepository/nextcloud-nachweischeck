@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace OCA\NachweisCheck\Tests\Unit;
 
+use OCA\NachweisCheck\Exception\ConflictException;
 use OCA\NachweisCheck\Service\ConcurrencyGuard;
 use OCP\Lock\ILockingProvider;
+use OCP\Lock\LockedException;
 use Test\TestCase;
 
 class ConcurrencyGuardTest extends TestCase
@@ -79,6 +81,26 @@ class ConcurrencyGuardTest extends TestCase
 		} catch (\RuntimeException) {
 		}
 		$this->assertSame('ok', $guard->run('k1', fn(): string => 'ok'));
+	}
+
+	public function testLockContentionSurfacesAsConflictNot500(): void
+	{
+		[$guard, $lp] = $this->guard();
+		// acquireLock timing out under contention must become a retryable
+		// 409 domain error — never an unhandled INTERNAL (Atlas ARCH-01).
+		$lp->expects($this->once())->method('acquireLock')
+			->willThrowException(new LockedException('k1 is locked'));
+		try {
+			$guard->run('k1', fn() => 1);
+			$this->fail('expected ConflictException');
+		} catch (ConflictException $e) {
+			$this->assertSame('CONCURRENT_MODIFICATION', $e->getErrorCode());
+			$this->assertSame(409, $e->getHttpStatus());
+		}
+		// A follow-up call must acquire cleanly — state is not poisoned.
+		$lp2 = $this->createMock(ILockingProvider::class);
+		$guard2 = new ConcurrencyGuard($lp2);
+		$this->assertSame('ok', $guard2->run('k1', fn(): string => 'ok'));
 	}
 
 	public function testKeyBuilders(): void

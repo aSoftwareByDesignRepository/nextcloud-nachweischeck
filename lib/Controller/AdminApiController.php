@@ -116,7 +116,16 @@ class AdminApiController extends NwApiController
 		$m->setDisplayName($target->getDisplayName());
 		$m->setMailRemind(true);
 		$m->setCreatedAt(new \DateTime());
-		$m = $this->memberMapper->insert($m);
+		try {
+			$m = $this->memberMapper->insert($m);
+		} catch (\OCP\DB\Exception $e) {
+			// The findByProjectAndUid pre-check raced with a parallel add —
+			// nw_pmember_uidx caught it; surface the same domain error.
+			if ($e->getReason() === \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				throw new ValidationException(['uid' => 'Already a member.']);
+			}
+			throw $e;
+		}
 		$this->audit->record($projectId, 'project_member', $m->getId(), 'add', $actor, null, [
 			'uid' => $uid, 'role' => $role,
 		]);

@@ -2,7 +2,7 @@
 
 declare(strict_types=1);
 
-namespace OCA\NachweisCheck\Tests\Unit\Controller;
+namespace OCA\NachweisCheck\Tests\Integration\Controller;
 
 use OCA\NachweisCheck\Controller\PortalPageController;
 use OCP\AppFramework\Http;
@@ -14,6 +14,8 @@ use Test\TestCase;
  * $status (int) — the portal shell passed 'guest' there and every
  * /portal page 500'd with a TypeError. Constructing the response must
  * succeed and carry HTTP 200 for both shell routes.
+ * Integration suite only: the response constructor itself calls
+ * Util::addScript + Server::get — needs the real NC container.
  */
 class PortalPageControllerTest extends TestCase
 {

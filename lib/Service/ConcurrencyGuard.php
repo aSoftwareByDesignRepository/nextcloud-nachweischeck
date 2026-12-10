@@ -20,7 +20,9 @@ declare(strict_types=1);
 
 namespace OCA\NachweisCheck\Service;
 
+use OCA\NachweisCheck\Exception\ConflictException;
 use OCP\Lock\ILockingProvider;
+use OCP\Lock\LockedException;
 
 class ConcurrencyGuard
 {
@@ -51,7 +53,13 @@ class ConcurrencyGuard
 				$this->held[$key]--;
 			}
 		}
-		$this->locking->acquireLock($key, ILockingProvider::LOCK_EXCLUSIVE, 'nachweischeck');
+		try {
+			$this->locking->acquireLock($key, ILockingProvider::LOCK_EXCLUSIVE, 'nachweischeck');
+		} catch (LockedException $e) {
+			// Contention outlasted the provider's wait window. 409 tells the
+			// client to reload and retry — never a raw 500 for a retryable race.
+			throw new ConflictException('CONCURRENT_MODIFICATION', 'Another change is in progress. Reload and retry.');
+		}
 		$this->held[$key] = 1;
 		try {
 			return $fn();

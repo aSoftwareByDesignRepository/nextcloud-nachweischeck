@@ -70,18 +70,24 @@ class ProjectDescriptionService
 			$row = new ProjectDescription();
 			$row->setProjectId($projectId);
 		}
-		foreach ($values as $field => $v) {
-			match ($field) {
-				'ausgangslage' => $row->setAusgangslage($v),
-				'ziele' => $row->setZiele($v),
-				'inhalt' => $row->setInhalt($v),
-				'mehrwert' => $row->setMehrwert($v),
-			};
-		}
+		$this->applyValues($row, $values);
 		$row->setUpdatedAt(new \DateTime());
-		$row = ((int)($row->getId() ?? 0) === 0)
-			? $this->mapper()->insert($row)
-			: $this->mapper()->update($row);
+		try {
+			$row = ((int)($row->getId() ?? 0) === 0)
+				? $this->mapper()->insert($row)
+				: $this->mapper()->update($row);
+		} catch (\OCP\DB\Exception $e) {
+			// Two concurrent first saves raced for nw_pdesc_p_uidx — the
+			// winner's row owns the project; apply this call as an update.
+			if ($e->getReason() !== \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION
+				|| ($row = $this->mapper()->findByProject($projectId)) === null) {
+				throw $e;
+			}
+			$before = $this->lengthsOf($row);
+			$this->applyValues($row, $values);
+			$row->setUpdatedAt(new \DateTime());
+			$row = $this->mapper()->update($row);
+		}
 		$this->audit()->record($projectId, 'project_description', (int)$row->getId(), 'desc:update', $actor, $before, $this->lengthsOf($row));
 		return $this->shape($row);
 	}
@@ -104,6 +110,19 @@ class ProjectDescriptionService
 	public function fieldLengths(int $projectId): array
 	{
 		return $this->lengthsOf($this->mapper()->findByProject($projectId));
+	}
+
+	/** @param array<string, ?string> $values */
+	private function applyValues(ProjectDescription $row, array $values): void
+	{
+		foreach ($values as $field => $v) {
+			match ($field) {
+				'ausgangslage' => $row->setAusgangslage($v),
+				'ziele' => $row->setZiele($v),
+				'inhalt' => $row->setInhalt($v),
+				'mehrwert' => $row->setMehrwert($v),
+			};
+		}
 	}
 
 	private function mapper(): ProjectDescriptionMapper

@@ -854,6 +854,16 @@
 #app-content.nw-app .nw-card + .nw-card {
 	margin-top: var(--nw-space-5);
 }
+/* Gap-managed grids own their spacing: the stacked-card margin must not leak
+   into grid cells, otherwise every card after the first is pushed down inside
+   its row (floating/staggered tiles — ticketcheck setup cards, 2026-12-07).
+   Scoped to app-prefixed *grid* containers so plain stacked sections keep the
+   rhythm. The unconditional .nw-card margin-top carries #content.app-nachweischeck
+   specificity, so the reset must repeat that ID pair to actually win. */
+#content.app-nachweischeck #app-content [class*="nw-"][class*="grid"] > .nw-card,
+#app-content.nw-app [class*="nw-"][class*="grid"] > .nw-card + .nw-card {
+	margin-top: 0;
+}
 #app-content.nw-app .compliance-dashboard__status .nw-callout {
 	margin-bottom: 0;
 }

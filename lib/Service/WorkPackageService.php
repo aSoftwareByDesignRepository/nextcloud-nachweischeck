@@ -80,7 +80,16 @@ class WorkPackageService
 		$ap->setEndDate($endYmd !== null ? new \DateTime($endYmd) : null);
 		$ap->setState('active');
 		$ap->setCreatedAt(new \DateTime());
-		$ap = $this->mapper->insert($ap);
+		try {
+			$ap = $this->mapper->insert($ap);
+		} catch (\OCP\DB\Exception $e) {
+			// The code pre-check raced with a parallel create — nw_wp_code_uidx
+			// caught it; surface the same domain error.
+			if ($e->getReason() === \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+				throw new ValidationException(['code' => 'Code already used in this project.']);
+			}
+			throw $e;
+		}
 		$this->audit->record($projectId, 'workpackage', $ap->getId(), 'create', $actor, null, [
 			'code' => $code, 'title' => $ap->getTitle(),
 		]);
@@ -132,6 +141,16 @@ class WorkPackageService
 			$this->db->commit();
 		} catch (\Throwable $e) {
 			$this->db->rollBack();
+			if ($e instanceof \OCP\DB\Exception
+				&& in_array($e->getReason(), [
+					\OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION,
+					\OCP\DB\Exception::REASON_DEADLOCK,
+					\OCP\DB\Exception::REASON_LOCK_WAIT_TIMEOUT,
+				], true)) {
+				// Two concurrent remaps of the same AP: the winner committed —
+				// 409 tells the caller to reload and retry, never a raw 500.
+				throw new ConflictException('CONCURRENT_MODIFICATION', 'Another change is in progress. Reload and retry.');
+			}
 			throw $e;
 		}
 		$this->audit->record($ap->getProjectId(), 'workpackage', $ap->getId(), 'set_positions', $actor, null, [
