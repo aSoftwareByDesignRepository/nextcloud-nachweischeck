@@ -37,6 +37,10 @@ use OCP\AppFramework\Db\Entity;
  * @method void setUpdatedAt(\DateTime $v)
  * @method string|null getIcsToken()
  * @method void setIcsToken(string|null $v)
+ * @method string|null getReportCadence()
+ * @method void setReportCadence(string|null $v)
+ * @method int|null getReportIntervalDays()
+ * @method void setReportIntervalDays(int|null $v)
  */
 class Project extends Entity
 {
@@ -53,6 +57,8 @@ class Project extends Entity
 	protected ?\DateTime $createdAt = null;
 	protected ?\DateTime $updatedAt = null;
 	protected ?string $icsToken = null;
+	protected ?string $reportCadence = null;
+	protected ?int $reportIntervalDays = null;
 
 	public function __construct()
 	{
@@ -69,5 +75,7 @@ class Project extends Entity
 		$this->addType('createdAt', 'datetime');
 		$this->addType('updatedAt', 'datetime');
 		$this->addType('icsToken', 'string');
+		$this->addType('reportCadence', 'string');
+		$this->addType('reportIntervalDays', 'integer');
 	}
 }

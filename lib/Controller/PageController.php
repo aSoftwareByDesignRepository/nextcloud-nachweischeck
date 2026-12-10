@@ -73,7 +73,8 @@ class PageController extends Controller
 		$projects = [];
 		$isAppAdmin = $this->door->isAppAdmin($user);
 		foreach ($this->projectMapper->findForUid($uid) as $p) {
-			$projects[] = ['id' => $p->getId(), 'name' => $p->getName(), 'state' => $p->getState()];
+			$projects[] = ['id' => $p->getId(), 'name' => $p->getName(), 'state' => $p->getState(),
+				'created_at' => $p->getCreatedAt()?->format(\DateTime::ATOM), 'updated_at' => $p->getUpdatedAt()?->format(\DateTime::ATOM)];
 		}
 		$currentId = (int)($this->request->getParam('project', 0));
 		$current = null;
@@ -136,7 +137,8 @@ class PageController extends Controller
 		}
 		$projects = [];
 		foreach ($this->projectMapper->findForUid($user->getUID()) as $p) {
-			$projects[] = ['id' => $p->getId(), 'name' => $p->getName(), 'state' => $p->getState()];
+			$projects[] = ['id' => $p->getId(), 'name' => $p->getName(), 'state' => $p->getState(),
+				'created_at' => $p->getCreatedAt()?->format(\DateTime::ATOM), 'updated_at' => $p->getUpdatedAt()?->format(\DateTime::ATOM)];
 		}
 		$this->initialState->provideInitialState('boot', [
 			'apiBase' => '/api/v1',

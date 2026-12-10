@@ -96,4 +96,46 @@ final class DeadlineCalculator
 		}
 		return $out;
 	}
+
+	/**
+	 * Report cadence dues (FM-07): the next two period ends strictly after
+	 * $todayYmd, anchored at the funding-period start. NULL cadence — or a
+	 * custom interval outside 1–365 — yields no rows (opt-out).
+	 *
+	 * @return list<array{kind:string, due_date:string, dedupe_key:string, ref_id:?int}>
+	 */
+	public static function reportFor(?string $cadence, ?int $intervalDays, ?string $bewStartYmd, string $todayYmd): array
+	{
+		if ($cadence === null || $cadence === '') {
+			return [];
+		}
+		if ($cadence === 'custom' && ($intervalDays === null || $intervalDays < 1 || $intervalDays > 365)) {
+			return [];
+		}
+		if (!in_array($cadence, ['weekly', 'monthly', 'custom'], true)) {
+			return [];
+		}
+		$anchor = ($bewStartYmd !== null && $bewStartYmd !== '')
+			? new \DateTimeImmutable($bewStartYmd)
+			: new \DateTimeImmutable($todayYmd);
+		$today = new \DateTimeImmutable($todayYmd);
+		$out = [];
+		for ($k = 1; $k <= 500 && count($out) < 2; $k++) {
+			$due = match ($cadence) {
+				'weekly' => $anchor->modify('+' . (7 * $k) . ' days'),
+				'monthly' => $anchor->modify('+' . $k . ' months'),
+				default => $anchor->modify('+' . ($intervalDays * $k) . ' days'),
+			};
+			if ($due <= $today) {
+				continue;
+			}
+			$out[] = [
+				'kind' => 'report',
+				'due_date' => $due->format('Y-m-d'),
+				'dedupe_key' => 'report_' . $due->format('Y-m-d'),
+				'ref_id' => null,
+			];
+		}
+		return $out;
+	}
 }

@@ -46,6 +46,7 @@ final class UninstallDropTables implements IRepairStep
 	 */
 	public const TABLES = [
 		'nw_ap_position',
+		'nw_apstep',
 		'nw_audit_event',
 		'nw_auditor_grant',
 		'nw_auditor_read',
@@ -61,6 +62,12 @@ final class UninstallDropTables implements IRepairStep
 		'nw_license_state',
 		'nw_mobile_seat',
 		'nw_nachweis',
+		'nw_outbox',
+		'nw_partner',
+		'nw_psess',
+		'nw_otp',
+		'nw_pdesc',
+		'nw_pdoc',
 		'nw_position',
 		'nw_project',
 		'nw_project_member',

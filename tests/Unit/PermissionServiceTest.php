@@ -82,4 +82,63 @@ class PermissionServiceTest extends TestCase
 		$this->expectException(NotFoundException::class);
 		$svc->requireBook(1, 'aud1');
 	}
+
+	// FM-06 role vocab -------------------------------------------------------
+
+	public function testLeadSharesAdminFinanceAndRates(): void
+	{
+		[$svc] = $this->svc('lead');
+		$svc->requireAdmin(1, 'u');
+		$svc->requireFinance(1, 'u');
+		$svc->requireBook(1, 'u');
+		$this->assertTrue($svc->canSeeRates(1, 'u'));
+		$caps = $svc->capabilities(1, 'u');
+		$this->assertTrue($caps['can_admin']);
+		$this->assertTrue($caps['can_finance']);
+		$this->assertTrue($caps['can_view']);
+	}
+
+	public function testApLeadBooksButHasNoFinanceOrAdmin(): void
+	{
+		[$svc] = $this->svc('ap_lead');
+		$svc->requireBook(1, 'u');
+		$this->assertFalse($svc->canSeeRates(1, 'u'));
+		$caps = $svc->capabilities(1, 'u');
+		$this->assertTrue($caps['can_book']);
+		$this->assertFalse($caps['can_finance']);
+		$this->assertFalse($caps['can_admin']);
+		try {
+			$svc->requireFinance(1, 'u');
+			$this->fail('ap_lead must not pass the finance gate');
+		} catch (ForbiddenException) {
+		}
+		try {
+			$svc->requireAdmin(1, 'u');
+			$this->fail('ap_lead must not pass the admin gate');
+		} catch (ForbiddenException) {
+		}
+	}
+
+	public function testPartnerMirrorRowHasNoNcCapabilities(): void
+	{
+		[$svc] = $this->svc('partner');
+		$caps = $svc->capabilities(1, 'partner:5');
+		$this->assertSame('partner', $caps['role']);
+		$this->assertFalse($caps['can_view']);
+		$this->assertFalse($caps['can_book']);
+		$this->assertFalse($caps['can_finance']);
+		$this->assertFalse($caps['can_admin']);
+		$this->assertFalse($caps['can_see_rates']);
+		$this->assertFalse($svc->canSeeRates(1, 'partner:5'));
+		try {
+			$svc->requireView(1, 'partner:5');
+			$this->fail('partner rows must not pass requireView');
+		} catch (NotFoundException) {
+		}
+		try {
+			$svc->requireBook(1, 'partner:5');
+			$this->fail('partner rows must not pass requireBook');
+		} catch (NotFoundException) {
+		}
+	}
 }

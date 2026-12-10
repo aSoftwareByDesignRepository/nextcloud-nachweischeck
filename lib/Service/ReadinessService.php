@@ -42,6 +42,7 @@ class ReadinessService
 		private readonly DrawdownMapper $drawdownMapper,
 		private readonly ClaimMapper $claimMapper,
 		private readonly IL10N $l10n,
+		private readonly \OCA\NachweisCheck\Db\ApStepMapper $stepMapper,
 	) {
 	}
 
@@ -110,6 +111,27 @@ class ReadinessService
 				'id' => 'unmapped_aps', 'severity' => self::SEV_BLOCKER, 'count' => count($unmapped),
 				'items' => $unmapped,
 			];
+		}
+
+		// 2b. FM-05 soft gate: work packages without ANY work step warn —
+		// but only from `active`; in draft|submitted steps stay optional.
+		if ($project->getState() === 'active') {
+			$apsWithSteps = [];
+			foreach ($this->stepMapper->findByProject($project->getId()) as $step) {
+				$apsWithSteps[$step->getApId()] = true;
+			}
+			$noSteps = [];
+			foreach ($this->apMapper->findByProject($project->getId()) as $ap) {
+				if ($ap->getState() !== 'closed' && !isset($apsWithSteps[(int)$ap->getId()])) {
+					$noSteps[] = $ap->getCode() . ' ' . $ap->getTitle();
+				}
+			}
+			if ($noSteps !== []) {
+				$checks[] = [
+					'id' => 'ap_steps_missing', 'severity' => self::SEV_WARNING, 'count' => count($noSteps),
+					'items' => $noSteps,
+				];
+			}
 		}
 
 		// 3. Receipt + time gaps — the exact same list the export prints.

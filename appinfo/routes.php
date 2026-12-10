@@ -23,6 +23,14 @@ return [
 		['name' => 'projectApi#transition', 'url' => '/api/v1/projects/{projectId}/state/{target}', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'target' => '[a-z]+']],
 		['name' => 'projectApi#delete', 'url' => '/api/v1/projects/{projectId}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '\d+']],
 
+		// Planning: project description + typed project documents (Slice 1)
+		['name' => 'projectPlanningApi#getDescription', 'url' => '/api/v1/projects/{projectId}/description', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'projectPlanningApi#updateDescription', 'url' => '/api/v1/projects/{projectId}/description', 'verb' => 'PUT', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'projectPlanningApi#listDocuments', 'url' => '/api/v1/projects/{projectId}/documents', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'projectPlanningApi#createDocument', 'url' => '/api/v1/projects/{projectId}/documents', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'projectPlanningApi#deleteDocument', 'url' => '/api/v1/projects/{projectId}/documents/{id}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '\d+', 'id' => '\d+']],
+		['name' => 'projectPlanningApi#reviewDocument', 'url' => '/api/v1/projects/{projectId}/documents/{id}/review', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'id' => '\d+']],
+
 		// Dashboard / Soll-Ist
 		['name' => 'dashboardApi#project', 'url' => '/api/v1/projects/{projectId}/dashboard', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
 
@@ -38,6 +46,11 @@ return [
 		['name' => 'workPackageApi#create', 'url' => '/api/v1/projects/{projectId}/workpackages', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+']],
 		['name' => 'workPackageApi#setPositions', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/positions', 'verb' => 'PUT', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+']],
 		['name' => 'workPackageApi#close', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/close', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+']],
+		['name' => 'apStepApi#index', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/steps', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+']],
+		['name' => 'apStepApi#create', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/steps', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+']],
+		['name' => 'apStepApi#update', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/steps/{stepId}', 'verb' => 'PUT', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+', 'stepId' => '\d+']],
+		['name' => 'apStepApi#setDone', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/steps/{stepId}/done', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+', 'stepId' => '\d+']],
+		['name' => 'apStepApi#destroy', 'url' => '/api/v1/projects/{projectId}/workpackages/{apId}/steps/{stepId}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '\d+', 'apId' => '\d+', 'stepId' => '\d+']],
 
 		// Time entries
 		['name' => 'timeEntryApi#index', 'url' => '/api/v1/projects/{projectId}/time-entries', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
@@ -107,6 +120,12 @@ return [
 		['name' => 'adminApi#addMember', 'url' => '/api/v1/projects/{projectId}/members', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+']],
 		['name' => 'adminApi#updateMemberRole', 'url' => '/api/v1/projects/{projectId}/members/{uid}', 'verb' => 'PUT', 'requirements' => ['projectId' => '\d+']],
 		['name' => 'adminApi#removeMember', 'url' => '/api/v1/projects/{projectId}/members/{uid}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'adminApi#partners', 'url' => '/api/v1/projects/{projectId}/partners', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'adminApi#createPartner', 'url' => '/api/v1/projects/{projectId}/partners', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+']],
+		['name' => 'adminApi#revokePartner', 'url' => '/api/v1/projects/{projectId}/partners/{partnerId}/revoke', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'partnerId' => '\d+']],
+		['name' => 'adminApi#updatePartnerMailRemind', 'url' => '/api/v1/projects/{projectId}/partners/{partnerId}/mail-remind', 'verb' => 'PUT', 'requirements' => ['projectId' => '\d+', 'partnerId' => '\d+']],
+		['name' => 'adminApi#invitePartner', 'url' => '/api/v1/projects/{projectId}/partners/{partnerId}/invite', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'partnerId' => '\d+']],
+		['name' => 'adminApi#deletePartner', 'url' => '/api/v1/projects/{projectId}/partners/{partnerId}', 'verb' => 'DELETE', 'requirements' => ['projectId' => '\d+', 'partnerId' => '\d+']],
 		['name' => 'adminApi#grants', 'url' => '/api/v1/projects/{projectId}/grants', 'verb' => 'GET', 'requirements' => ['projectId' => '\d+']],
 		['name' => 'adminApi#createGrant', 'url' => '/api/v1/projects/{projectId}/grants', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+']],
 		['name' => 'adminApi#revokeGrant', 'url' => '/api/v1/projects/{projectId}/grants/{grantId}/revoke', 'verb' => 'POST', 'requirements' => ['projectId' => '\d+', 'grantId' => '\d+']],
@@ -178,5 +197,21 @@ return [
 		['name' => 'agent_webhook#create', 'url' => '/agent/v1/webhooks', 'verb' => 'POST'],
 		['name' => 'agent_webhook#delete', 'url' => '/agent/v1/webhooks/{id}', 'verb' => 'DELETE', 'requirements' => ['id' => '\\d+']],
 		['name' => 'agent_webhook#test', 'url' => '/agent/v1/webhooks/{id}/test', 'verb' => 'POST', 'requirements' => ['id' => '\\d+']],
+
+		// Partner portal (FM-09, Slice 3): PublicPage guest surface.
+		// Shell carries the session/magic token in the path; the scoped
+		// API resolves it per call (PortalAuthGuard). Mutations require
+		// the X-NW-Portal: 1 header and re-validate inside the TX.
+		['name' => 'portalPage#shell', 'url' => '/portal', 'verb' => 'GET'],
+		['name' => 'portalPage#shellToken', 'url' => '/portal/{token}', 'verb' => 'GET', 'requirements' => ['token' => '[A-Za-z0-9_-]+']],
+		['name' => 'portalAuth#request', 'url' => '/api/portal/auth/request', 'verb' => 'POST'],
+		['name' => 'portalAuth#verify', 'url' => '/api/portal/auth/verify', 'verb' => 'POST'],
+		['name' => 'portalAuth#magicPost', 'url' => '/api/portal/auth/magic/{token}', 'verb' => 'POST', 'requirements' => ['token' => '[A-Za-z0-9_-]+']],
+		['name' => 'portalAuth#logout', 'url' => '/api/portal/auth/logout', 'verb' => 'POST'],
+		['name' => 'portalApi#overview', 'url' => '/api/portal/{token}/overview', 'verb' => 'GET', 'requirements' => ['token' => '[A-Za-z0-9_-]+']],
+		['name' => 'portalApi#createReport', 'url' => '/api/portal/{token}/reports', 'verb' => 'POST', 'requirements' => ['token' => '[A-Za-z0-9_-]+']],
+		['name' => 'portalApi#deleteReport', 'url' => '/api/portal/{token}/reports/{id}', 'verb' => 'DELETE', 'requirements' => ['token' => '[A-Za-z0-9_-]+', 'id' => '\d+']],
+		['name' => 'portalApi#uploadDoc', 'url' => '/api/portal/{token}/docs', 'verb' => 'POST', 'requirements' => ['token' => '[A-Za-z0-9_-]+']],
+		['name' => 'portalApi#deleteDoc', 'url' => '/api/portal/{token}/docs/{id}', 'verb' => 'DELETE', 'requirements' => ['token' => '[A-Za-z0-9_-]+', 'id' => '\d+']],
 	],
 ];

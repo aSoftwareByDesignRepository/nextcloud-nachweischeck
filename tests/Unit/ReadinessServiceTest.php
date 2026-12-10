@@ -47,6 +47,7 @@ class ReadinessServiceTest extends TestCase
 			'ts' => $this->createMock(TimesheetMapper::class),
 			'dd' => $this->createMock(DrawdownMapper::class),
 			'claim' => $this->createMock(ClaimMapper::class),
+			'steps' => $this->createMock(\OCA\NachweisCheck\Db\ApStepMapper::class),
 		];
 		foreach ($over as $k => $v) {
 			$m[$k] = $v;
@@ -58,7 +59,7 @@ class ReadinessServiceTest extends TestCase
 		}
 		$m['entry']->method('findByProjectPeriod')->willReturn([]);
 		$m['dd']->method('findByProjectState')->willReturn([]);
-		$svc = new ReadinessService($m['finplan'], $m['ap'], $m['appos'], $m['receipt'], $m['entry'], $m['ts'], $m['dd'], $m['claim'], $this->l10n());
+		$svc = new ReadinessService($m['finplan'], $m['ap'], $m['appos'], $m['receipt'], $m['entry'], $m['ts'], $m['dd'], $m['claim'], $this->l10n(), $m['steps']);
 		return ['svc' => $svc] + $m;
 	}
 
@@ -125,6 +126,39 @@ class ReadinessServiceTest extends TestCase
 		['svc' => $svc] = $this->build(['ap' => $apm, 'appos' => $appos, 'finplan' => $fp]);
 		$report = $svc->checklist($this->project());
 		$this->assertTrue($report['ready']);
+	}
+
+	/** FM-05 soft gate: APs without steps warn only from `active`. */
+	public function testApStepsMissingWarningOnlyWhenActive(): void
+	{
+		$ap = new WorkPackage();
+		$ap->setId(3);
+		$ap->setCode('AP1');
+		$ap->setTitle('Konzept');
+		$ap->setState('active');
+		$apm = $this->createMock(WorkPackageMapper::class);
+		$apm->method('findByProject')->willReturn([$ap]);
+		$appos = $this->createMock(ApPositionMapper::class);
+		$appos->method('findByAp')->willReturn([new \OCA\NachweisCheck\Db\ApPosition()]);
+		$steps = $this->createMock(\OCA\NachweisCheck\Db\ApStepMapper::class);
+		$steps->method('findByProject')->willReturn([]);
+		$fp = $this->createMock(FinplanService::class);
+		$fp->method('activeFor')->willReturn(new FinplanVersion());
+		['svc' => $svc] = $this->build(['ap' => $apm, 'appos' => $appos, 'finplan' => $fp, 'steps' => $steps]);
+
+		$active = $this->project();
+		$active->setState('active');
+		$report = $svc->checklist($active);
+		$ids = array_column($report['checks'], 'id');
+		$this->assertContains('ap_steps_missing', $ids);
+		$check = $report['checks'][array_search('ap_steps_missing', $ids, true)];
+		$this->assertSame('warning', $check['severity']);
+		$this->assertTrue($report['ready']); // soft gate never blocks
+
+		$draft = $this->project();
+		$draft->setState('draft');
+		$report2 = $svc->checklist($draft);
+		$this->assertNotContains('ap_steps_missing', array_column($report2['checks'], 'id'));
 	}
 
 	public function testMissingReceiptDataIsWarning(): void

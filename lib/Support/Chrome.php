@@ -56,40 +56,24 @@ final class Chrome
 		}
 		$_['clientHints'] = ['locale' => $lang, 'htmlLang' => $lang, 'timezone' => $tz];
 
+		// FM-02: the sidebar "Projects" entry is gone — the picker is home
+		// (breadcrumb) and "+ New project" is a page action there.
 		$groups = [];
-		$items = [];
-		foreach ($projects as $p) {
-			$items[] = [
-				'id' => 'proj-' . $p['id'],
-				'label' => (string)$p['name'],
-				'hint' => $l10n->t((string)$p['state']),
-				'icon' => 'layout-grid',
-				'href' => $r('nachweischeck.page.index') . '?project=' . $p['id'] . '&view=dashboard',
-				'active' => $current !== null && $current['id'] === $p['id'],
-			];
-		}
-		$items[] = [
-			'id' => 'new-project',
-			'label' => $l10n->t('New project'),
-			'icon' => 'plus',
-			'href' => $r('nachweischeck.page.index') . '?new=1',
-			'active' => $navId === 'new-project',
-		];
-		$groups[] = ['label' => $l10n->t('Projects'), 'items' => $items];
 
 		if ($current !== null) {
 			$caps = $current['caps'] ?? [];
 			$base = $r('nachweischeck.page.index') . '?project=' . $current['id'] . '&view=';
 			$views = [
-				['id' => 'dashboard', 'label' => $l10n->t('Dashboard'), 'icon' => 'home'],
+				['id' => 'dashboard', 'label' => $l10n->t('Dashboard'), 'hint' => $l10n->t((string)($current['state'] ?? 'draft')), 'icon' => 'home'],
+				['id' => 'description', 'label' => $l10n->t('Description'), 'icon' => 'file-text'],
 				['id' => 'finplan', 'label' => $l10n->t('Financing plan'), 'icon' => 'layout-grid'],
 				['id' => 'workpackages', 'label' => $l10n->t('Work packages'), 'icon' => 'list'],
+				['id' => 'reports', 'label' => $l10n->t('Work reports'), 'icon' => 'scroll-text'],
 				['id' => 'time', 'label' => $l10n->t('Time & timesheets'), 'icon' => 'calendar-clock'],
 				['id' => 'receipts', 'label' => $l10n->t('Receipts'), 'icon' => 'file-text'],
-				['id' => 'reports', 'label' => $l10n->t('Work reports'), 'icon' => 'scroll-text'],
-				['id' => 'deviations', 'label' => $l10n->t('Deviations'), 'icon' => 'alert-triangle'],
-				['id' => 'nachweis', 'label' => $l10n->t('Usage reports'), 'icon' => 'file-check'],
 				['id' => 'deadlines', 'label' => $l10n->t('Deadlines'), 'icon' => 'calendar'],
+				['id' => 'nachweis', 'label' => $l10n->t('Usage reports'), 'icon' => 'file-check'],
+				['id' => 'deviations', 'label' => $l10n->t('Deviations'), 'icon' => 'alert-triangle'],
 			];
 			if (!empty($caps['can_finance'])) {
 				$views[] = ['id' => 'finance', 'label' => $l10n->t('Finance'), 'icon' => 'activity'];

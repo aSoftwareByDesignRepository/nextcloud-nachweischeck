@@ -28,7 +28,7 @@ use OCA\NachweisCheck\Support\PeriodUtil;
 
 class ProjectService
 {
-	public const STATES = ['draft', 'active', 'closing', 'closed'];
+	public const STATES = ['draft', 'active', 'closing', 'closed', 'submitted', 'rejected'];
 
 	public function __construct(
 		private readonly ProjectMapper $projectMapper,
@@ -172,6 +172,39 @@ class ProjectService
 					['retention_years' => $before], ['retention_years' => $years]);
 			}
 		}
+		if (array_key_exists('report_cadence', $in) || array_key_exists('report_interval_days', $in)) {
+			$cadence = array_key_exists('report_cadence', $in) ? $in['report_cadence'] : $p->getReportCadence();
+			if ($cadence !== null && $cadence !== '' && !in_array($cadence, ['weekly', 'monthly', 'custom'], true)) {
+				throw new ValidationException(['report_cadence' => 'Cadence must be weekly, monthly or custom.']);
+			}
+			$cadence = ($cadence === null || $cadence === '') ? null : $cadence;
+			$interval = $p->getReportIntervalDays();
+			if (array_key_exists('report_interval_days', $in)) {
+				$raw = $in['report_interval_days'];
+				if ($raw !== null && (!is_int($raw) && !(is_string($raw) && preg_match('/^\d+$/', $raw)) || (int)$raw < 1 || (int)$raw > 365)) {
+					throw new ValidationException(['report_interval_days' => 'Interval must be 1–365 days (custom cadence only).']);
+				}
+				$interval = $raw === null ? null : (int)$raw;
+			}
+			if ($cadence === 'custom' && ($interval === null || $interval < 1 || $interval > 365)) {
+				throw new ValidationException(['report_interval_days' => 'Custom cadence requires an interval of 1–365 days.']);
+			}
+			if ($cadence !== 'custom') {
+				$interval = null;
+			}
+			if ($cadence !== $p->getReportCadence() || $interval !== $p->getReportIntervalDays()) {
+				$before = ['report_cadence' => $p->getReportCadence(), 'report_interval_days' => $p->getReportIntervalDays()];
+				$p->setReportCadence($cadence);
+				$p->setReportIntervalDays($interval);
+				$p->setUpdatedAt(new \DateTime());
+				$p = $this->projectMapper->update($p);
+				$this->audit->record($p->getId(), 'project', $p->getId(), 'report_cadence', $actor, $before,
+					['report_cadence' => $cadence, 'report_interval_days' => $interval]);
+				// Cadence change re-derives report deadlines under the project
+				// lock (inside DeadlineService::recompute).
+				$this->deadlines->recompute($p);
+			}
+		}
 		return $p;
 	}
 
@@ -187,8 +220,8 @@ class ProjectService
 	{
 		return $this->guard->run(ConcurrencyGuard::activationKey(), function () use ($p, $actor): Project {
 			return $this->guard->run(ConcurrencyGuard::projectKey($p->getId()), function () use ($p, $actor): Project {
-				if ($p->getState() !== 'draft') {
-					throw new ConflictException('INVALID_STATE', 'Only draft projects can be activated.');
+				if ($p->getState() !== 'draft' && $p->getState() !== 'submitted') {
+					throw new ConflictException('INVALID_STATE', 'Only draft or submitted projects can be activated.');
 				}
 				if ($this->planVerMapper->activeFor($p->getId()) === null) {
 					throw new ValidationException(['finplan' => 'Activate a Finanzierungsplan version first.']);
@@ -222,6 +255,8 @@ class ProjectService
 	public function transition(Project $p, string $target, string $actor): Project
 	{
 		$allowed = [
+			'draft' => ['submitted', 'rejected'],
+			'submitted' => ['draft', 'rejected'],
 			'active' => ['closing'],
 			'closing' => ['closed'],
 		];

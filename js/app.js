@@ -549,7 +549,8 @@
 				: el('button', { type: 'button', class: cls, id: d.id || '' });
 			if (d.iconHtml) node.innerHTML = d.iconHtml;
 			node.appendChild(document.createTextNode(d.label));
-			if (!d.href && d.onClick) node.addEventListener('click', d.onClick);
+			if (d.disabled) { node.setAttribute('disabled', 'disabled'); node.setAttribute('aria-disabled', 'true'); }
+			if (!d.href && d.onClick && !d.disabled) node.addEventListener('click', d.onClick);
 			host.appendChild(node);
 		});
 	}

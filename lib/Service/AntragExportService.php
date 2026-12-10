@@ -18,6 +18,7 @@ namespace OCA\NachweisCheck\Service;
 use OCA\NachweisCheck\Db\CofunderMapper;
 use OCA\NachweisCheck\Db\Project;
 use OCA\NachweisCheck\Db\WorkPackageMapper;
+use OCA\NachweisCheck\Service\ProjectDescriptionService;
 use OCA\NachweisCheck\Exception\NotFoundException;
 use OCA\NachweisCheck\Support\CsvCell;
 use OCA\NachweisCheck\Support\Money;
@@ -32,11 +33,12 @@ class AntragExportService
 		private readonly FinplanService $finplan,
 		private readonly WorkPackageMapper $apMapper,
 		private readonly CofunderMapper $cofunderMapper,
+		private readonly ?ProjectDescriptionService $descriptionService = null,
 	) {
 	}
 
 	/**
-	 * @return array{positions:list<array>, aps:list<array>, cofunders:list<array>, total_minor:int, project:Project}
+	 * @return array{positions:list<array>, aps:list<array>, cofunders:list<array>, total_minor:int, project:Project, description:array{ausgangslage:?string,ziele:?string,inhalt:?string,mehrwert:?string,updated_at:?string}}
 	 */
 	private function collect(Project $project): array
 	{
@@ -73,12 +75,35 @@ class AntragExportService
 		foreach ($this->cofunderMapper->findByProject($project->getId()) as $c) {
 			$cofs[] = ['name' => $c->getName(), 'ref' => $c->getRef()];
 		}
+		$description = [
+			'ausgangslage' => null,
+			'ziele' => null,
+			'inhalt' => null,
+			'mehrwert' => null,
+			'updated_at' => null,
+		];
+		$descSvc = $this->descriptionService;
+		if ($descSvc === null && class_exists(ProjectDescriptionService::class)) {
+			try {
+				$descSvc = \OCP\Server::get(ProjectDescriptionService::class);
+			} catch (\Throwable) {
+				$descSvc = null;
+			}
+		}
+		if ($descSvc !== null) {
+			try {
+				$description = $descSvc->getForProject($project->getId());
+			} catch (\Throwable) {
+				// Export should still work when description is unavailable.
+			}
+		}
 		return [
 			'positions' => $positions,
 			'aps' => $aps,
 			'cofunders' => $cofs,
 			'total_minor' => $total,
 			'project' => $project,
+			'description' => $description,
 		];
 	}
 
@@ -87,6 +112,12 @@ class AntragExportService
 		$d = $this->collect($project);
 		$rows = [
 			['Finanzierungsplan (Entwurf) — ' . CsvCell::delimitedSafe($project->getName())],
+			[],
+			['Projektbeschreibung'],
+			['Ausgangslage', CsvCell::delimitedSafe((string)($d['description']['ausgangslage'] ?? ''))],
+			['Ziele', CsvCell::delimitedSafe((string)($d['description']['ziele'] ?? ''))],
+			['Inhalt', CsvCell::delimitedSafe((string)($d['description']['inhalt'] ?? ''))],
+			['Mehrwert', CsvCell::delimitedSafe((string)($d['description']['mehrwert'] ?? ''))],
 			[],
 			['Position', 'Titel', 'Art', 'Betrag (EUR)', 'Geber'],
 		];
@@ -122,7 +153,15 @@ class AntragExportService
 		foreach ($d['cofunders'] as $c) {
 			$cofRows[] = [$c['name'], (string)$c['ref']];
 		}
+		$desc = $d['description'] ?? [];
+		$descRows = [
+			['Ausgangslage', (string)($desc['ausgangslage'] ?? '')],
+			['Ziele', (string)($desc['ziele'] ?? '')],
+			['Inhalt', (string)($desc['inhalt'] ?? '')],
+			['Mehrwert', (string)($desc['mehrwert'] ?? '')],
+		];
 		return (new OdsBuilder())->build([
+			['name' => 'Projektbeschreibung', 'columns' => ['Feld', 'Text'], 'rows' => $descRows],
 			['name' => 'Finanzierungsplan', 'columns' => ['Position', 'Titel', 'Art', 'Betrag (EUR)', 'Geber'], 'rows' => $rows],
 			['name' => 'Arbeitspakete', 'columns' => ['AP', 'Titel', 'Start', 'Ende'], 'rows' => $apRows],
 			['name' => 'Mittelgeber', 'columns' => ['Name', 'Aktenzeichen'], 'rows' => $cofRows],
@@ -137,6 +176,23 @@ class AntragExportService
 			$rows[] = [$p['code'] . ' ' . $p['title'], Money::formatMinor($p['budget_minor']) . ' €', $p['funder']];
 		}
 		$rows[] = ['Summe', Money::formatMinor($d['total_minor']) . ' €', ''];
+		$desc = $d['description'] ?? [];
+		$descLines = [];
+		foreach (['Ausgangslage' => 'ausgangslage', 'Ziele' => 'ziele', 'Inhalt' => 'inhalt', 'Mehrwert' => 'mehrwert'] as $label => $key) {
+			$val = trim((string)($desc[$key] ?? ''));
+			if ($val !== '') {
+				$descLines[] = $label . ': ' . $val;
+			}
+		}
+		$note = count($d['aps']) . ' Arbeitspakete — siehe ODS/CSV fuer die AP-Uebersicht.';
+		if ($descLines !== []) {
+			$note .= "
+
+Projektbeschreibung:
+" . implode("
+
+", $descLines);
+		}
 		return SimplePdfBuilder::buildStatement([
 			'brand' => 'NachweisCheck',
 			'title' => 'Finanzierungsplan (Antrag)',
@@ -151,7 +207,7 @@ class AntragExportService
 			'columns' => ['Position', 'Betrag', 'Geber'],
 			'colWidths' => [0.55, 0.2, 0.25],
 			'rows' => $rows,
-			'note' => count($d['aps']) . ' Arbeitspakete — siehe ODS/CSV fuer die AP-Uebersicht.',
+			'note' => $note,
 		]);
 	}
 }

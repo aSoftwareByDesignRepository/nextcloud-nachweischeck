@@ -50,6 +50,34 @@ class DeadlineCalculatorTest extends TestCase
 		$this->assertContains('ap_end', $kinds);
 	}
 
+	// FM-07 report cadence ---------------------------------------------------
+
+	public function testReportMonthlyNextTwoAfterToday(): void
+	{
+		$out = DeadlineCalculator::reportFor('monthly', null, '2026-01-15', '2026-12-10');
+		$this->assertCount(2, $out);
+		$this->assertSame(['report_2026-12-15', 'report_2027-01-15'], array_column($out, 'dedupe_key'));
+		$this->assertSame(['report', 'report'], array_column($out, 'kind'));
+	}
+
+	public function testReportWeeklyAndCustom(): void
+	{
+		$weekly = DeadlineCalculator::reportFor('weekly', null, '2026-12-01', '2026-12-10');
+		$this->assertSame(['2026-12-15', '2026-12-22'], array_column($weekly, 'due_date'));
+		$custom = DeadlineCalculator::reportFor('custom', 30, '2026-11-20', '2026-12-10');
+		$this->assertSame(['2026-12-20', '2027-01-19'], array_column($custom, 'due_date'));
+	}
+
+	public function testReportNullOrInvalidCadenceIsOptOut(): void
+	{
+		$this->assertSame([], DeadlineCalculator::reportFor(null, null, '2026-01-01', '2026-12-10'));
+		$this->assertSame([], DeadlineCalculator::reportFor('', null, '2026-01-01', '2026-12-10'));
+		$this->assertSame([], DeadlineCalculator::reportFor('custom', null, '2026-01-01', '2026-12-10'));
+		$this->assertSame([], DeadlineCalculator::reportFor('custom', 0, '2026-01-01', '2026-12-10'));
+		$this->assertSame([], DeadlineCalculator::reportFor('custom', 366, '2026-01-01', '2026-12-10'));
+		$this->assertSame([], DeadlineCalculator::reportFor('yearly', null, '2026-01-01', '2026-12-10'));
+	}
+
 	public function testZwischenSkippedWhenYearEndEqualsBewEnd(): void
 	{
 		$out = DeadlineCalculator::forProject(1, '2026-01-01', '2026-12-31', self::FLAGS, []);

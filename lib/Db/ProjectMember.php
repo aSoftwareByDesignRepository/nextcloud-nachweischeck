@@ -19,6 +19,8 @@ use OCP\AppFramework\Db\Entity;
  * @method void setRole(string $v)
  * @method string|null getDisplayName()
  * @method void setDisplayName(string|null $v)
+ * @method bool getMailRemind()
+ * @method void setMailRemind(bool $v)
  * @method \DateTime getCreatedAt()
  * @method void setCreatedAt(\DateTime $v)
  */
@@ -28,6 +30,7 @@ class ProjectMember extends Entity
 	protected string $uid = '';
 	protected string $role = '';
 	protected ?string $displayName = null;
+	protected bool $mailRemind = true;
 	protected ?\DateTime $createdAt = null;
 
 	public function __construct()
@@ -36,6 +39,7 @@ class ProjectMember extends Entity
 		$this->addType('uid', 'string');
 		$this->addType('role', 'string');
 		$this->addType('displayName', 'string');
+		$this->addType('mailRemind', 'boolean');
 		$this->addType('createdAt', 'datetime');
 	}
 }

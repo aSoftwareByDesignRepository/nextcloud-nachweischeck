@@ -954,7 +954,16 @@
 		"—": "—",
 		"— choose —": "— wybierz —",
 		"— none —": "— brak —",
-		"…or paste CSV": "…lub wklej CSV"
+		"…or paste CSV": "…lub wklej CSV",
+		"richtlinie": "Funding guideline",
+		"antrag": "Application",
+		"bescheid": "Grant decision",
+		"nebenbestimmungen": "Ancillary provisions",
+		"partner_in": "Partner input",
+		"sonstiges": "Other",
+		"invited": "zaproszony",
+		"dropped": "odrzucony",
+		"otp": "OTP"
 	},
 	"pluralForm": "nplurals=3; plural=(n==1 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2);"
 }

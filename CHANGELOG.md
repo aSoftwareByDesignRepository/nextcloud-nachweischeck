@@ -5,6 +5,34 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.0 - 2026-12-10
+
+### Added
+
+- Planning lifecycle Slice 3 (FM-09 partner portal + FM-11 export integration): public partner portal with e-mail OTP login (constant-path 202 responses — no account-existence oracle, discard rows for unknown/over-cap requests, per-mail/IP/global send caps, 5-attempt lockout, 10-minute codes, single-use magic links), scoped sessions (24h sliding under a 7d absolute cap, ≤5 live sessions, hash-only tokens), a whitelist-only overview API (no rates, finance or PII), partner work reports landing directly in lead review (`submitted`, author `partner:<id>`), and document uploads (PDF/JPG/PNG/ZIP finfo allowlist, 20MB, 10/day, stored as `partner_in` with `needs_review=1` in the project Eingang folder). Lead-side document review (`POST /projects/{id}/documents/{id}/review`) clears the review flag and locks partner deletion (409 thereafter); invite caps (max 3, ≥24h apart) and DSGVO anonymisation (identity scrubbed, sessions revoked, submissions kept) complete the lifecycle.
+- Export integration: project description flows into Antrag CSV/PDF and the Sachbericht payload (`{description, sections}`) with formula-injection escaping.
+
+### Fixed
+
+- NN-01: unreviewed partner reports no longer leak into funder-facing Sachbericht suggestions or the stored Nachweis export payload (partner input requires lead `accepted`/`signed` state on both surfaces).
+- Partner portal shell (`/portal`, `/portal/{token}`) returned HTTP 500 for every visitor — `PublicTemplateResponse` was passed a render-as string where an HTTP status int belongs.
+
+## 0.6.0 - 2026-12-10
+
+### Added
+
+- Planning lifecycle Slice 2 (FM-05/06/07/08): work steps per work package (`nw_apstep` CRUD + done toggle, soft-gated by an `ap_steps_missing` readiness warning from `active` on); role vocabulary `lead`/`ap_lead`/`partner` with aligned capabilities and a partner directory (`nw_partner` + mirror member rows showing portal status, revoke + mail-remind opt-out); report cadence (`report_cadence` weekly/monthly/custom) generating the next two `kind=report` deadlines for active projects; persistent mail outbox (`nw_outbox`, idempotent enqueue, per-project 200/day cap, backoff drain job) with dual deadline delivery — NC notification + queued mail to opted-in members and **active** partners only (never invited).
+
+### Fixed
+
+- Register `IFactory` in the `TransferApiController` DI factory (was passing 8 of 9 constructor arguments — ArgumentCountError on every transfer-API request).
+
+## 0.5.0 - 2026-12-10
+
+### Added
+
+- Planning lifecycle Slice 1 (FM-01/02/03/04/10): project states `submitted`/`rejected` with audit-trailed transitions and activation from submitted; boot payload + project cards carry created/last-saved dates and an always-visible "+ New project" action; typed project description (`nw_pdesc`, 4 fields, 20k-char 422 gate) and typed project documents (`nw_pdoc`, link-only Files references with missing-file resolution); nav reordered with a Beschreibung view, collapsible Hinweise readiness details, and disabled-not-hidden booking actions in draft/submitted.
+
 ## 0.4.3 - 2026-11-24
 
 ### Fixed

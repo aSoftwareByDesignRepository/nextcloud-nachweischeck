@@ -161,6 +161,70 @@ class DeadlineServiceTest extends TestCase
 		$this->assertSame(['1:zwischennachweis:2026'], $inserted['zwischennachweis'] ?? []);
 	}
 
+	/** FM-07: report rows are inserted catch-duplicate (never pre-checked). */
+	public function testReportCadenceCatchDuplicate(): void
+	{
+		$apMapper = $this->createMock(WorkPackageMapper::class);
+		$apMapper->method('findByProject')->willReturn([]);
+		$templates = $this->createMock(TemplateService::class);
+		$templates->method('ruleFlags')->willReturn(
+			TemplateService::BUILTIN[TemplateService::TPL_ANBEST_P]['rule_flags']
+		);
+		$mapper = $this->createMock(DeadlineMapper::class);
+		$mapper->method('findByProject')->willReturn([]);
+		$unique = $this->createMock(\OCP\DB\Exception::class);
+		$unique->method('getReason')->willReturn(\OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION);
+		$attempts = 0;
+		$reportAttempts = 0;
+		$reportInserted = 0;
+		$mapper->method('insert')->willReturnCallback(
+			function (Deadline $d) use (&$attempts, &$reportAttempts, &$reportInserted, $unique) {
+				$attempts++;
+				if ($d->getKind() === 'report') {
+					$reportAttempts++;
+					if ($reportAttempts === 1) {
+						// first report insert loses the unique race — must be swallowed
+						throw $unique;
+					}
+					$reportInserted++;
+				}
+				return $d;
+			}
+		);
+		$m = $this->svc(['mapper' => $mapper, 'apMapper' => $apMapper, 'templates' => $templates]);
+		$p = $this->project();
+		$p->setState('active');
+		$p->setReportCadence('monthly');
+		// No exception escapes: the race is caught on the unique index.
+		$m['svc']->recompute($p);
+		$this->assertSame(2, $reportAttempts);
+		$this->assertSame(1, $reportInserted);
+	}
+
+	/** FM-07: cadence rows appear only for active projects. */
+	public function testReportCadenceOnlyWhenActive(): void
+	{
+		$apMapper = $this->createMock(WorkPackageMapper::class);
+		$apMapper->method('findByProject')->willReturn([]);
+		$templates = $this->createMock(TemplateService::class);
+		$templates->method('ruleFlags')->willReturn(
+			TemplateService::BUILTIN[TemplateService::TPL_ANBEST_P]['rule_flags']
+		);
+		$mapper = $this->createMock(DeadlineMapper::class);
+		$mapper->method('findByProject')->willReturn([]);
+		$kinds = [];
+		$mapper->method('insert')->willReturnCallback(function (Deadline $d) use (&$kinds) {
+			$kinds[] = $d->getKind();
+			return $d;
+		});
+		$m = $this->svc(['mapper' => $mapper, 'apMapper' => $apMapper, 'templates' => $templates]);
+		$p = $this->project();
+		$p->setState('draft');
+		$p->setReportCadence('monthly');
+		$m['svc']->recompute($p);
+		$this->assertNotContains('report', $kinds);
+	}
+
 	public function testDueUnnotifiedAndMarkNotified(): void
 	{
 		$mapper = $this->createMock(DeadlineMapper::class);

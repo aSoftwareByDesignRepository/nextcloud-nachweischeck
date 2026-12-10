@@ -53,4 +53,15 @@ class WorkReportMapper extends QBMapper
 			->where($qb->expr()->eq('ap_id', $qb->createNamedParameter($apId)))
 			->orderBy('period', 'ASC');
 		return $this->findEntities($qb);
+	}
+
+	/** @return list<WorkReport> reports written by one author (portal list) */
+	public function findByAuthor(string $authorUid): array
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('*')->from($this->getTableName())
+			->where($qb->expr()->eq('author_uid', $qb->createNamedParameter($authorUid)))
+			->orderBy('period', 'DESC')
+			->addOrderBy('id', 'DESC');
+		return $this->findEntities($qb);
 	}}

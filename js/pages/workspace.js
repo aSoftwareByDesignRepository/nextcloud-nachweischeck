@@ -66,12 +66,27 @@
 		requested: 'warn', received: 'success', settled: 'success',
 		pending: 'warn', applied: 'success', builtin: 'neutral', pack: 'info',
 		installed: 'info', receipt: 'neutral', salary: 'info',
-		member: 'neutral', finance: 'info', admin: 'warn',
+		member: 'neutral', finance: 'info', admin: 'warn', lead: 'warn', ap_lead: 'info', partner: 'neutral',
+		invited: 'warn', revoked: 'danger', dropped: 'neutral',
 		zuwendung: 'info', mitteluebertrag: 'neutral'
 	};
 
 	function stateBadge(state, label) {
 		return NW.badge(STATE_BADGE[state] || 'neutral', label || state || '—');
+	}
+
+	/* FM-10: in draft|submitted the implementation sections stay visible
+	   but their booking actions are disabled, not hidden. */
+	function implGated() {
+		return !!(project && (project.state === 'draft' || project.state === 'submitted'));
+	}
+
+	function implGateNote() {
+		if (!implGated()) { return null; }
+		return el('div', { class: 'nw-callout nw-callout--info', role: 'status' }, [
+			el('p', { class: 'nw-callout__title', text: t('Available once implementation starts') }),
+			el('p', { class: 'nw-callout__text', text: t('Available from implementation (after grant decision)') })
+		]);
 	}
 
 	var THRESHOLDS = {
@@ -97,6 +112,7 @@
 
 	var DEADLINE_KINDS = {
 		nachweis_frist: 'Final report deadline',
+		report: 'Report due',
 		bew_end_warning: 'Funding period end warning',
 		zwischennachweis: 'Interim report',
 		ap_end: 'Work package end'
@@ -120,7 +136,8 @@
 		duplicate_receipts: 'Unacknowledged duplicate receipts',
 		unsigned_timesheets: 'Unsigned timesheets',
 		pending_drawdowns: 'Drawdowns still open',
-		open_claims: 'Open claims'
+		open_claims: 'Open claims',
+		ap_steps_missing: 'Work packages without work steps'
 	};
 
 	function readinessCheckLabel(id) {
@@ -434,7 +451,13 @@
 	}
 
 	function loadMembers() {
-		if (!cache.members) { cache.members = NW.api('/projects/' + pid + '/members').catch(function () { return []; }); }
+		if (!cache.members) {
+			// Internal accounts only — partner mirror rows (role partner)
+			// have no NC user and must never appear in booking/owner picks.
+			cache.members = NW.api('/projects/' + pid + '/members')
+				.then(function (ms) { return (ms || []).filter(function (m) { return m.role !== 'partner'; }); })
+				.catch(function () { return []; });
+		}
 		return cache.members;
 	}
 
@@ -931,10 +954,20 @@
 				actions.push({ label: t('Book time'), primary: true, onClick: function () { openBookDialog(); } });
 				actions.push({ label: t('File receipt'), onClick: function () { openReceiptDialog(); } });
 			}
-			if (pcaps.can_admin && p.state === 'draft') {
+			if (pcaps.can_admin && (p.state === 'draft' || p.state === 'submitted')) {
 				actions.push({ label: t('Activate project'), primary: true, onClick: function () {
 					NW.api('/projects/' + pid + '/activate', { method: 'POST', json: {} })
 						.then(reload).catch(NW.handleError);
+				}});
+			}
+			if (pcaps.can_admin && p.state === 'draft') {
+				actions.push({ label: t('Submit project'), onClick: function () {
+					NW.confirmDialog(t('Submit project'), t('Mark this draft as submitted?'))
+						.then(function (ok) {
+							if (!ok) { return; }
+							NW.api('/projects/' + pid + '/state/submitted', { method: 'POST', json: {} })
+								.then(reload).catch(NW.handleError);
+						});
 				}});
 				actions.push({ label: t('Delete draft'), danger: true, onClick: function () {
 					NW.confirmDialog(t('Delete project'), t('Delete this draft project? This cannot be undone.'))
@@ -943,6 +976,22 @@
 							NW.api('/projects/' + pid, { method: 'DELETE' }).then(function () {
 								location.href = location.pathname;
 							}).catch(NW.handleError);
+						});
+				}});
+			}
+			if (pcaps.can_admin && p.state === 'submitted') {
+				actions.push({ label: t('Withdraw submission'), onClick: function () {
+					NW.api('/projects/' + pid + '/state/draft', { method: 'POST', json: {} })
+						.then(reload).catch(NW.handleError);
+				}});
+			}
+			if (pcaps.can_admin && (p.state === 'draft' || p.state === 'submitted')) {
+				actions.push({ label: t('Reject project'), danger: true, onClick: function () {
+					NW.confirmDialog(t('Reject project'), t('Mark this project as rejected?'))
+						.then(function (ok) {
+							if (!ok) { return; }
+							NW.api('/projects/' + pid + '/state/rejected', { method: 'POST', json: {} })
+								.then(reload).catch(NW.handleError);
 						});
 				}});
 			}
@@ -1056,18 +1105,21 @@
 						el('span', { text: ' ' + readinessCheckLabel(c.id) + ' (' + c.count + ')' })
 					]));
 				});
-				attnRegion.appendChild(el('div', {
-					class: 'nw-callout ' + (blockers.length ? 'nw-callout--danger' : 'nw-callout--warning'), role: 'alert'
+				attnRegion.appendChild(el('details', {
+					class: 'nw-details nw-callout ' + (blockers.length ? 'nw-callout--danger' : 'nw-callout--warning'), role: 'alert'
 				}, [
-					el('p', { class: 'nw-callout__title', text: blockers.length
-						? t('%s things block the audit', [String(blockers.length)])
-						: t('%s things need attention', [String(warnings.length)]) }),
-					list,
-					el('p', {}, [el('a', {
-						class: 'nw-btn nw-btn--secondary nw-btn--small',
-						href: location.pathname + '?project=' + pid + '&view=nachweis',
-						text: t('Open the checklist')
-					})])
+					el('summary', { class: 'nw-details__summary', text: t('Hinweise') }),
+					el('div', { class: 'nw-details__body' }, [
+						el('p', { class: 'nw-callout__title', text: blockers.length
+							? t('%s things block the audit', [String(blockers.length)])
+							: t('%s things need attention', [String(warnings.length)]) }),
+						list,
+						el('p', {}, [el('a', {
+							class: 'nw-btn nw-btn--secondary nw-btn--small',
+							href: location.pathname + '?project=' + pid + '&view=nachweis',
+							text: t('Open the checklist')
+						})])
+					])
 				]));
 			}).catch(function () { /* readiness is advisory — dashboard still works */ });
 		}).catch(function (e) {
@@ -1093,6 +1145,63 @@
 			]));
 		});
 		return ul;
+	}
+
+	/* ---------- description (FM-03) ---------- */
+
+	function renderDescription() {
+		NW.pageActions([]);
+		host.innerHTML = '';
+		host.appendChild(loading());
+		Promise.all([
+			loadProject(),
+			NW.api('/projects/' + pid + '/description').catch(function () { return {}; })
+		]).then(function (res) {
+			var p = res[0];
+			var d = res[1] || {};
+			var pcaps = p && p.capabilities ? p.capabilities : caps;
+			var canEdit = !!pcaps.can_admin;
+			var fields = [
+				['ausgangslage', t('Background')],
+				['ziele', t('Objectives')],
+				['inhalt', t('Content')],
+				['mehrwert', t('Added value')]
+			];
+			var children = [];
+			fields.forEach(function (f) {
+				var val = d[f[0]] || '';
+				if (canEdit) {
+					children.push(fieldEl(f[1], textareaEl(f[0], { value: val, rows: '5' })));
+				} else {
+					children.push(fieldEl(f[1], el('p', { class: 'nw-muted', text: val || t('Not filled in') })));
+				}
+			});
+			var actions = [];
+			if (canEdit) {
+				actions.push(smallBtn(t('Save description'), function () {
+					var form = host.querySelector('form');
+					if (!form) { return; }
+					var fd = new FormData(form);
+					NW.api('/projects/' + pid + '/description', {
+						method: 'PUT',
+						json: {
+							ausgangslage: fd.get('ausgangslage') || '',
+							ziele: fd.get('ziele') || '',
+							inhalt: fd.get('inhalt') || '',
+							mehrwert: fd.get('mehrwert') || ''
+						}
+					}).then(reload).catch(NW.handleError);
+				}, 'nw-btn--primary'));
+			}
+			var body = canEdit
+				? el('form', { class: 'nw-form' }, children)
+				: el('div', {}, children);
+			host.innerHTML = '';
+			host.appendChild(card(t('Project description'), { children: [body], actions: actions }));
+		}).catch(function (e) {
+			host.innerHTML = '';
+			NW.handleError(e);
+		});
 	}
 
 	/* ---------- finplan ---------- */
@@ -1302,6 +1411,7 @@
 					aps.map(function (ap) {
 						var act = el('span', { class: 'nw-table-actions' });
 						if (caps.can_finance && ap.state !== 'closed') {
+							act.appendChild(smallBtn(t('Steps'), function () { openApSteps(ap); }));
 							act.appendChild(smallBtn(t('Positions'), function () { openApPositions(ap, positions); }));
 							act.appendChild(smallBtn(t('Close'), function () {
 								NW.confirmDialog(t('Close work package'), t('Close %s? No more time can be booked to it.', [ap.code]))
@@ -1315,10 +1425,15 @@
 						var posNames = (ap.position_ids || []).map(function (i) {
 							return posMap[i] ? posMap[i].code : '#' + i;
 						}).join(', ');
+						var owner = null;
+						(members || []).forEach(function (m) { if (m.uid === ap.owner_uid) { owner = m; } });
+						var ownerLabel = ap.owner_uid
+							? ((owner && owner.display_name) || ap.owner_uid) + (owner && owner.role === 'ap_lead' ? ' · ' + t('AP lead') : '')
+							: '—';
 						return [
 							el('strong', { text: ap.code }),
 							ap.title,
-							ap.owner_uid || '—',
+							ownerLabel,
 							(ap.start_date || '—') + ' – ' + (ap.end_date || '—'),
 							posNames || '—',
 							stateBadge(ap.state, t(ap.state)),
@@ -1366,6 +1481,70 @@
 		});
 	}
 
+	/* FM-05 work steps: list + done toggle + rename + delete, plus the
+	   create form as the dialog submit. Steps stay optional in
+	   draft|submitted; from active the readiness list warns when an AP
+	   has none (soft gate — never a blocker). */
+	function openApSteps(ap) {
+		NW.api('/projects/' + pid + '/workpackages/' + ap.id + '/steps').then(function (steps) {
+			var list = el('div', { class: 'nw-form' });
+			if (!(steps || []).length) {
+				list.appendChild(el('p', { class: 'nw-muted', text: t('No work steps yet.') }));
+			}
+			(steps || []).forEach(function (s) {
+				var titleIn = inputEl('step_title_' + s.id, { value: s.title });
+				titleIn.setAttribute('aria-label', t('Step title'));
+				var doneCb = inputEl('step_done_' + s.id, { type: 'checkbox' });
+				doneCb.checked = !!s.done;
+				doneCb.setAttribute('aria-label', t('Step done'));
+				doneCb.addEventListener('change', function () {
+					NW.api('/projects/' + pid + '/workpackages/' + ap.id + '/steps/' + s.id + '/done', {
+						method: 'POST', json: { done: doneCb.checked }
+					}).then(function () { NW.toast('success', t('Step updated.')); }).catch(function (e) { NW.handleError(e); reload(); });
+				});
+				var row = el('div', { class: 'nw-checkbox-row' }, [
+					doneCb,
+					titleIn,
+					smallBtn(t('Save'), function () {
+						NW.api('/projects/' + pid + '/workpackages/' + ap.id + '/steps/' + s.id, {
+							method: 'PUT', json: { title: titleIn.value }
+						}).then(function () { NW.toast('success', t('Step updated.')); reload(); }).catch(NW.handleError);
+					}),
+					smallBtn(t('Delete'), function () {
+						NW.confirmDialog(t('Delete step'), t('Delete this work step?'))
+							.then(function (ok) {
+								if (!ok) { return; }
+								NW.api('/projects/' + pid + '/workpackages/' + ap.id + '/steps/' + s.id, { method: 'DELETE' })
+									.then(reload).catch(NW.handleError);
+							});
+					})
+				]);
+				list.appendChild(row);
+				if (s.text) {
+					list.appendChild(el('p', { class: 'nw-muted', text: s.text }));
+				}
+			});
+			var body = el('div', { class: 'nw-form' }, [
+				list,
+				fieldEl(t('New step'), inputEl('title', { required: true })),
+				fieldEl(t('Details'), textareaEl('text', { rows: 2 }))
+			]);
+			NW.openDialog({
+				title: t('Work steps — %s', [ap.code]),
+				body: body,
+				submitLabel: t('Add step'),
+				onSubmit: function (fd) {
+					return NW.api('/projects/' + pid + '/workpackages/' + ap.id + '/steps', {
+						method: 'POST', json: { title: fd.get('title'), text: fd.get('text') || '' }
+					}).then(function () {
+						NW.toast('success', t('Step added.'));
+						reload();
+					});
+				}
+			});
+		}).catch(NW.handleError);
+	}
+
 	function openApPositions(ap, positions) {
 		var current = {};
 		(ap.position_ids || []).forEach(function (i) { current[i] = true; });
@@ -1401,8 +1580,13 @@
 		host.innerHTML = '';
 		var actions = [];
 		if (caps.can_book) {
-			actions.push({ label: t('Book time'), primary: true, onClick: function () { openBookDialog(); } });
-			actions.push({ label: t('Generate timesheet'), onClick: function () { openTimesheetDialog(); } });
+			if (implGated()) {
+				actions.push({ label: t('Book time'), primary: true, disabled: true });
+				actions.push({ label: t('Generate timesheet'), disabled: true });
+			} else {
+				actions.push({ label: t('Book time'), primary: true, onClick: function () { openBookDialog(); } });
+				actions.push({ label: t('Generate timesheet'), onClick: function () { openTimesheetDialog(); } });
+			}
 		}
 		NW.pageActions(actions);
 
@@ -1437,6 +1621,8 @@
 		var listRegion = el('div');
 		var tsRegion = el('div');
 		host.appendChild(filterCard);
+		var gateNote = implGateNote();
+		if (gateNote) { host.appendChild(gateNote); }
 		host.appendChild(listRegion);
 		host.appendChild(tsRegion);
 
@@ -1623,9 +1809,16 @@
 		host.innerHTML = '';
 		var actions = [];
 		if (caps.can_book) {
-			actions.push({ label: t('File receipt'), primary: true, onClick: function () { openReceiptDialog(); } });
-			if (role.isPro) {
-				actions.push({ label: t('Parse e-invoice'), onClick: function () { openEinvoiceDialog(); } });
+			if (implGated()) {
+				actions.push({ label: t('File receipt'), primary: true, disabled: true });
+				if (role.isPro) {
+					actions.push({ label: t('Parse e-invoice'), disabled: true });
+				}
+			} else {
+				actions.push({ label: t('File receipt'), primary: true, onClick: function () { openReceiptDialog(); } });
+				if (role.isPro) {
+					actions.push({ label: t('Parse e-invoice'), onClick: function () { openEinvoiceDialog(); } });
+				}
 			}
 		}
 		NW.pageActions(actions);
@@ -1644,6 +1837,8 @@
 			pillBar.appendChild(el('div', { class: 'nw-quick-filters__search' }, [qIn]));
 			var listCard = el('div');
 			var count = el('span', { class: 'nw-list-head__count' });
+			var rGate = implGateNote();
+			if (rGate) { host.appendChild(rGate); }
 			host.appendChild(pillBar);
 			host.appendChild(listCard);
 
@@ -1781,7 +1976,11 @@
 		host.innerHTML = '';
 		var actions = [];
 		if (caps.can_book) {
-			actions.push({ label: t('New work report'), primary: true, onClick: function () { openReportDialog(); } });
+			if (implGated()) {
+				actions.push({ label: t('New work report'), primary: true, disabled: true });
+			} else {
+				actions.push({ label: t('New work report'), primary: true, onClick: function () { openReportDialog(); } });
+			}
 		}
 		NW.pageActions(actions);
 		host.appendChild(loading());
@@ -1804,6 +2003,8 @@
 		}).then(function (blocks) {
 			if (!blocks) { return; }
 			host.innerHTML = '';
+			var repGate = implGateNote();
+			if (repGate) { host.appendChild(repGate); }
 			blocks.forEach(function (b) {
 				host.appendChild(card(b.ap.code + ' — ' + b.ap.title, { children: [
 					tableEl([t('Period'), t('State'), t('Author'), t('Summary'), ''],
@@ -2226,6 +2427,44 @@
 			host.appendChild(card(t('Deadlines'), { children: [
 				renderDeadlineList(p.deadlines || [])
 			]}));
+			if (caps.can_admin) {
+				// FM-07 report cadence: drives the next two report deadlines
+				// (active projects only; no cadence = no report rows).
+				var cadenceSel = selectEl('report_cadence', [
+					['', t('No report cadence')], ['weekly', t('Weekly')],
+					['monthly', t('Monthly')], ['custom', t('Custom')]
+				], p.report_cadence || '');
+				var intervalIn = inputEl('report_interval_days', {
+					type: 'number', min: 1, max: 365,
+					value: p.report_interval_days || ''
+				});
+				var syncInterval = function () { intervalIn.disabled = cadenceSel.value !== 'custom'; };
+				cadenceSel.addEventListener('change', syncInterval);
+				syncInterval();
+				host.appendChild(card(t('Report cadence'), { children: [
+					el('div', { class: 'nw-form' }, [
+						fieldEl(t('Cadence'), cadenceSel, {
+							hint: t('Report deadlines are generated for the next two periods once the project is active.')
+						}),
+						fieldEl(t('Interval (days)'), intervalIn, {
+							hint: t('Only for a custom cadence — 1 to 365 days.')
+						}),
+						el('div', { class: 'nw-btn-row' }, [
+							btn(t('Save cadence'), function () {
+								NW.api('/projects/' + pid, {
+									method: 'PUT', json: {
+										report_cadence: cadenceSel.value || null,
+										report_interval_days: cadenceSel.value === 'custom' ? parseInt(intervalIn.value, 10) : null
+									}
+								}).then(function () {
+									NW.toast('success', t('Cadence saved.'));
+									reload();
+								}).catch(NW.handleError);
+							}, 'nw-btn--primary')
+						])
+					])
+				]}));
+			}
 			if (caps.can_admin) {
 				var feedRegion = el('div', { class: 'nw-form' }, [loading()]);
 				host.appendChild(card(t('Calendar feed (ICS)'), { children: [feedRegion] }));
@@ -2732,7 +2971,7 @@
 
 	/* ---------- team & access ---------- */
 
-	var MEMBER_ROLES = [['member', 'Member'], ['finance', 'Finance'], ['admin', 'Admin']];
+	var MEMBER_ROLES = [['member', 'Member'], ['ap_lead', 'AP lead'], ['finance', 'Finance'], ['lead', 'Lead'], ['admin', 'Admin']];
 	var GRANT_SCOPES = [['soll_ist', 'Budget vs. actuals'], ['belege', 'Receipts'], ['nachweise', 'Usage reports']];
 
 	function renderTeam() {
@@ -2740,6 +2979,7 @@
 		host.innerHTML = '';
 		var actions = [];
 		actions.push({ label: t('Add member'), primary: true, onClick: function () { openMemberDialog(); } });
+		actions.push({ label: t('Add partner'), onClick: function () { openPartnerDialog(); } });
 		if (role.isPro) {
 			actions.push({ label: t('Grant auditor access'), onClick: function () { openGrantDialog(); } });
 		}
@@ -2747,27 +2987,62 @@
 		host.appendChild(loading());
 		Promise.all([
 			NW.api('/projects/' + pid + '/members'),
-			NW.api('/projects/' + pid + '/grants').catch(function () { return []; })
+			NW.api('/projects/' + pid + '/grants').catch(function () { return []; }),
+			NW.api('/projects/' + pid + '/partners').catch(function () { return []; })
 		]).then(function (res) {
 			var members = res[0] || [], grants = res[1] || [];
 			host.innerHTML = '';
 
 			host.appendChild(card(t('Members'), { children: [
-				tableEl([t('User'), t('Name'), t('Role'), ''],
+				tableEl([t('User'), t('Name'), t('Role'), t('Portal status'), t('Mail reminders'), ''],
 					members.map(function (m) {
 						var act = el('span', { class: 'nw-table-actions' });
-						var roleSel = selectEl('role', MEMBER_ROLES.map(function (r) { return [r[0], t(r[1])]; }), m.role);
-						roleSel.classList.add('nw-select--inline');
-						roleSel.setAttribute('aria-label', t('Role for %s', [m.uid]));
-						roleSel.addEventListener('change', function () {
-							NW.api('/projects/' + pid + '/members/' + encodeURIComponent(m.uid), {
-								method: 'PUT', json: { role: roleSel.value }
-							}).then(function () {
-								NW.toast('success', t('Role updated.'));
+						var isPartner = m.role === 'partner';
+						var roleCell;
+						if (isPartner) {
+							roleCell = stateBadge('partner', t('Partner'));
+						} else {
+							var roleSel = selectEl('role', MEMBER_ROLES.map(function (r) { return [r[0], t(r[1])]; }), m.role);
+							roleSel.classList.add('nw-select--inline');
+							roleSel.setAttribute('aria-label', t('Role for %s', [m.uid]));
+							roleSel.addEventListener('change', function () {
+								NW.api('/projects/' + pid + '/members/' + encodeURIComponent(m.uid), {
+									method: 'PUT', json: { role: roleSel.value }
+								}).then(function () {
+									NW.toast('success', t('Role updated.'));
+									reload();
+								}).catch(function (e) { NW.handleError(e); reload(); });
+							});
+							roleCell = roleSel;
+						}
+						var mailCb = inputEl('mail_remind_' + m.uid, { type: 'checkbox' });
+						mailCb.checked = m.mail_remind !== false;
+						mailCb.setAttribute('aria-label', t('Mail reminders for %s', [m.uid]));
+						mailCb.addEventListener('change', function () {
+							var req = isPartner
+								? NW.api('/projects/' + pid + '/partners/' + m.partner_id + '/mail-remind', {
+									method: 'PUT', json: { mail_remind: mailCb.checked }
+								})
+								: NW.api('/projects/' + pid + '/members/' + encodeURIComponent(m.uid), {
+									method: 'PUT', json: { mail_remind: mailCb.checked }
+								});
+							req.then(function () {
+								NW.toast('success', t('Mail reminders updated.'));
 								reload();
 							}).catch(function (e) { NW.handleError(e); reload(); });
 						});
-						if (!(m.uid === boot.uid && m.role === 'admin')) {
+						if (isPartner) {
+							if (m.portal_status !== 'revoked' && m.partner_id) {
+								act.appendChild(smallBtn(t('Revoke'), function () {
+									NW.confirmDialog(t('Revoke partner access'), t('Revoke the portal access of %s?', [m.email || m.uid]))
+										.then(function (ok) {
+											if (!ok) { return; }
+											NW.api('/projects/' + pid + '/partners/' + m.partner_id + '/revoke', { method: 'POST', json: {} })
+												.then(reload).catch(NW.handleError);
+										});
+								}));
+							}
+						} else if (!(m.uid === boot.uid && m.role === 'admin')) {
 							act.appendChild(smallBtn(t('Remove'), function () {
 								NW.confirmDialog(t('Remove member'), t('Remove %s from the project?', [m.uid]))
 									.then(function (ok) {
@@ -2777,7 +3052,14 @@
 									});
 							}));
 						}
-						return [m.uid, m.display_name || '—', roleSel, act];
+						return [
+							isPartner ? (m.email || m.uid) : m.uid,
+							m.display_name || '—',
+							roleCell,
+							m.portal_status ? stateBadge(m.portal_status, t(m.portal_status)) : '—',
+							mailCb,
+							act
+						];
 					}), { empty: t('No members.') })
 			]}));
 
@@ -2836,6 +3118,34 @@
 					uid: chosen, role: fd.get('role')
 				}}).then(function () {
 					NW.toast('success', t('Member added.'));
+					reload();
+				});
+			}
+		});
+	}
+
+	/* FM-06 partner directory: e-mail + name are the two primary fields;
+	   organisation/locale stay under "More options". Adding a partner
+	   creates the invited directory row (portal login arrives with
+	   FM-09) — no mail is sent from here. */
+	function openPartnerDialog() {
+		NW.openDialog({
+			title: t('Add partner'),
+			body: el('div', { class: 'nw-form' }, [
+				fieldEl(t('Email'), inputEl('email', { required: true, type: 'email' })),
+				fieldEl(t('Name'), inputEl('display_name')),
+				moreDetails(t('More options'), [
+					fieldEl(t('Organisation'), inputEl('org_name')),
+					fieldEl(t('Locale'), inputEl('locale', { value: 'de' }))
+				])
+			]),
+			submitLabel: t('Add partner'),
+			onSubmit: function (fd) {
+				return NW.api('/projects/' + pid + '/partners', { method: 'POST', json: {
+					email: fd.get('email'), display_name: fd.get('display_name') || '',
+					org_name: fd.get('org_name') || '', locale: fd.get('locale') || 'de'
+				}}).then(function () {
+					NW.toast('success', t('Partner added.'));
 					reload();
 				});
 			}
@@ -3038,7 +3348,7 @@
 	/* ---------- no project selected ---------- */
 
 	function renderProjectPicker() {
-		NW.pageActions([]);
+		NW.pageActions([{ label: '+ ' + t('New project'), primary: true, onClick: function () { openProjectDialog(); } }]);
 		host.innerHTML = '';
 		var projects = boot.projects || [];
 		if (!projects.length) {
@@ -3057,6 +3367,8 @@
 					stateBadge(p.state, t(p.state))
 				]),
 				el('div', { class: 'nw-card__body' }, [
+					el('p', { class: 'nw-muted', text: t('Created') + ': ' + (p.created_at ? NW.fmtDateTime(p.created_at) : '—') }),
+					el('p', { class: 'nw-muted', text: t('Last saved') + ': ' + (p.updated_at ? NW.fmtDateTime(p.updated_at) : '—') }),
 					el('a', {
 						class: 'nw-btn nw-btn--primary',
 						href: location.pathname + '?project=' + p.id + '&view=dashboard',
@@ -3073,6 +3385,7 @@
 
 	var VIEWS = {
 		dashboard: { fn: renderDashboard },
+		description: { fn: renderDescription },
 		finplan: { fn: renderFinplan },
 		workpackages: { fn: renderWorkPackages },
 		time: { fn: renderTime },

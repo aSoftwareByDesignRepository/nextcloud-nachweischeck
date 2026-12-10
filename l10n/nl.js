@@ -915,6 +915,15 @@ OC.L10N.register(
 	"—" : "—",
 	"— choose —" : "— kies —",
 	"— none —" : "— geen —",
-	"…or paste CSV" : "…of plak CSV"
+	"…or paste CSV" : "…of plak CSV",
+	"richtlinie" : "Funding guideline",
+	"antrag" : "Application",
+	"bescheid" : "Grant decision",
+	"nebenbestimmungen" : "Ancillary provisions",
+	"partner_in" : "Partner input",
+	"sonstiges" : "Other",
+	"invited" : "uitgenodigd",
+	"dropped" : "verwijderd",
+	"otp" : "OTP"
 	}
 );

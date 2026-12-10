@@ -11,6 +11,8 @@ declare(strict_types=1);
  * (summary + outcome, newest report wins within a period); the editor
  * stays responsible for the final text. Draft reports are excluded:
  * unsigned content must never leak into a funder-facing suggestion.
+ * Partner-portal submissions (author `partner:<id>`) are likewise
+ * excluded until lead-reviewed (accepted/signed) — FM-09 NN-01.
  */
 
 namespace OCA\NachweisCheck\Service;
@@ -24,6 +26,7 @@ class SachberichtComposer
 	public function __construct(
 		private readonly WorkPackageMapper $apMapper,
 		private readonly WorkReportMapper $reportMapper,
+		private readonly ?ProjectDescriptionService $descriptionService = null,
 	) {
 	}
 
@@ -39,6 +42,13 @@ class SachberichtComposer
 			$byPeriod = [];
 			foreach ($this->reportMapper->findByAp($ap->getId()) as $wr) {
 				if (!in_array($wr->getState(), ['submitted', 'accepted', 'signed'], true)) {
+					continue;
+				}
+				// FM-09 NN-01: partner input reaches funder-facing text only
+				// after lead review — an unreviewed partner submission must
+				// not leak into the Sachbericht suggestion.
+				if ($wr->getState() === 'submitted'
+					&& str_starts_with((string)$wr->getAuthorUid(), 'partner:')) {
 					continue;
 				}
 				$period = $wr->getPeriod();
@@ -70,5 +80,26 @@ class SachberichtComposer
 			];
 		}
 		return $out;
+	}
+
+	/**
+	 * @return array{description:array{ausgangslage:?string,ziele:?string,inhalt:?string,mehrwert:?string,updated_at:?string}, sections:list<array{ap_code:string, ap_title:string, blocks:list<array{period:string, text:string}>}>}
+	 */
+	public function composePayload(Project $project, string $fromYmd, string $toYmd): array
+	{
+		$description = [
+			'ausgangslage' => null, 'ziele' => null, 'inhalt' => null, 'mehrwert' => null, 'updated_at' => null,
+		];
+		$descSvc = $this->descriptionService;
+		if ($descSvc === null && class_exists(ProjectDescriptionService::class)) {
+			try { $descSvc = \OCP\Server::get(ProjectDescriptionService::class); } catch (\Throwable) { $descSvc = null; }
+		}
+		if ($descSvc !== null) {
+			try { $description = $descSvc->getForProject($project->getId()); } catch (\Throwable) {}
+		}
+		return [
+			'description' => $description,
+			'sections' => $this->compose($project, $fromYmd, $toYmd),
+		];
 	}
 }

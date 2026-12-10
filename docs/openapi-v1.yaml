@@ -19,12 +19,22 @@ paths:
     post: {tags: [projects], summary: Create funded project}
   /projects/{projectId}:
     get: {tags: [projects], summary: Project detail incl. soll_ist + work_packages + deadlines}
-    put: {tags: [projects], summary: 'Update project settings {retention_years:1-50} — audited (admin)'}
+    put: {tags: [projects], summary: 'Update project settings {retention_years:1-50, report_cadence:weekly|monthly|custom|null, report_interval_days:1-365 custom only} — audited, cadence re-derives report deadlines (admin)'}
     delete: {tags: [projects], summary: Delete (draft only)}
   /projects/{projectId}/activate:
     post: {tags: [projects], summary: Activate (requires mapped APs + active plan)}
   /projects/{projectId}/state/{target}:
-    post: {tags: [projects], summary: Transition draft|active|closing|closed}
+    post: {tags: [projects], summary: Transition draft|submitted|active|closing|closed|rejected}
+  /projects/{projectId}/description:
+    get: {tags: [planning], summary: Project description fields, null when unfilled}
+    put: {tags: [planning], summary: Update description fields max 20000 chars, 422 desc_too_long (admin)}
+  /projects/{projectId}/documents:
+    get: {tags: [planning], summary: Typed project documents linked to Files nodes}
+    post: {tags: [planning], summary: Link a visible Files node as project document (admin)}
+  /projects/{projectId}/documents/{id}:
+    delete: {tags: [planning], summary: Remove document link, the Files node stays (admin)}
+  /projects/{projectId}/documents/{id}/review:
+    post: {tags: [planning], summary: 'Lead reviews a partner-submitted document, clearing needs_review (admin|lead)'}
   /projects/{projectId}/finplan/versions:
     get: {tags: [finplan]}
   /projects/{projectId}/finplan/draft:
@@ -41,6 +51,14 @@ paths:
     put: {tags: [workpackages], summary: Map AP to positions (>=1 required)}
   /projects/{projectId}/workpackages/{apId}/close:
     post: {tags: [workpackages]}
+  /projects/{projectId}/workpackages/{apId}/steps:
+    get: {tags: [workpackages], summary: Work steps of one AP ordered by sort}
+    post: {tags: [workpackages], summary: Create work step (finance)}
+  /projects/{projectId}/workpackages/{apId}/steps/{stepId}:
+    put: {tags: [workpackages], summary: Update work step title/text/sort (finance)}
+    delete: {tags: [workpackages], summary: Delete work step (finance)}
+  /projects/{projectId}/workpackages/{apId}/steps/{stepId}/done:
+    post: {tags: [workpackages], summary: Toggle step done flag, audit-free (finance)}
   /projects/{projectId}/time-entries:
     get: {tags: [time], parameters: [{name: from, in: query}, {name: to, in: query}]}
     post: {tags: [time], summary: Rate resolved from dated history at insert}
@@ -105,8 +123,15 @@ paths:
     get: {tags: [admin]}
     post: {tags: [admin]}
   /projects/{projectId}/members/{uid}:
-    put: {tags: [admin]}
+    put: {tags: [admin], summary: 'Update internal member {role: admin|lead|finance|ap_lead|member, mail_remind?: bool} (admin|lead)'}
     delete: {tags: [admin]}
+  /projects/{projectId}/partners:
+    get: {tags: [admin], summary: Partner directory incl. portal status (admin|lead)}
+    post: {tags: [admin], summary: 'Add partner {email, display_name?, org_name?, locale?} — creates invited row + partner mirror member, no mail yet (admin|lead)'}
+  /projects/{projectId}/partners/{partnerId}/revoke:
+    post: {tags: [admin], summary: Revoke partner portal access (admin|lead)}
+  /projects/{projectId}/partners/{partnerId}/mail-remind:
+    put: {tags: [admin], summary: 'Toggle partner reminder mail opt-out {mail_remind: bool} (admin|lead)'}
   /projects/{projectId}/grants:
     get: {tags: [admin]}
     post: {tags: [admin], summary: 'Auditor grant {nc_uid,name,firm,valid_from,valid_to,scope?}'}
@@ -226,6 +251,65 @@ paths:
     post: {tags: [agent], summary: 'Revoke an agent token (app admin)'}
   /agent/v1/tokens/{id}/rotate:
     post: {tags: [agent], summary: 'Rotate an agent token secret; old secret dies immediately (app admin)'}
+  /agent/v1/webhooks:
+    get: {tags: [agent], summary: 'List outbound agent webhooks (app admin)'}
+    post: {tags: [agent], summary: 'Create an outbound agent webhook (app admin)'}
+  /agent/v1/webhooks/{id}:
+    delete: {tags: [agent], summary: 'Delete an outbound agent webhook (app admin)'}
+  /agent/v1/webhooks/{id}/test:
+    post: {tags: [agent], summary: 'Send a test event to an outbound agent webhook (app admin)'}
+  /projects/{projectId}/partners/{partnerId}:
+    delete: {tags: [admin], summary: 'DSGVO partner deletion — anonymised, submissions stay (admin|lead)'}
+  /projects/{projectId}/partners/{partnerId}/invite:
+    post: {tags: [admin], summary: 'Send/queue partner portal invite (OTP/magic-link mail). Capped (3/24h per partner). Constant-path at auth layer; admin action audited.'}
+  # ---- Partner portal (FM-09, public guest surface, outside /api/v1) -----
+  /portal:
+    get: {tags: [portal], summary: 'Partner portal login shell (PublicPage, no session).', security: []}
+  /portal/{token}:
+    get: {tags: [portal], summary: 'Partner portal shell carrying session/magic token in path (PublicPage). Token is not consumed by GET.', security: []}
+  /api/portal/auth/request:
+    post: {tags: [portal], summary: 'Request OTP/magic login link. Constant-path response {accepted:true} for known+unknown+capped emails (no existence oracle).', security: []}
+  /api/portal/auth/verify:
+    post: {tags: [portal], summary: 'Verify OTP code; issues portal session cookie (HttpOnly, SameSite=Lax) and returns scoped token.', security: []}
+  /api/portal/auth/magic/{token}:
+    post: {tags: [portal], summary: 'Consume magic-link token (single-use) and issue portal session.', security: []}
+  /api/portal/auth/logout:
+    post: {tags: [portal], summary: 'Revoke current portal session.', security: []}
+  /api/portal/{token}/overview:
+    get: {tags: [portal], summary: 'Scoped overview (whitelist): project identity, own APs/steps, upcoming deadlines, own reports/docs. No finance/salary/foreign PII.', security: []}
+  /api/portal/{token}/reports:
+    post: {tags: [portal], summary: 'Create partner work report (submitted, author=partner:<id>). Requires X-NW-Portal: 1 and live session recheck in TX.', security: []}
+  /api/portal/{token}/reports/{id}:
+    delete: {tags: [portal], summary: 'Delete own pre-review submitted report. Requires X-NW-Portal: 1 and TX session recheck.', security: []}
+  /api/portal/{token}/docs:
+    post: {tags: [portal], summary: 'Upload partner document (finfo allowlist pdf/jpg/png/zip, <=20MB, <=10/day). Stored as partner_in needs_review. Requires X-NW-Portal: 1 and TX session recheck.', security: []}
+  /api/portal/{token}/docs/{id}:
+    delete: {tags: [portal], summary: 'Delete own pre-review partner document. Requires X-NW-Portal: 1 and TX session recheck.', security: []}
+  /projects/{projectId}/partners/{partnerId}/invite:
+    post: {tags: [admin], summary: 'Resend partner invite mail (max 3, 24h apart) (admin|lead)'}
+  /portal:
+    get: {tags: [portal], summary: Partner portal login shell (public)}
+  /portal/{token}:
+    get: {tags: [portal], summary: Partner portal shell with session or magic token (public)}
+  /api/portal/auth/request:
+    post: {tags: [portal], summary: 'Request sign-in code — constant response, unknown mail discarded (public)'}
+  /api/portal/auth/verify:
+    post: {tags: [portal], summary: 'Verify code, issue portal sessions (public)'}
+  /api/portal/auth/magic/{token}:
+    post: {tags: [portal], summary: 'Consume magic link token, issue portal sessions (public)'}
+  /api/portal/auth/logout:
+    post: {tags: [portal], summary: Revoke portal session (public)}
+  /api/portal/{token}/overview:
+    get: {tags: [portal], summary: 'Whitelist overview — own APs, deadlines, reports, documents (token)'}
+  /api/portal/{token}/reports:
+    post: {tags: [portal], summary: 'Submit work report for lead review (header X-NW-Portal required)'}
+  /api/portal/{token}/reports/{id}:
+    delete: {tags: [portal], summary: 'Delete own report before review (header X-NW-Portal required)'}
+  /api/portal/{token}/docs:
+    post: {tags: [portal], summary: 'Upload document PDF/JPG/PNG/ZIP, max 20 MB, 10/day (header X-NW-Portal required)'}
+  /api/portal/{token}/docs/{id}:
+    delete: {tags: [portal], summary: 'Delete own document before review (header X-NW-Portal required)'}
+
 components:
   securitySchemes:
     basicAuth: {type: http, scheme: basic}

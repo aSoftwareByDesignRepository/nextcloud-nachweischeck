@@ -915,6 +915,15 @@ OC.L10N.register(
 	"—" : "—",
 	"— choose —" : "— 请选择 —",
 	"— none —" : "— 无 —",
-	"…or paste CSV" : "……或粘贴 CSV"
+	"…or paste CSV" : "……或粘贴 CSV",
+	"richtlinie" : "Funding guideline",
+	"antrag" : "Application",
+	"bescheid" : "Grant decision",
+	"nebenbestimmungen" : "Ancillary provisions",
+	"partner_in" : "Partner input",
+	"sonstiges" : "Other",
+	"invited" : "已邀请",
+	"dropped" : "已丢弃",
+	"otp" : "OTP"
 	}
 );

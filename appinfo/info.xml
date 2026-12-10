@@ -84,7 +84,7 @@ Eine Kante stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (ht
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
 	]]></description>
-	<version>0.4.3</version>
+	<version>0.7.0</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
 	<namespace>NachweisCheck</namespace>
@@ -136,6 +136,7 @@ Eine Kante stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (ht
 	</repair-steps>
 	<background-jobs>
 		<job>OCA\NachweisCheck\BackgroundJob\DeadlineReminderJob</job>
+		<job>OCA\NachweisCheck\BackgroundJob\MailOutboxJob</job>
 		<job>OCA\NachweisCheck\BackgroundJob\GapReminderJob</job>
 	</background-jobs>
 </info>

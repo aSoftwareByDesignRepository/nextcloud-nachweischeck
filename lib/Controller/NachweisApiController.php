@@ -192,7 +192,7 @@ class NachweisApiController extends NwApiController
 		if (!PeriodUtil::isValidYmd($from) || !PeriodUtil::isValidYmd($to) || $to < $from) {
 			throw new ValidationException(['period' => 'Invalid period.']);
 		}
-		return $this->ok($this->sachbericht->compose($p, $from, $to));
+		return $this->ok($this->sachbericht->composePayload($p, $from, $to));
 	}
 
 	private function serialize($n): array

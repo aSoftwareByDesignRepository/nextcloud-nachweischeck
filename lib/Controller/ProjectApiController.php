@@ -174,6 +174,10 @@ class ProjectApiController extends NwApiController
 			'financing_mode' => $p->getFinancingMode(),
 			'retention_years' => $p->getRetentionYears(),
 			'state' => $p->getState(),
+			'report_cadence' => $p->getReportCadence(),
+			'report_interval_days' => $p->getReportIntervalDays(),
+			'created_at' => $p->getCreatedAt()?->format(\DateTime::ATOM),
+			'updated_at' => $p->getUpdatedAt()?->format(\DateTime::ATOM),
 			'capabilities' => $this->perm->capabilities($p->getId(), $uid),
 		];
 	}

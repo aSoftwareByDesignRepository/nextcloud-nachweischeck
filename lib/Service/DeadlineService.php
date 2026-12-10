@@ -78,6 +78,35 @@ class DeadlineService
 			$d->setCreatedAt($now);
 			$this->mapper->insert($d);
 		}
+		// Report cadence rows (FM-07): only for active projects with a
+		// configured cadence. Duplicates are caught on the unique index —
+		// never pre-checked (TOCTOU); the existingKeys unset below is pure
+		// leftover bookkeeping so a kept row is not deleted as obsolete.
+		if ($project->getState() === 'active') {
+			$reports = DeadlineCalculator::reportFor(
+				$project->getReportCadence(),
+				$project->getReportIntervalDays(),
+				$project->getBewStart()?->format('Y-m-d'),
+				(new \DateTimeImmutable('today'))->format('Y-m-d'),
+			);
+			foreach ($reports as $w) {
+				unset($existingKeys[$w['dedupe_key']]);
+				$d = new Deadline();
+				$d->setProjectId($project->getId());
+				$d->setKind($w['kind']);
+				$d->setDueDate(new \DateTime($w['due_date']));
+				$d->setDedupeKey($w['dedupe_key']);
+				$d->setCreatedAt($now);
+				try {
+					$this->mapper->insert($d);
+				} catch (\OCP\DB\Exception $e) {
+					if ($e->getReason() !== \OCP\DB\Exception::REASON_UNIQUE_CONSTRAINT_VIOLATION) {
+						throw $e;
+					}
+				}
+			}
+		}
+
 		// Obsolete computed deadlines disappear — but keep ones already
 		// notified so the audit trail of reminders stays consistent.
 		foreach ($existingKeys as $leftover) {

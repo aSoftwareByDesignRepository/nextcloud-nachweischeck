@@ -28,7 +28,13 @@ class PermissionService
 	public const ROLE_ADMIN = 'admin';
 	public const ROLE_FINANCE = 'finance';
 	public const ROLE_MEMBER = 'member';
+	public const ROLE_LEAD = 'lead';
+	public const ROLE_AP_LEAD = 'ap_lead';
+	public const ROLE_PARTNER = 'partner';
 	public const ROLE_AUDITOR = 'auditor';
+
+	/** Roles assignable to internal NC accounts (partner rows are created via PartnerService only). */
+	public const ASSIGNABLE_ROLES = [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_MEMBER, self::ROLE_LEAD, self::ROLE_AP_LEAD];
 
 	public function __construct(
 		private readonly ProjectMemberMapper $memberMapper,
@@ -62,19 +68,25 @@ class PermissionService
 	{
 		$role = $this->roleIn($projectId, $uid);
 		$isAuditor = $role === null && $this->grantMapper->activeFor($projectId, $uid) !== null;
+		// FM-06: lead shares the admin gate (incl. description/document
+		// edits from Slice 1); ap_lead books like a member; partner rows
+		// (uid 'partner:<id>') carry NO NC-app capabilities — their surface
+		// is the scoped portal API (FM-09, Slice 3).
+		$internal = $role !== null && $role !== self::ROLE_PARTNER;
 		return [
 			'role' => $role ?? ($isAuditor ? self::ROLE_AUDITOR : null),
-			'can_view' => $role !== null || $isAuditor,
-			'can_book' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_MEMBER], true),
-			'can_finance' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE], true),
-			'can_admin' => $role === self::ROLE_ADMIN,
-			'can_see_rates' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE], true),
+			'can_view' => $internal || $isAuditor,
+			'can_book' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_MEMBER, self::ROLE_LEAD, self::ROLE_AP_LEAD], true),
+			'can_finance' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_LEAD], true),
+			'can_admin' => in_array($role, [self::ROLE_ADMIN, self::ROLE_LEAD], true),
+			'can_see_rates' => in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_LEAD], true),
 		];
 	}
 
 	public function requireView(int $projectId, string $uid): void
 	{
-		if ($this->roleIn($projectId, $uid) !== null) {
+		$role = $this->roleIn($projectId, $uid);
+		if ($role !== null && $role !== self::ROLE_PARTNER) {
 			return;
 		}
 		$grant = $this->grantMapper->activeFor($projectId, $uid);
@@ -87,7 +99,7 @@ class PermissionService
 
 	public function requireBook(int $projectId, string $uid): void
 	{
-		if (!in_array($this->roleIn($projectId, $uid), [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_MEMBER], true)) {
+		if (!in_array($this->roleIn($projectId, $uid), [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_MEMBER, self::ROLE_LEAD, self::ROLE_AP_LEAD], true)) {
 			throw new NotFoundException();
 		}
 	}
@@ -98,7 +110,7 @@ class PermissionService
 		if ($role === null) {
 			throw new NotFoundException();
 		}
-		if (!in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE], true)) {
+		if (!in_array($role, [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_LEAD], true)) {
 			throw new ForbiddenException('Finance role required.');
 		}
 	}
@@ -109,13 +121,13 @@ class PermissionService
 		if ($role === null) {
 			throw new NotFoundException();
 		}
-		if ($role !== self::ROLE_ADMIN) {
-			throw new ForbiddenException('Project admin role required.');
+		if (!in_array($role, [self::ROLE_ADMIN, self::ROLE_LEAD], true)) {
+			throw new ForbiddenException('Project admin or lead role required.');
 		}
 	}
 
 	public function canSeeRates(int $projectId, string $uid): bool
 	{
-		return in_array($this->roleIn($projectId, $uid), [self::ROLE_ADMIN, self::ROLE_FINANCE], true);
+		return in_array($this->roleIn($projectId, $uid), [self::ROLE_ADMIN, self::ROLE_FINANCE, self::ROLE_LEAD], true);
 	}
 }

@@ -94,9 +94,12 @@ trait NwFixture
 			foreach ($verIds as $vid) {
 				$posIds = array_merge($posIds, $this->nwIdsBy('nw_position', 'plan_ver_id', $vid));
 			}
+			$partnerIds = $this->nwIdsBy('nw_partner', 'project_id', $pid);
 
 			$this->nwDeleteIn('nw_ap_position', 'ap_id', $apIds);
 			$this->nwDeleteIn('nw_ap_position', 'position_id', $posIds);
+			$this->nwDeleteIn('nw_apstep', 'ap_id', $apIds);
+			$this->nwDeleteIn('nw_psess', 'partner_id', $partnerIds);
 			$this->nwDeleteIn('nw_workreport', 'ap_id', $apIds);
 			$this->nwDeleteIn('nw_receipt_split', 'receipt_id', $receiptIds);
 			$this->nwDeleteIn('nw_receipt_split', 'position_id', $posIds);
@@ -112,6 +115,8 @@ trait NwFixture
 				'nw_timesheet', 'nw_nachweis', 'nw_audit_event',
 				'nw_auditor_grant', 'nw_deadline', 'nw_import_batch',
 				'nw_cofunder', 'nw_drawdown', 'nw_claim',
+				// Slice 1-3 planning/portal tables (project-scoped)
+				'nw_pdesc', 'nw_pdoc', 'nw_partner', 'nw_outbox',
 			] as $table) {
 				$this->nwDelete($table, 'project_id', $pid);
 			}

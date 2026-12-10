@@ -210,6 +210,12 @@ class NachweisService
 				if ($wr->getPeriod() < $periodStart || $wr->getPeriod() > $periodEnd) {
 					continue;
 				}
+				// FM-09 NN-01: unreviewed partner submissions must not enter
+				// the stored funder payload (review gate before export).
+				if (str_starts_with((string)$wr->getAuthorUid(), 'partner:')
+					&& !in_array($wr->getState(), ['accepted', 'signed'], true)) {
+					continue;
+				}
 				$reports[] = [
 					'period' => $wr->getPeriod(),
 					'state' => $wr->getState(),

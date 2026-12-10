@@ -13,6 +13,7 @@ namespace OCA\NachweisCheck\Controller;
 
 use OCA\NachweisCheck\Db\AuditorGrantMapper;
 use OCA\NachweisCheck\Db\AuditorReadMapper;
+use OCA\NachweisCheck\Db\Partner;
 use OCA\NachweisCheck\Db\ProjectMember;
 use OCA\NachweisCheck\Db\ProjectMemberMapper;
 use OCA\NachweisCheck\Exception\ForbiddenException;
@@ -22,6 +23,7 @@ use OCA\NachweisCheck\Service\AccessDoorService;
 use OCA\NachweisCheck\Service\AuditorService;
 use OCA\NachweisCheck\Service\LicenseService;
 use OCA\NachweisCheck\Service\MobileSeatService;
+use OCA\NachweisCheck\Service\PartnerService;
 use OCA\NachweisCheck\Service\PermissionService;
 use OCA\NachweisCheck\Service\ProjectService;
 use OCA\NachweisCheck\Service\AuditService;
@@ -50,6 +52,7 @@ class AdminApiController extends NwApiController
 		private readonly IUserManager $userManager,
 		private readonly \OCP\IGroupManager $groupManager,
 		private readonly \OCP\IConfig $config,
+		private readonly PartnerService $partnerSvc,
 	) {
 		parent::__construct($appName, $request, $userSession, $door, $perm);
 	}
@@ -61,13 +64,26 @@ class AdminApiController extends NwApiController
 	{
 		$uid = $this->uid();
 		$this->perm->requireView($projectId, $uid);
+		$partnersById = [];
+		foreach ($this->partnerSvc->list($projectId) as $p) {
+			$partnersById[(int)$p->getId()] = $p;
+		}
 		$out = [];
 		foreach ($this->memberMapper->findByProject($projectId) as $m) {
 			// Prefer the live display name; the stored snapshot is the
 			// fallback for deactivated/deleted accounts (spec §9).
+			$partner = null;
+			if ($m->getRole() === PermissionService::ROLE_PARTNER
+				&& preg_match('/^partner:(\d+)$/', $m->getUid(), $mm)) {
+				$partner = $partnersById[(int)$mm[1]] ?? null;
+			}
 			$out[] = [
 				'uid' => $m->getUid(), 'role' => $m->getRole(),
 				'display_name' => $this->userManager->get($m->getUid())?->getDisplayName() ?: $m->getDisplayName(),
+				'mail_remind' => (bool)$m->getMailRemind(),
+				'email' => $partner?->getEmail(),
+				'partner_id' => $partner !== null ? (int)$partner->getId() : null,
+				'portal_status' => $partner?->getState(),
 			];
 		}
 		return $this->ok($out);
@@ -81,7 +97,7 @@ class AdminApiController extends NwApiController
 		$in = $this->params();
 		$uid = trim((string)($in['uid'] ?? ''));
 		$role = (string)($in['role'] ?? 'member');
-		if (!in_array($role, [PermissionService::ROLE_ADMIN, PermissionService::ROLE_FINANCE, PermissionService::ROLE_MEMBER], true)) {
+		if (!in_array($role, PermissionService::ASSIGNABLE_ROLES, true)) {
 			throw new ValidationException(['role' => 'Invalid role.']);
 		}
 		$target = $this->userManager->get($uid);
@@ -98,6 +114,7 @@ class AdminApiController extends NwApiController
 		$m->setUid($uid);
 		$m->setRole($role);
 		$m->setDisplayName($target->getDisplayName());
+		$m->setMailRemind(true);
 		$m->setCreatedAt(new \DateTime());
 		$m = $this->memberMapper->insert($m);
 		$this->audit->record($projectId, 'project_member', $m->getId(), 'add', $actor, null, [
@@ -112,19 +129,49 @@ class AdminApiController extends NwApiController
 		$actor = $this->uid();
 		$this->perm->requireAdmin($projectId, $actor);
 		$in = $this->params();
-		$role = (string)($in['role'] ?? '');
-		if (!in_array($role, [PermissionService::ROLE_ADMIN, PermissionService::ROLE_FINANCE, PermissionService::ROLE_MEMBER], true)) {
-			throw new ValidationException(['role' => 'Invalid role.']);
-		}
 		$m = $this->memberMapper->findByProjectAndUid($projectId, $uid);
 		if ($m === null) {
 			throw new NotFoundException();
 		}
-		$before = $m->getRole();
-		$m->setRole($role);
-		$this->memberMapper->update($m);
-		$this->audit->record($projectId, 'project_member', $m->getId(), 'set_role', $actor, ['role' => $before], ['role' => $role]);
-		return $this->ok(['uid' => $uid, 'role' => $role]);
+		if ($m->getRole() === PermissionService::ROLE_PARTNER) {
+			throw new ValidationException(['role' => 'Partner membership is managed via the partner directory.']);
+		}
+		$fields = [];
+		if (array_key_exists('role', $in)) {
+			$role = (string)$in['role'];
+			if (!in_array($role, PermissionService::ASSIGNABLE_ROLES, true)) {
+				$fields['role'] = 'Invalid role.';
+			}
+		}
+		$mailRemind = null;
+		if (array_key_exists('mail_remind', $in)) {
+			$mailRemind = filter_var($in['mail_remind'], FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+			if ($mailRemind === null) {
+				$fields['mail_remind'] = 'Invalid value.';
+			}
+		}
+		if ($fields !== [] || (!array_key_exists('role', $in) && $mailRemind === null)) {
+			throw new ValidationException($fields !== [] ? $fields : ['role' => 'Invalid role.']);
+		}
+		$beforeRole = $m->getRole();
+		$beforeMail = (bool)$m->getMailRemind();
+		if (array_key_exists('role', $in)) {
+			$m->setRole((string)$in['role']);
+		}
+		if ($mailRemind !== null) {
+			$m->setMailRemind($mailRemind);
+		}
+		$m = $this->memberMapper->update($m);
+		if (array_key_exists('role', $in)) {
+			$this->audit->record($projectId, 'project_member', $m->getId(), 'set_role', $actor, ['role' => $beforeRole], ['role' => $m->getRole()]);
+		}
+		if ($mailRemind !== null) {
+			$this->audit->record($projectId, 'project_member', $m->getId(), 'mail_remind', $actor, ['mail_remind' => $beforeMail], ['mail_remind' => $mailRemind]);
+		}
+		return $this->ok([
+			'uid' => $uid, 'role' => $m->getRole(),
+			'mail_remind' => (bool)$m->getMailRemind(),
+		]);
 	}
 
 	#[NoAdminRequired]
@@ -136,12 +183,104 @@ class AdminApiController extends NwApiController
 		if ($m === null) {
 			throw new NotFoundException();
 		}
+		if ($m->getRole() === PermissionService::ROLE_PARTNER) {
+			throw new ValidationException(['uid' => 'Partner membership is managed via the partner directory.']);
+		}
 		if ($uid === $actor && $m->getRole() === PermissionService::ROLE_ADMIN) {
 			throw new ValidationException(['uid' => 'You cannot remove your own admin role.']);
 		}
 		$this->memberMapper->delete($m);
 		$this->audit->record($projectId, 'project_member', $m->getId(), 'remove', $actor, ['uid' => $uid, 'role' => $m->getRole()]);
 		return $this->ok(['removed' => true]);
+	}
+
+	// ---- partners (FM-06 directory; portal auth is FM-09) -----------------
+
+	#[NoAdminRequired]
+	public function partners(int $projectId): JSONResponse
+	{
+		$uid = $this->uid();
+		$this->perm->requireAdmin($projectId, $uid);
+		$out = [];
+		foreach ($this->partnerSvc->list($projectId) as $p) {
+			$out[] = $this->serializePartner($p);
+		}
+		return $this->ok($out);
+	}
+
+	#[NoAdminRequired]
+	public function createPartner(int $projectId): JSONResponse
+	{
+		$actor = $this->uid();
+		$this->perm->requireAdmin($projectId, $actor);
+		$in = $this->params();
+		$partner = $this->partnerSvc->create(
+			$projectId,
+			(string)($in['email'] ?? ''),
+			isset($in['display_name']) ? (string)$in['display_name'] : null,
+			isset($in['org_name']) ? (string)$in['org_name'] : null,
+			isset($in['locale']) ? (string)$in['locale'] : null,
+			$actor,
+		);
+		return $this->ok($this->serializePartner($partner), 201);
+	}
+
+	#[NoAdminRequired]
+	public function revokePartner(int $projectId, int $partnerId): JSONResponse
+	{
+		$actor = $this->uid();
+		$this->perm->requireAdmin($projectId, $actor);
+		$partner = $this->partnerSvc->revoke($projectId, $partnerId, $actor);
+		return $this->ok($this->serializePartner($partner));
+	}
+
+	#[NoAdminRequired]
+	public function updatePartnerMailRemind(int $projectId, int $partnerId): JSONResponse
+	{
+		$actor = $this->uid();
+		$this->perm->requireAdmin($projectId, $actor);
+		$in = $this->params();
+		$remind = filter_var($in['mail_remind'] ?? null, FILTER_VALIDATE_BOOLEAN, FILTER_NULL_ON_FAILURE);
+		if ($remind === null) {
+			throw new ValidationException(['mail_remind' => 'Invalid value.']);
+		}
+		$partner = $this->partnerSvc->setMailRemind($projectId, $partnerId, $remind, $actor);
+		return $this->ok($this->serializePartner($partner));
+	}
+
+	#[NoAdminRequired]
+	public function invitePartner(int $projectId, int $partnerId): JSONResponse
+	{
+		$actor = $this->uid();
+		$this->perm->requireAdmin($projectId, $actor);
+		$sent = $this->partnerSvc->resendInvite($projectId, $partnerId, $actor);
+		$partner = $this->partnerSvc->getOrFail($projectId, $partnerId);
+		return $this->ok($this->serializePartner($partner) + ['invite_sent' => $sent]);
+	}
+
+	#[NoAdminRequired]
+	public function deletePartner(int $projectId, int $partnerId): JSONResponse
+	{
+		$actor = $this->uid();
+		$this->perm->requireAdmin($projectId, $actor);
+		$partner = $this->partnerSvc->anonymize($projectId, $partnerId, $actor);
+		return $this->ok($this->serializePartner($partner));
+	}
+
+	private function serializePartner(Partner $p): array
+	{
+		return [
+			'id' => (int)$p->getId(),
+			'uid' => PartnerService::memberUid((int)$p->getId()),
+			'email' => $p->getEmail(),
+			'display_name' => $p->getDisplayName(),
+			'org_name' => $p->getOrgName(),
+			'state' => $p->getState(),
+			'locale' => $p->getLocale(),
+			'mail_remind' => (bool)$p->getMailRemind(),
+			'created_at' => $p->getCreatedAt()?->format(\DateTime::ATOM),
+			'last_login_at' => $p->getLastLoginAt()?->format(\DateTime::ATOM),
+		];
 	}
 
 	// ---- auditor grants ---------------------------------------------------

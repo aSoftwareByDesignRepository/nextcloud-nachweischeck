@@ -257,6 +257,42 @@ class ProjectServiceTest extends TestCase
 		}
 	}
 
+	public function testActivateFromSubmitted(): void
+	{
+		$planVers = $this->createMock(FinplanVersionMapper::class);
+		$v = new FinplanVersion();
+		$v->setId(3);
+		$planVers->method('activeFor')->willReturn($v);
+		$projects = $this->createMock(ProjectMapper::class);
+		$projects->method('update')->willReturnCallback(fn($p) => $p);
+		$self = new Project();
+		$self->setId(1);
+		$self->setState('submitted');
+		$projects->method('findForUid')->with('admin')->willReturn([$self]);
+		$m = $this->svc(['planVers' => $planVers, 'projects' => $projects]);
+		$p = $m['svc']->activate($this->project('submitted'), 'admin');
+		$this->assertSame('active', $p->getState());
+	}
+
+	public function testTransitionLifecycleSubmissionStates(): void
+	{
+		$projects = $this->createMock(ProjectMapper::class);
+		$projects->method('update')->willReturnCallback(fn($p) => $p);
+		$m = $this->svc(['projects' => $projects]);
+		$this->assertSame('submitted', $m['svc']->transition($this->project('draft'), 'submitted', 'admin')->getState());
+		$this->assertSame('rejected', $m['svc']->transition($this->project('draft'), 'rejected', 'admin')->getState());
+		$this->assertSame('draft', $m['svc']->transition($this->project('submitted'), 'draft', 'admin')->getState());
+		$this->assertSame('rejected', $m['svc']->transition($this->project('submitted'), 'rejected', 'admin')->getState());
+		foreach ([['submitted', 'active'], ['submitted', 'closing'], ['rejected', 'draft'], ['draft', 'active']] as [$from, $to]) {
+			try {
+				$m['svc']->transition($this->project($from), $to, 'admin');
+				$this->fail("{$from} -> {$to} must be refused");
+			} catch (ConflictException $e) {
+				$this->assertSame('INVALID_STATE', $e->getErrorCode());
+			}
+		}
+	}
+
 	public function testUpdateSettingsRetentionAudited(): void
 	{
 		$p = $this->project('active');
