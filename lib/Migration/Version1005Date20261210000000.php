@@ -48,7 +48,7 @@ class Version1005Date20261210000000 extends SimpleMigrationStep
 			$t->addColumn('file_id', 'bigint', ['notnull' => true]);
 			$t->addColumn('label', 'string', ['length' => 200, 'notnull' => false]);
 			$t->addColumn('source', 'string', ['length' => 16, 'notnull' => true, 'default' => 'internal']);
-			$t->addColumn('needs_review', 'boolean', ['notnull' => true, 'default' => false]);
+			$t->addColumn('needs_review', 'boolean', ['notnull' => false, 'default' => false]);
 			$t->addColumn('uploaded_by', 'string', ['length' => 64, 'notnull' => true]);
 			$t->addColumn('created_at', 'datetime', ['notnull' => true]);
 			$t->setPrimaryKey(['id'], 'nw_pdoc_pk');

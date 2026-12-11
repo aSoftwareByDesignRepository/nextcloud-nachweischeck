@@ -93,7 +93,9 @@ class Application extends App implements IBootstrap
 				$c->query(\OCA\NachweisCheck\Agent\AgentAuditMapper::class),
 				$c->query(\Psr\Log\LoggerInterface::class),
 				'nachweischeck',
-				$c->query(\OCA\NachweisCheck\Agent\AgentWebhookDispatcher::class)
+				$c->query(\OCA\NachweisCheck\Agent\AgentWebhookDispatcher::class),
+				$c->query(\OCA\NachweisCheck\Agent\AgentAccessGate::class),
+				$c->query(\OCP\L10N\IFactory::class),
 			);
 		});
 		$context->registerMiddleware(\OCA\NachweisCheck\Middleware\AgentAuthMiddleware::class);
@@ -150,7 +152,9 @@ class Application extends App implements IBootstrap
 				$c->get(\Psr\Log\LoggerInterface::class),
 			);
 		});
-		$context->registerService(\OCA\NachweisCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\NachweisCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(\OCP\IConfig::class), self::APP_ID));
+		$context->registerService(\OCA\NachweisCheck\ConfigTransfer\TransferPendingStore::class, fn ($c) => new \OCA\NachweisCheck\ConfigTransfer\TransferPendingStore($c->get(IRootFolder::class), $c->get(\OCP\IConfig::class), self::APP_ID,
+			$c->get(\Psr\Log\LoggerInterface::class),
+		));
 		$context->registerService(\OCA\NachweisCheck\ConfigTransfer\TransferReceiptStore::class, fn ($c) => new \OCA\NachweisCheck\ConfigTransfer\TransferReceiptStore($c->get(\OCP\IConfig::class), self::APP_ID));
 		$context->registerService(\OCA\NachweisCheck\ConfigTransfer\TransferService::class, function ($c): \OCA\NachweisCheck\ConfigTransfer\TransferService {
 			return new \OCA\NachweisCheck\ConfigTransfer\TransferService(

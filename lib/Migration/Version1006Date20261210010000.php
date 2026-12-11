@@ -36,7 +36,7 @@ class Version1006Date20261210010000 extends SimpleMigrationStep
 			$t->addColumn('title', 'string', ['length' => 190, 'notnull' => true]);
 			$t->addColumn('text', 'text', ['notnull' => false]);
 			$t->addColumn('sort', 'integer', ['notnull' => true, 'default' => 0]);
-			$t->addColumn('done', 'boolean', ['notnull' => true, 'default' => false]);
+			$t->addColumn('done', 'boolean', ['notnull' => false, 'default' => false]);
 			$t->addColumn('created_at', 'datetime', ['notnull' => true]);
 			$t->addColumn('updated_at', 'datetime', ['notnull' => true]);
 			$t->setPrimaryKey(['id'], 'nw_apstep_pk');
@@ -52,7 +52,7 @@ class Version1006Date20261210010000 extends SimpleMigrationStep
 			$t->addColumn('org_name', 'string', ['length' => 190, 'notnull' => false]);
 			$t->addColumn('state', 'string', ['length' => 16, 'notnull' => true, 'default' => 'invited']);
 			$t->addColumn('locale', 'string', ['length' => 8, 'notnull' => true, 'default' => 'de']);
-			$t->addColumn('mail_remind', 'boolean', ['notnull' => true, 'default' => true]);
+			$t->addColumn('mail_remind', 'boolean', ['notnull' => false, 'default' => true]);
 			$t->addColumn('created_at', 'datetime', ['notnull' => true]);
 			$t->addColumn('last_login_at', 'datetime', ['notnull' => false]);
 			$t->setPrimaryKey(['id'], 'nw_partner_pk');
@@ -70,7 +70,7 @@ class Version1006Date20261210010000 extends SimpleMigrationStep
 			$t->addColumn('to_enc', 'text', ['notnull' => false]);
 			$t->addColumn('locale', 'string', ['length' => 8, 'notnull' => true, 'default' => 'de']);
 			$t->addColumn('params_json', 'text', ['notnull' => false]);
-			$t->addColumn('discard', 'boolean', ['notnull' => true, 'default' => false]);
+			$t->addColumn('discard', 'boolean', ['notnull' => false, 'default' => false]);
 			$t->addColumn('state', 'string', ['length' => 16, 'notnull' => true, 'default' => 'pending']);
 			$t->addColumn('tries', 'integer', ['notnull' => true, 'default' => 0]);
 			$t->addColumn('next_try_at', 'datetime', ['notnull' => true]);
@@ -95,7 +95,7 @@ class Version1006Date20261210010000 extends SimpleMigrationStep
 		if ($schema->hasTable('nw_project_member')) {
 			$t = $schema->getTable('nw_project_member');
 			if (!$t->hasColumn('mail_remind')) {
-				$t->addColumn('mail_remind', 'boolean', ['notnull' => true, 'default' => true]);
+				$t->addColumn('mail_remind', 'boolean', ['notnull' => false, 'default' => true]);
 			}
 		}
 
