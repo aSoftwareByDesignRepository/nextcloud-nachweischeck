@@ -9,7 +9,7 @@
 	<summary>Prepare expenditure reports for publicly funded projects in your Nextcloud with position-level time and receipt capture and audit-proof export</summary>
 	<summary lang="de">Erstellen Sie Verwendungsnachweise für öffentlich geförderte Projekte: Erfassen Sie Zeiten und Belege positionsgenau und exportieren Sie prüfsicher</summary>
 	<summary lang="fr">Préparez des justificatifs d’emploi (Verwendungsnachweise) pour des projets financés par des fonds publics dans votre Nextcloud avec saisie du temps et des reçus par poste et un export probant</summary>
-	<summary lang="es">Justificantes de uso para proyectos subvencionados: registro de tiempos y recibos por partida, exportación probatoria</summary>
+	<summary lang="es">Prepare informes de gastos para proyectos con financiación pública en su Nextcloud con registro de tiempos y recibos por partida y exportación verificable en una auditoría.</summary>
 	<summary lang="da">Verwendungsnachweise til offentligt støttede projekter: tids- og bilagsregistrering pr. post med revisionssikker eksport</summary>
 	<summary lang="nl">Verantwoordingsstaten voor gesubsidieerde projecten: tijd- en bonnenregistratie per post met audit-proof export</summary>
 	<summary lang="it">Rendiconti per progetti finanziati pubblicamente: rilevazione di tempi e giustificativi per voce, export a prova di audit</summary>
@@ -515,36 +515,36 @@ En skarp kant eller en manglende bevillingsregel? Åbn et GitHub Issue (https://
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="es"><![CDATA[
-# NachweisCheck: de las entradas diarias a un Verwendungsnachweis impecable
+# Convierta entradas diarias en un Verwendungsnachweis limpio para su financiador
 
-Para proyectos financiados con fondos públicos en Alemania: NachweisCheck convierte los tiempos, recibos y cobros que su equipo registra sobre la marcha en el informe de gastos que espera el financiador, con planes de financiación versionados, paquetes de trabajo asignados a partidas presupuestarias, seguimiento de plazos y una exportación a prueba de auditorías.
+Convierta el tiempo, los recibos y los pagos que su equipo registra para proyectos con financiación pública en Alemania en el informe de gastos que espera un financiador, con NachweisCheck, utilizando planes de financiación versionados, paquetes de trabajo asignados a partidas presupuestarias, seguimiento de plazos y una exportación verificable en una auditoría.
 
-Incluye plantillas de financiadores como anbest-p; otros financiadores se configuran como plantillas. Totalmente autónoma: no requiere ninguna otra app.
+Empiece con plantillas de financiadores como anbest-p y configure más financiadores como plantillas. Utilice NachweisCheck de forma totalmente autónoma, sin requerir ninguna otra aplicación.
 
-**App web gratuita** (AGPL-3.0-or-later). Una licencia Pro opcional desbloquea espacios multiproyecto, validación de hojas de horas, el asiento de auditor de solo lectura, salida de e-factura y puestos companion móviles.
+Utilice la aplicación web sin coste — sin canon de licencia (AGPL-3.0-or-later). Licencie por separado las funciones Pro opcionales para desbloquear espacios de trabajo multiproyecto, la validación de hojas de horas, el puesto de auditor de solo lectura, la salida de factura electrónica y los puestos de la aplicación móvil complementaria.
 
 ## Qué hace
 
 - **Finanzierungsplan versionado**: partidas con códigos, tipos y presupuestos; prepare la siguiente versión en borrador sin tocar la activa
-- **Paquetes de trabajo sobre partidas**: cada hora y cada recibo cae en el Einzelansatz correcto
-- **Registro de tiempo que se tasa solo**: tarifas fechadas por persona; hojas de horas del borrador a la firma
+- **Paquetes de trabajo sobre partidas presupuestarias**: cada hora y cada recibo llega al Einzelansatz correcto
+- **Registro de tiempo que se tasa solo**: tarifas fechadas por persona; hojas de horas de borrador a firmadas
 - **Recibos con reparto por partida**: una factura, varias partidas presupuestarias
 - **Desviaciones con motivo obligatorio**: incluida la regla del 20 % por Einzelansatz según la plantilla del financiador
-- **Plazos y arrastre**: cobros entrantes, arrastre de fondos, recordatorios antes de que las fechas se escapen
-- **Preparación de auditoría antes de exportar**: una lista de comprobación señala primero recibos faltantes, duplicados y hojas sin firmar
+- **Plazos y arrastre**: pagos entrantes, seguimiento del arrastre, recordatorios antes de que las fechas se deslicen
+- **Preparación para auditoría antes de exportar**: una lista de comprobación señala primero recibos faltantes, duplicados y hojas de horas sin firmar
 - **Paquete Nachweis inmutable**: zahlenmäßiger Nachweis, Belegliste, esqueleto de Sachbericht e informe de lagunas con hash de manifiesto; las versiones sustituidas siguen visibles
-- **Acceso de auditor**: un puesto de solo lectura para quien revisa
+- **Acceso de auditor**: un puesto de solo lectura para la persona que revisa
 - **Importación CSV** para datos de proyecto existentes
 
 ## Límites claros
 
-- La exportación es un paquete bien formado para su financiador. No sustituye la revisión del financiador ni el asesoramiento legal.
-- Las plantillas apuntan a los programas de financiación pública alemanes: es una app de dominio alemán.
+- La exportación es un paquete bien formado para su financiador. No sustituye la revisión propia del financiador ni el asesoramiento legal.
+- Las plantillas se orientan a programas de financiación pública alemanes; es una aplicación de dominio alemán.
 - Bases de datos declaradas: MySQL y PostgreSQL.
 
-## Su opinión es bienvenida
+## Sus comentarios son bienvenidos
 
-¿Una aspereza o una regla de financiador que falta? Abra un issue en GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) o escriba a info@software-by-design.de.
+¿Se encontró una aspereza o falta una regla de un financiador? Abra un GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) o escriba a info@software-by-design.de.
 
 ## Requisitos
 
