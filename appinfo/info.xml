@@ -15,7 +15,7 @@
 	<summary lang="it">Prepari i rendiconti di spesa per progetti finanziati con fondi pubblici nella Sua Nextcloud con rilevazione di tempi e ricevute per voce ed export a prova di audit.</summary>
 	<summary lang="pl">Proszę przygotowywać sprawozdania wydatków dla projektów finansowanych publicznie w Państwa Nextcloud dzięki ewidencji czasu i paragonów na poziomie pozycji oraz eksportowi odpornemu na audyt.</summary>
 	<summary lang="sv">Förbered utgiftsrapporter för offentligt finansierade projekt i er Nextcloud med tids- och kvittoregistrering per post och revisionssäker export.</summary>
-	<summary lang="nb">Verwendungsnachweise for offentlig finansierte prosjekter: tids- og kvitteringsregistrering per post med revisjonssikker eksport</summary>
+	<summary lang="nb">Forbered utgiftsrapporter for offentlig finansierte prosjekter i deres Nextcloud med tids- og kvitteringsregistrering per post og revisjonssikker eksport</summary>
 	<summary lang="pt">Preparem relatórios de despesas para projetos financiados por fundos públicos no vosso Nextcloud com registo de tempo e recibos por posição e exportação à prova de auditoria.</summary>
 	<summary lang="tr">Kamu destekli projeler için kullanım belgeleri: kalem bazında zaman ve makbuz kaydı, denetime dayanıklı dışa aktarım</summary>
 	<summary lang="ru">Исполнительные отчёты для госфинансируемых проектов: позиционный учёт времени и чеков, аудитоустойчивый экспорт</summary>
@@ -287,36 +287,36 @@ Encontraram uma aresta ou uma regra de financiador em falta? Abram um GitHub Iss
 - MySQL ou PostgreSQL
 	]]></description>
 	<description lang="nb"><![CDATA[
-# NachweisCheck: fra hverdagsregistreringer til et rent Verwendungsnachweis
+# Gjør hverdagsregistreringer om til en ren Verwendungsnachweis for tilskuddsyteren deres
 
-For offentlig finansierte prosjekter i Tyskland: NachweisCheck gjør timene, kvitteringene og innbetalingene teamet deres registrerer underveis om til utgiftsrapporten tilskudds­yteren forventer, med versjonerte finansieringsplaner, arbeidspakker mappet til budsjettposter, fristsporing og en revisjonssikker eksport.
+Gjør tiden, kvitteringene og innbetalingene teamet deres registrerer for offentlig finansierte prosjekter i Tyskland om til utgiftsrapporten en tilskuddsyter forventer med NachweisCheck, med versjonerte finansieringsplaner, arbeidspakker knyttet til budsjettposter, fristsporing og revisjonssikker eksport.
 
-Leveres med tilskudds­yter-maler som anbest-p; flere tilskudds­ytere kan konfigureres som maler. Helt selvstendig: ingen annen app nødvendig.
+Start med tilskuddsytermaler som anbest-p og konfigurer flere tilskuddsytere som maler. Kjør NachweisCheck helt frittstående, uten at noen annen app kreves.
 
-**Gratis webapp** (AGPL-3.0-or-later). En valgfri Pro-lisens låser opp multi-prosjekt-arbeidsområder, timeseddel-godkjenning, den skrivebeskyttede revisorplassen, e-faktura-output og mobile companion-plasser.
+Bruk nettappen gratis — ingen lisensavgift (AGPL-3.0-or-later). Lisensier de valgfrie Pro-funksjonene separat for å låse opp arbeidsområder for flere prosjekter, signering av timesedler, den skrivebeskyttede revisorplassen, e-fakturaoutput og seter for mobilappen.
 
-## Hva den gjør
+## Dette gjør den
 
-- **Versjonert Finanzierungsplan**: poster med koder, typer og budsjetter; kladd til neste versjon uten å røre den aktive
+- **Versjonert Finanzierungsplan**: poster med koder, typer og budsjetter; utform neste versjon uten å røre den aktive
 - **Arbeidspakker på budsjettposter**: hver time og hver kvittering lander på riktig Einzelansatz
-- **Tidsregistrering som prissetter seg selv**: daterte satser per person; timesedler fra kladd til signatur
+- **Tidsregistrering som prissetter seg selv**: daterte satser per person; timesedler fra utkast til signert
 - **Kvitteringer med postfordeling**: én faktura, flere budsjettposter
-- **Avvik med obligatorisk begrunnelse**: inkludert 20-%-Einzelansatz-regelen per tilskudds­yter-mal
-- **Frister og overføring**: innbetalinger, midel­overføring, påminnelser før datoer glipper
+- **Avvik med obligatorisk begrunnelse**: inkludert 20-%-regelen for Einzelansatz per tilskuddsytermal
+- **Frister og overføring**: innkommende betalinger, sporing av overføring, påminnelser før datoer glipper
 - **Revisjonsberedskap før eksport**: en sjekkliste flagger først manglende kvitteringer, duplikater og usignerte timesedler
-- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skjelett og hullrapport med manifest-hash; erstattede versjoner forblir synlige
-- **Revisortilgang**: en skrivebeskyttet plass for den som kontrollerer
+- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skjelett og hullrapport med manifesthash; erstattede versjoner forblir synlige
+- **Revisortilgang**: en skrivebeskyttet plass for personen som kontrollerer
 - **CSV-import** for eksisterende prosjektdata
 
 ## Klare grenser
 
-- Eksporten er en velformet pakke til tilskudds­yteren deres. Den erstatter verken tilskudds­yterens egen gjennomgang eller juridisk rådgivning.
-- Malene retter seg mot tyske offentlige tilskuddsordninger: dette er en app med tysk domene.
-- Erklærte databaser: MySQL og PostgreSQL.
+- Eksporten er en velformet pakke for tilskuddsyteren deres. Den erstatter verken tilskuddsyterens egen gjennomgang eller juridisk rådgivning.
+- Malene retter seg mot tyske offentlige tilskuddsordninger; dette er en app for tysk domene.
+- Deklarerte databaser: MySQL og PostgreSQL.
 
-## Tilbakemelding velkommen
+## Tilbakemeldinger er velkomne
 
-En ujevn kant eller en manglende tilskuddsregel? Åpne et GitHub-issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv til info@software-by-design.de.
+Støter dere på en grov kant eller savner en tilskuddsregel? Åpne et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv til info@software-by-design.de.
 
 ## Krav
 
