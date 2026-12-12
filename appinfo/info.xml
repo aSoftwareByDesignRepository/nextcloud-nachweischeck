@@ -8,6 +8,19 @@
 	<name>NachweisCheck</name>
 	<summary>Verwendungsnachweise for publicly funded projects: position-level time and receipt capture with audit-proof export</summary>
 	<summary lang="de">Verwendungsnachweise für öffentlich geförderte Projekte: positionsgenaue Zeit- und Belegerfassung mit prüfsicherem Export</summary>
+	<summary lang="fr">Justificatifs d'emploi pour projets subventionnés : saisie des temps et justificatifs par poste, export probant</summary>
+	<summary lang="es">Justificantes de uso para proyectos subvencionados: registro de tiempos y recibos por partida, exportación probatoria</summary>
+	<summary lang="da">Verwendungsnachweise til offentligt støttede projekter: tids- og bilagsregistrering pr. post med revisionssikker eksport</summary>
+	<summary lang="nl">Verantwoordingsstaten voor gesubsidieerde projecten: tijd- en bonnenregistratie per post met audit-proof export</summary>
+	<summary lang="it">Rendiconti per progetti finanziati pubblicamente: rilevazione di tempi e giustificativi per voce, export a prova di audit</summary>
+	<summary lang="pl">Rozliczenia projektów finansowanych publicznie: ewidencja czasu i rachunków na poziomie pozycji, eksport odporny na audyt</summary>
+	<summary lang="sv">Verwendungsnachweise för offentligt finansierade projekt: tids- och kvittoregistrering per post med revisionssäker export</summary>
+	<summary lang="nb">Verwendungsnachweise for offentlig finansierte prosjekter: tids- og kvitteringsregistrering per post med revisjonssikker eksport</summary>
+	<summary lang="pt">Comprovativos de aplicação para projetos financiados: registo de tempos e recibos por posição, exportação à prova de auditoria</summary>
+	<summary lang="tr">Kamu destekli projeler için kullanım belgeleri: kalem bazında zaman ve makbuz kaydı, denetime dayanıklı dışa aktarım</summary>
+	<summary lang="ru">Исполнительные отчёты для госфинансируемых проектов: позиционный учёт времени и чеков, аудитоустойчивый экспорт</summary>
+	<summary lang="zh-hans">公共资助项目的使用证明：按科目记录工时与票据，可审计导出</summary>
+	<summary lang="zh-hant">公共資助專案的使用證明：按科目記錄工時與票據，可稽核匯出</summary>
 	<description><![CDATA[
 # NachweisCheck: from everyday entries to a clean Verwendungsnachweis
 
@@ -83,6 +96,500 @@ Eine Kante stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (ht
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL oder PostgreSQL
+	]]></description>
+	<description lang="zh-hant"><![CDATA[
+# NachweisCheck: 從日常記錄到乾淨的 Verwendungsnachweis
+
+面向德國公共資助專案：NachweisCheck 把團隊隨手記錄的工時、票據和到帳款項變成資助方期待的開支報告，支援版本化融資計畫、映射到預算科目的工作包、期限追蹤和可稽核匯出。
+
+隨附 anbest-p 等資助方範本；其他資助方可設定為範本。完全獨立：不需要其他應用。
+
+**免費網頁應用**（AGPL-3.0-or-later）。可選的 Pro 授權解鎖多專案工作區、工時表簽核、唯讀稽核員席位、電子發票輸出和行動 companion 席位。
+
+## 它能做什麼
+
+- **版本化 Finanzierungsplan**：帶編碼、類型和預算的科目；草擬下一版而不動現行版本
+- **工作包掛在預算科目上**：每一小時和每一張票據都落到正確的 Einzelansatz
+- **自動計價的工時記錄**：按人按日期定費率；工時表從草稿到簽名
+- **帶科目拆分的票據**：一張發票，多個預算科目
+- **偏差必須有理由**：包括按資助方範本的每 Einzelansatz 20% 規則
+- **期限與結轉**：到帳款項、資金結轉、日期溜走前的提醒
+- **匯出前的稽核就緒**：檢查清單先標出缺失票據、重複項和未簽工時表
+- **不可變 Nachweis 包**：zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架和帶清單雜湊的缺口報告；被替代的版本保持可見
+- **稽核員存取**：供檢查者使用的唯讀席位
+- **CSV 匯入**既有專案資料
+
+## 明確邊界
+
+- 匯出是面向資助方的規範資料包。它不替代資助方自己的審查或法律意見。
+- 範本面向德國公共資助計畫：這是一個德國領域的應用。
+- 聲明的資料庫：MySQL 和 PostgreSQL。
+
+## 歡迎回饋
+
+遇到粗糙之處或缺少某個資助方規則？請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues）或致信 info@software-by-design.de。
+
+## 環境需求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="zh-hans"><![CDATA[
+# NachweisCheck: 从日常记录到干净的 Verwendungsnachweis
+
+面向德国公共资助项目：NachweisCheck 把团队随手记录的工时、票据和到账款项变成资助方期待的开支报告，支持版本化融资计划、映射到预算科目的工作包、期限跟踪和可审计导出。
+
+随附 anbest-p 等资助方模板；其他资助方可配置为模板。完全独立：不需要其他应用。
+
+**免费网页应用**（AGPL-3.0-or-later）。可选的 Pro 许可证解锁多项目工作区、工时表签核、只读审计员席位、电子发票输出和移动 companion 席位。
+
+## 它能做什么
+
+- **版本化 Finanzierungsplan**：带编码、类型和预算的科目；草拟下一版而不动现行版本
+- **工作包挂在预算科目上**：每一小时和每一张票据都落到正确的 Einzelansatz
+- **自动计价的工时记录**：按人按日期定费率；工时表从草稿到签名
+- **带科目拆分的票据**：一张发票，多个预算科目
+- **偏差必须有理由**：包括按资助方模板的每 Einzelansatz 20% 规则
+- **期限与结转**：到账款项、资金结转、日期溜走前的提醒
+- **导出前的审计就绪**：检查清单先标出缺失票据、重复项和未签工时表
+- **不可变 Nachweis 包**：zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架和带清单哈希的缺口报告；被替代的版本保持可见
+- **审计员访问**：供检查者使用的只读席位
+- **CSV 导入**既有项目数据
+
+## 明确边界
+
+- 导出是面向资助方的规范数据包。它不替代资助方自己的审查或法律意见。
+- 模板面向德国公共资助计划：这是一个德国领域的应用。
+- 声明的数据库：MySQL 和 PostgreSQL。
+
+## 欢迎反馈
+
+遇到粗糙之处或缺少某个资助方规则？请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues）或致信 info@software-by-design.de。
+
+## 环境要求
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL 或 PostgreSQL
+	]]></description>
+	<description lang="ru"><![CDATA[
+# NachweisCheck: из повседневных записей в чистый Verwendungsnachweis
+
+Для проектов с государственным финансированием в Германии: NachweisCheck превращает время, чеки и поступления, которые ваша команда фиксирует по ходу дела, в отчёт о расходах, который ожидает грантодатель, с версионируемыми финансовыми планами, рабочими пакетами на бюджетных позициях, контролем сроков и аудитоустойчивым экспортом.
+
+Поставляется с шаблонами грантодателей вроде anbest-p; другие грантодатели настраиваются шаблонами. Полностью автономно: других приложений не нужно.
+
+**Бесплатное веб-приложение** (AGPL-3.0-or-later). Опциональная лицензия Pro открывает мультипроектные пространства, утверждение табелей, read-only место аудитора, вывод e-счета и места мобильных компаньонов.
+
+## Что оно делает
+
+- **Версионируемый Finanzierungsplan**: позиции с кодами, видами и бюджетами; следующая версия черновиком, не трогая активную
+- **Рабочие пакеты на бюджетных позициях**: каждый час и каждый чек ложится на правильный Einzelansatz
+- **Учёт времени, который сам себя оценивает**: датированные ставки на человека; табели от черновика до подписи
+- **Чеки с разбивкой по позициям**: один счёт, несколько бюджетных позиций
+- **Отклонения с обязательным обоснованием**: включая правило 20 % на Einzelansatz по шаблону грантодателя
+- **Сроки и перенос**: входящие платежи, перенос средств, напоминания до того, как даты сорвутся
+- **Аудитная готовность до экспорта**: чек-лист сначала подсвечивает недостающие чеки, дубли и неподписанные табели
+- **Неизменяемый пакет Nachweis**: zahlenmäßiger Nachweis, Belegliste, каркас Sachbericht и отчёт о пробелах с хэш-манифестом; заменённые версии остаются видимыми
+- **Доступ аудитора**: read-only место для проверяющего
+- **CSV-импорт** существующих проектных данных
+
+## Чёткие границы
+
+- Экспорт: корректно сформированный пакет для вашего грантодателя. Он не заменяет ни его собственную проверку, ни юридическую консультацию.
+- Шаблоны ориентированы на немецкие схемы публичного финансирования: это приложение с немецким доменом.
+- Заявленные базы данных: MySQL и PostgreSQL.
+
+## Обратная связь приветствуется
+
+Шероховатость или отсутствующее правило грантодателя? Откройте issue на GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) или напишите на info@software-by-design.de.
+
+## Требования
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL или PostgreSQL
+	]]></description>
+	<description lang="tr"><![CDATA[
+# NachweisCheck: günlük kayıtlardan temiz bir Verwendungsnachweis'e
+
+Almanya'da kamu fonlarıyla desteklenen projeler için: NachweisCheck, ekibinizin yol boyunca kaydettiği saatleri, makbuzları ve tahsilatları finansörün beklediği harcama raporuna dönüştürür; sürümlendirilmiş finansman planları, bütçe kalemlerine eşlenmiş iş paketleri, son tarih takibi ve denetime dayanıklı dışa aktarımla.
+
+anbest-p gibi finansör şablonlarıyla gelir; başka finansörler şablon olarak yapılandırılabilir. Tamamen bağımsız: başka uygulama gerekmez.
+
+**Ücretsiz web uygulaması** (AGPL-3.0-or-later). İsteğe bağlı bir Pro lisansı çok projeli çalışma alanlarını, puantaj onayını, salt okunur denetçi koltuğunu, e-fatura çıktısını ve mobil companion koltuklarını açar.
+
+## Ne yapar
+
+- **Sürümlendirilmiş Finanzierungsplan**: kodlu, türlü ve bütçeli kalemler; etkin olanı değiştirmeden bir sonraki sürümü taslak olarak hazırlayın
+- **Bütçe kalemlerine oturan iş paketleri**: her saat ve her makbuz doğru Einzelansatz'a düşer
+- **Kendini fiyatlandıran zaman kaydı**: kişi başına tarihli tarifeler; puantajlar taslaktan imzaya
+- **Kalem bölüşümlü makbuzlar**: bir fatura, birden çok bütçe kalemi
+- **Zorunlu gerekçeli sapmalar**: finansör şablonuna göre Einzelansatz başına %20 kuralı dahil
+- **Son tarihler ve devir**: gelen ödemeler, fon devri, tarihler kaçmadan hatırlatmalar
+- **Dışa aktarımdan önce denetim hazırlığı**: bir kontrol listesi önce eksik makbuzları, mükerrerleri ve imzasız puantajları işaretler
+- **Değiştirilemez Nachweis paketi**: zahlenmäßiger Nachweis, Belegliste, Sachbericht iskeleti ve manifest hash'li boşluk raporu; geçersiz kılınan sürümler görünür kalır
+- **Denetçi erişimi**: kontrol eden kişi için salt okunur koltuk
+- **CSV içe aktarım** mevcut proje verileri için
+
+## Net sınırlar
+
+- Dışa aktarım, finansörünüz için iyi biçimlendirilmiş bir pakettir. Ne finansörün kendi incelemesinin ne de hukuki danışmanlığın yerine geçer.
+- Şablonlar Alman kamu finansman programlarını hedefler: bu, Almanya alanlı bir uygulamadır.
+- Bildirilen veritabanları: MySQL ve PostgreSQL.
+
+## Geri bildirim bekliyoruz
+
+Bir pürüz mü var, bir finansör kuralı mı eksik? GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) veya info@software-by-design.de adresine yazın.
+
+## Gereksinimler
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL veya PostgreSQL
+	]]></description>
+	<description lang="pt"><![CDATA[
+# NachweisCheck: das entradas do dia a dia a um Verwendungsnachweis limpo
+
+Para projetos financiados por fundos públicos na Alemanha: o NachweisCheck transforma os tempos, recibos e recebimentos que a vossa equipa regista no caminho no relatório de despesas que o financiador espera, com planos de financiamento versionados, pacotes de trabalho mapeados em rubricas orçamentais, seguimento de prazos e exportação à prova de auditoria.
+
+Entregue com modelos de financiador como o anbest-p; outros financiadores configuram-se como modelos. Totalmente autónoma: nenhuma outra app necessária.
+
+**App web gratuita** (AGPL-3.0-or-later). Uma licença Pro opcional desbloqueia espaços multi-projeto, aprovação de folhas de horas, o lugar de auditor só de leitura, saída e-fatura e lugares companion móveis.
+
+## O que faz
+
+- **Finanzierungsplan versionado**: rubricas com códigos, tipos e orçamentos; preparem a versão seguinte em rascunho sem tocar na ativa
+- **Pacotes de trabalho em rubricas orçamentais**: cada hora e cada recibo cai no Einzelansatz certo
+- **Registo de tempo que se tarifa sozinho**: tarifas datadas por pessoa; folhas de horas do rascunho à assinatura
+- **Recibos com repartição por rubrica**: uma fatura, várias rubricas orçamentais
+- **Desvios com motivo obrigatório**: incluindo a regra dos 20 % por Einzelansatz conforme o modelo do financiador
+- **Prazos e transição**: recebimentos, transição de fundos, lembretes antes de as datas fugirem
+- **Prontidão de auditoria antes da exportação**: uma checklist sinaliza primeiro recibos em falta, duplicados e folhas por assinar
+- **Pacote Nachweis imutável**: zahlenmäßiger Nachweis, Belegliste, esqueleto de Sachbericht e relatório de lacunas com hash de manifesto; versões substituídas ficam visíveis
+- **Acesso de auditor**: um lugar só de leitura para quem verifica
+- **Importação CSV** para dados de projeto existentes
+
+## Limites claros
+
+- A exportação é um pacote bem formado para o vosso financiador. Não substitui nem a revisão do financiador nem aconselhamento jurídico.
+- Os modelos visam os regimes de financiamento público alemães: é uma app de domínio alemão.
+- Bases declaradas: MySQL e PostgreSQL.
+
+## O vosso feedback é bem-vindo
+
+Uma aresta ou uma regra de financiador em falta? Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou escrevam para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
+	]]></description>
+	<description lang="nb"><![CDATA[
+# NachweisCheck: fra hverdagsregistreringer til et rent Verwendungsnachweis
+
+For offentlig finansierte prosjekter i Tyskland: NachweisCheck gjør timene, kvitteringene og innbetalingene teamet deres registrerer underveis om til utgiftsrapporten tilskudds­yteren forventer, med versjonerte finansieringsplaner, arbeidspakker mappet til budsjettposter, fristsporing og en revisjonssikker eksport.
+
+Leveres med tilskudds­yter-maler som anbest-p; flere tilskudds­ytere kan konfigureres som maler. Helt selvstendig: ingen annen app nødvendig.
+
+**Gratis webapp** (AGPL-3.0-or-later). En valgfri Pro-lisens låser opp multi-prosjekt-arbeidsområder, timeseddel-godkjenning, den skrivebeskyttede revisorplassen, e-faktura-output og mobile companion-plasser.
+
+## Hva den gjør
+
+- **Versjonert Finanzierungsplan**: poster med koder, typer og budsjetter; kladd til neste versjon uten å røre den aktive
+- **Arbeidspakker på budsjettposter**: hver time og hver kvittering lander på riktig Einzelansatz
+- **Tidsregistrering som prissetter seg selv**: daterte satser per person; timesedler fra kladd til signatur
+- **Kvitteringer med postfordeling**: én faktura, flere budsjettposter
+- **Avvik med obligatorisk begrunnelse**: inkludert 20-%-Einzelansatz-regelen per tilskudds­yter-mal
+- **Frister og overføring**: innbetalinger, midel­overføring, påminnelser før datoer glipper
+- **Revisjonsberedskap før eksport**: en sjekkliste flagger først manglende kvitteringer, duplikater og usignerte timesedler
+- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skjelett og hullrapport med manifest-hash; erstattede versjoner forblir synlige
+- **Revisortilgang**: en skrivebeskyttet plass for den som kontrollerer
+- **CSV-import** for eksisterende prosjektdata
+
+## Klare grenser
+
+- Eksporten er en velformet pakke til tilskudds­yteren deres. Den erstatter verken tilskudds­yterens egen gjennomgang eller juridisk rådgivning.
+- Malene retter seg mot tyske offentlige tilskuddsordninger: dette er en app med tysk domene.
+- Erklærte databaser: MySQL og PostgreSQL.
+
+## Tilbakemelding velkommen
+
+En ujevn kant eller en manglende tilskuddsregel? Åpne et GitHub-issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv til info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="sv"><![CDATA[
+# NachweisCheck: från vardagsregistreringar till ett rent Verwendungsnachweis
+
+För offentligt finansierade projekt i Tyskland: NachweisCheck förvandlar de timmar, kvitton och inbetalningar ert team registrerar löpande till den utgiftsrapport som beviljaren förväntar sig, med versionerade finansieringsplaner, arbetspaket mappade till budgetposter, deadline-spårning och en revisionssäker export.
+
+Levereras med beviljarmallar som anbest-p; fler beviljare kan konfigureras som mallar. Helt fristående: ingen annan app krävs.
+
+**Gratis webbapp** (AGPL-3.0-or-later). En valfri Pro-licens låser upp flerprojekt-arbetsytor, tidrapportgodkännande, skrivskyddad revisorplats, e-fakturaoutput och mobila companion-platser.
+
+## Vad den gör
+
+- **Versionerad Finanzierungsplan**: poster med koder, typer och budgetar; utkast till nästa version utan att röra den aktiva
+- **Arbetspaket på budgetposter**: varje timme och varje kvitto landar på rätt Einzelansatz
+- **Tidregistrering som prissätter sig själv**: daterade satser per person; tidrapporter från utkast till underskrift
+- **Kvitton med postfördelning**: en faktura, flera budgetposter
+- **Avvikelser med obligatorisk motivering**: inklusive 20-%-Einzelansatz-regeln per beviljarmall
+- **Deadlines och överföring**: inbetalningar, medelsöverföring, påminnelser innan datum hinner glipa
+- **Revisionsberedskap före export**: en checklista flaggar först saknade kvitton, dubbletter och osignerade tidrapporter
+- **Oföränderlig Nachweis-paket**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelett och luckrapport med manifest-hash; ersatta versioner förblir synliga
+- **Revisoråtkomst**: en skrivskyddad plats för den som granskar
+- **CSV-import** för befintlig projektdata
+
+## Tydliga gränser
+
+- Exporten är ett välformat paket för er beviljare. Det ersätter varken beviljarens egen granskning eller juridisk rådgivning.
+- Mallarna riktar sig mot tyska offentliga finansieringsprogram: detta är en app med tysk domän.
+- Deklarerade databaser: MySQL och PostgreSQL.
+
+## Feedback välkommen
+
+En vass kant eller en saknad beviljarregel? Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv till info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="pl"><![CDATA[
+# NachweisCheck: z codziennych wpisów do czystego Verwendungsnachweis
+
+Dla projektów finansowanych ze środków publicznych w Niemczech: NachweisCheck zamienia godziny, rachunki i wpłaty, które Wasz zespół rejestruje po drodze, w raport wydatków oczekiwany przez darczyńcę, z wersjonowanymi planami finansowania, pakietami prac mapowanymi na pozycje budżetowe, śledzeniem terminów i eksportem odpornym na audyt.
+
+Dostarczana z szablonami darczyńców jak anbest-p; kolejnych darczyńców można skonfigurować jako szablony. W pełni samodzielna: żadna inna aplikacja nie jest potrzebna.
+
+**Darmowa aplikacja webowa** (AGPL-3.0-or-later). Opcjonalna licencja Pro odblokowuje przestrzenie wieloprojektowe, zatwierdzanie timesheetów, stanowisko audytora tylko do odczytu, wyjście e-faktury i mobilne stanowiska companion.
+
+## Co robi
+
+- **Wersjonowany Finanzierungsplan**: pozycje z kodami, rodzajami i budżetami; przygotujcie następną wersję jako szkic bez ruszania aktywnej
+- **Pakiety prac na pozycjach budżetowych**: każda godzina i każdy rachunek trafia na właściwy Einzelansatz
+- **Ewidencja czasu, która wycenia się sama**: datowane stawki na osobę; timesheety od szkicu do podpisu
+- **Rachunki z podziałem na pozycje**: jedna faktura, kilka pozycji budżetowych
+- **Odchylenia z obowiązkowym uzasadnieniem**: w tym reguła 20 % Einzelansatz według szablonu darczyńcy
+- **Terminy i przeniesienie**: wpłaty, przeniesienie środków, przypomnienia zanim daty się rozjadą
+- **Gotowość do audytu przed eksportem**: lista kontrolna najpierw sygnalizuje brakujące rachunki, duplikaty i niepodpisane timesheety
+- **Niezmienny pakiet Nachweis**: zahlenmäßiger Nachweis, Belegliste, szkielet Sachbericht i raport luk z hashem manifestu; zastąpione wersje pozostają widoczne
+- **Dostęp audytora**: stanowisko tylko do odczytu dla osoby sprawdzającej
+- **Import CSV** dla istniejących danych projektowych
+
+## Jasne granice
+
+- Eksport to dobrze uformowany pakiet dla Waszego darczyńcy. Nie zastępuje ani jego własnego przeglądu, ani porady prawnej.
+- Szablony celują w niemieckie programy finansowania publicznego: to aplikacja o domenie niemieckiej.
+- Deklarowane bazy: MySQL i PostgreSQL.
+
+## Chętnie usłyszymy opinię
+
+Trafiliście na niedociągnięcie albo brakuje reguły darczyńcy? Otwórzcie issue na GitHubie (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) lub napiszcie na info@software-by-design.de.
+
+## Wymagania
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL lub PostgreSQL
+	]]></description>
+	<description lang="it"><![CDATA[
+# NachweisCheck: dalle registrazioni quotidiane a un Verwendungsnachweis pulito
+
+Per i progetti finanziati con fondi pubblici in Germania: NachweisCheck trasforma tempi, giustificativi e incassi che il vostro team registra strada facendo nel rendiconto spese che il finanziatore si aspetta, con piani di finanziamento versionati, pacchetti di lavoro mappati sulle voci di budget, tracciamento delle scadenze ed export a prova di audit.
+
+Fornita con modelli di finanziatore come anbest-p; altri finanziatori si configurano come modelli. Completamente autonoma: nessun'altra app richiesta.
+
+**App web gratuita** (AGPL-3.0-or-later). Una licenza Pro opzionale sblocca spazi multi-progetto, approvazione dei timesheet, il posto auditor in sola lettura, l'output e-fattura e i posti companion mobili.
+
+## Cosa fa
+
+- **Finanzierungsplan versionato**: voci con codici, tipi e budget; preparate la versione successiva in bozza senza toccare quella attiva
+- **Pacchetti di lavoro sulle voci di budget**: ogni ora e ogni giustificativo atterra sull'Einzelansatz giusto
+- **Rilevazione tempi che si tariffa da sé**: tariffe datate per persona; timesheet dalla bozza alla firma
+- **Giustificativi con ripartizione per voce**: una fattura, più voci di budget
+- **Scostamenti con motivazione obbligatoria**: inclusa la regola del 20 % per Einzelansatz secondo il modello del finanziatore
+- **Scadenze e riporto**: incassi, riporto di fondi, promemoria prima che le date scivolino
+- **Prontezza all'audit prima dell'export**: una checklist segnala prima giustificativi mancanti, duplicati e timesheet non firmati
+- **Pacchetto Nachweis immutabile**: zahlenmäßiger Nachweis, Belegliste, scheletro di Sachbericht e rapporto lacune con hash di manifesto; le versioni sostituite restano visibili
+- **Accesso auditor**: un posto in sola lettura per chi controlla
+- **Import CSV** per i dati di progetto esistenti
+
+## Limiti chiari
+
+- L'export è un pacchetto ben formato per il vostro finanziatore. Non sostituisce né la sua revisione né la consulenza legale.
+- I modelli mirano ai regimi di finanziamento pubblico tedeschi: è un'app a dominio tedesco.
+- Database dichiarati: MySQL e PostgreSQL.
+
+## Feedback benvenuto
+
+Uno spigolo o una regola di finanziatore che manca? Aprite una issue su GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) o scrivete a info@software-by-design.de.
+
+## Requisiti
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="nl"><![CDATA[
+# NachweisCheck: van dagelijkse invoer naar een nette Verwendungsnachweis
+
+Voor projecten met publieke financiering in Duitsland: NachweisCheck zet de uren, bonnen en betalingen die uw team onderweg vastlegt om in het uitgavenrapport dat de subsidieverstrekker verwacht, met geversioneerde financieringsplannen, werkpakketten op budgetregels, termijnbewaking en een audit-proof export.
+
+Geleverd met subsidieverstrekker-sjablonen zoals anbest-p; andere verstrekkers zijn als sjabloon te configureren. Volledig zelfstandig: geen andere app nodig.
+
+**Gratis webapp** (AGPL-3.0-or-later). Een optionele Pro-licentie ontgrendelt multiproject-werkruimten, timesheet-goedkeuring, de alleen-lezen auditorszetel, e-factuuroutput en mobiele companion-zetels.
+
+## Wat het doet
+
+- **Geversioneerde Finanzierungsplan**: posten met codes, soorten en budgetten; de volgende versie als concept zonder de actieve aan te raken
+- **Werkpakketten op budgetregels**: elk uur en elke bon belandt op de juiste Einzelansatz
+- **Tijdregistratie die zichzelf prijst**: gedateerde tarieven per persoon; timesheets van concept tot handtekening
+- **Bonnen met postsplitsing**: één factuur, meerdere budgetregels
+- **Afwijkingen met verplichte reden**: inclusief de 20-%-Einzelansatz-regel per subsidieverstrekker-sjabloon
+- **Termijnen en overdracht**: inkomende betalingen, middelenoverdracht, herinneringen voordat data weglopen
+- **Audit-gereedheid vóór export**: een checklist signaleert eerst ontbrekende bonnen, duplicaten en ongetekende timesheets
+- **Onveranderlijk Nachweis-pakket**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelet en gatenrapport met manifest-hash; vervangen versies blijven zichtbaar
+- **Auditor-toegang**: een alleen-lezen zetel voor degene die controleert
+- **CSV-import** voor bestaande projectdata
+
+## Duidelijke grenzen
+
+- De export is een goed gevormd pakket voor uw subsidieverstrekker. Het vervangt noch diens eigen beoordeling noch juridisch advies.
+- De sjablonen richten zich op Duitse publieke financieringsregelingen: dit is een app met Duits domein.
+- Verklaarde databases: MySQL en PostgreSQL.
+
+## Feedback welkom
+
+Een ruwe kant of een ontbrekende subsidieverstrekkersregel? Open een GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) of schrijf naar info@software-by-design.de.
+
+## Vereisten
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL of PostgreSQL
+	]]></description>
+	<description lang="da"><![CDATA[
+# NachweisCheck: fra hverdagsregistreringer til et rent Verwendungsnachweis
+
+For offentligt støttede projekter i Tyskland: NachweisCheck forvandler de timer, bilag og indbetalinger, jeres team registrerer undervejs, til den udgiftsrapport, bevillingsgiveren forventer, med versionerede finansieringsplaner, arbejdspakker mappet til budgetposter, fristovervågning og en revisionssikker eksport.
+
+Leveres med bevillingsgiverskabeloner som anbest-p; flere bevillingsgivere kan konfigureres som skabeloner. Fuldt selvstændig: ingen anden app nødvendig.
+
+**Gratis webapp** (AGPL-3.0-or-later). En valgfri Pro-licens låser op for multi-projekt-arbejdsområder, timeseddel-godkendelse, skrivebeskyttet revisorsæde, e-faktura-output og mobile companion-sæder.
+
+## Hvad den gør
+
+- **Versioneret Finanzierungsplan**: poster med koder, typer og budgetter; udkast til næste version uden at røre den aktive
+- **Arbejdspakker på budgetposter**: hver time og hvert bilag lander på den rette Einzelansatz
+- **Tidsregistrering, der prissætter sig selv**: datere­de satser pr. person; timesedler fra kladde til underskrift
+- **Bilag med postfordeling**: én faktura, flere budgetposter
+- **Afvigelser med obligatorisk begrundelse**: inklusive 20-%-Einzelansatz-reglen pr. bevillingsgiverskabelon
+- **Frister og overførsel**: indbetalinger, mid­teloverførsel, påmindelser før datoer glipper
+- **Revisionsparathed før eksport**: en tjekliste flagger først manglende bilag, dubletter og uunderskrevne timesedler
+- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelet og hulrapport med manifest-hash; erstattede versioner forbliver synlige
+- **Revisoradgang**: et skrivebeskyttet sæde til den, der kontrollerer
+- **CSV-import** til eksisterende projektdata
+
+## Klare grænser
+
+- Eksporten er en velformet pakke til jeres bevillingsgiver. Den erstatter hverken bevillingsgiverens egen gennemgang eller juridisk rådgivning.
+- Skabelonerne sigter mod tyske offentlige støtteordninger: dette er en app med tysk domæne.
+- Erklærede databaser: MySQL og PostgreSQL.
+
+## Feedback velkommen
+
+En skarp kant eller en manglende bevillingsregel? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv til info@software-by-design.de.
+
+## Krav
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL eller PostgreSQL
+	]]></description>
+	<description lang="es"><![CDATA[
+# NachweisCheck: de las entradas diarias a un Verwendungsnachweis impecable
+
+Para proyectos financiados con fondos públicos en Alemania: NachweisCheck convierte los tiempos, recibos y cobros que su equipo registra sobre la marcha en el informe de gastos que espera el financiador, con planes de financiación versionados, paquetes de trabajo asignados a partidas presupuestarias, seguimiento de plazos y una exportación a prueba de auditorías.
+
+Incluye plantillas de financiadores como anbest-p; otros financiadores se configuran como plantillas. Totalmente autónoma: no requiere ninguna otra app.
+
+**App web gratuita** (AGPL-3.0-or-later). Una licencia Pro opcional desbloquea espacios multiproyecto, validación de hojas de horas, el asiento de auditor de solo lectura, salida de e-factura y puestos companion móviles.
+
+## Qué hace
+
+- **Finanzierungsplan versionado**: partidas con códigos, tipos y presupuestos; prepare la siguiente versión en borrador sin tocar la activa
+- **Paquetes de trabajo sobre partidas**: cada hora y cada recibo cae en el Einzelansatz correcto
+- **Registro de tiempo que se tasa solo**: tarifas fechadas por persona; hojas de horas del borrador a la firma
+- **Recibos con reparto por partida**: una factura, varias partidas presupuestarias
+- **Desviaciones con motivo obligatorio**: incluida la regla del 20 % por Einzelansatz según la plantilla del financiador
+- **Plazos y arrastre**: cobros entrantes, arrastre de fondos, recordatorios antes de que las fechas se escapen
+- **Preparación de auditoría antes de exportar**: una lista de comprobación señala primero recibos faltantes, duplicados y hojas sin firmar
+- **Paquete Nachweis inmutable**: zahlenmäßiger Nachweis, Belegliste, esqueleto de Sachbericht e informe de lagunas con hash de manifiesto; las versiones sustituidas siguen visibles
+- **Acceso de auditor**: un puesto de solo lectura para quien revisa
+- **Importación CSV** para datos de proyecto existentes
+
+## Límites claros
+
+- La exportación es un paquete bien formado para su financiador. No sustituye la revisión del financiador ni el asesoramiento legal.
+- Las plantillas apuntan a los programas de financiación pública alemanes: es una app de dominio alemán.
+- Bases de datos declaradas: MySQL y PostgreSQL.
+
+## Su opinión es bienvenida
+
+¿Una aspereza o una regla de financiador que falta? Abra un issue en GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) o escriba a info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL o PostgreSQL
+	]]></description>
+	<description lang="fr"><![CDATA[
+# NachweisCheck : des saisies quotidiennes à un Verwendungsnachweis propre
+
+Pour les projets financés sur fonds publics en Allemagne : NachweisCheck transforme les temps, justificatifs et encaissements que votre équipe saisit au fil de l'eau en le rapport de dépenses attendu par le bailleur, avec plans de financement versionnés, lots de travaux mappés aux lignes budgétaires, suivi des échéances et export à l'épreuve des audits.
+
+Livré avec des modèles de bailleurs comme anbest-p ; d'autres bailleurs se configurent en modèles. Totalement autonome : aucune autre app requise.
+
+**App web gratuite** (AGPL-3.0-or-later). Une licence Pro optionnelle débloque les espaces multi-projets, la validation des feuilles de temps, le siège auditeur en lecture seule, la sortie e-facture et les sièges companion mobiles.
+
+## Ce qu'elle fait
+
+- **Finanzierungsplan versionné** : postes avec codes, types et budgets ; préparez la version suivante en brouillon sans toucher à l'active
+- **Lots de travaux sur lignes budgétaires** : chaque heure et chaque justificatif atterrit sur le bon Einzelansatz
+- **Saisie du temps qui se tarife seule** : taux datés par personne ; feuilles de temps du brouillon à la signature
+- **Justificatifs avec ventilation par poste** : une facture, plusieurs lignes budgétaires
+- **Écarts avec motif obligatoire** : y compris la règle des 20 % par Einzelansatz selon le modèle de bailleur
+- **Échéances et report** : encaissements, report de crédits, rappels avant que les dates ne glissent
+- **Audit-readiness avant export** : une check-list signale d'abord justificatifs manquants, doublons et feuilles non signées
+- **Paquet Nachweis immuable** : zahlenmäßiger Nachweis, Belegliste, trame de Sachbericht et rapport de lacunes avec hash de manifeste ; les versions remplacées restent visibles
+- **Accès auditeur** : un siège en lecture seule pour la personne qui contrôle
+- **Import CSV** pour les données de projet existantes
+
+## Limites claires
+
+- L'export est un paquet bien formé pour votre bailleur. Il ne remplace ni la revue du bailleur ni un conseil juridique.
+- Les modèles ciblent les dispositifs de financement public allemands : c'est une app à domaine allemand.
+- Bases déclarées : MySQL et PostgreSQL.
+
+## Vos retours sont les bienvenus
+
+Un angle rugueux, une règle de bailleur manquante ? Ouvrez un ticket GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou écrivez à info@software-by-design.de.
+
+## Prérequis
+
+- Nextcloud 32–35
+- PHP 8.2–8.5
+- MySQL ou PostgreSQL
 	]]></description>
 	<version>0.7.0</version>
 	<licence>agpl</licence>
