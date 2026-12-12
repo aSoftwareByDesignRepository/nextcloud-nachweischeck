@@ -8,7 +8,7 @@
 	<name>NachweisCheck</name>
 	<summary>Prepare expenditure reports for publicly funded projects in your Nextcloud with position-level time and receipt capture and audit-proof export</summary>
 	<summary lang="de">Erstellen Sie Verwendungsnachweise für öffentlich geförderte Projekte: Erfassen Sie Zeiten und Belege positionsgenau und exportieren Sie prüfsicher</summary>
-	<summary lang="fr">Justificatifs d'emploi pour projets subventionnés : saisie des temps et justificatifs par poste, export probant</summary>
+	<summary lang="fr">Préparez des justificatifs d’emploi (Verwendungsnachweise) pour des projets financés par des fonds publics dans votre Nextcloud avec saisie du temps et des reçus par poste et un export probant</summary>
 	<summary lang="es">Justificantes de uso para proyectos subvencionados: registro de tiempos y recibos por partida, exportación probatoria</summary>
 	<summary lang="da">Verwendungsnachweise til offentligt støttede projekter: tids- og bilagsregistrering pr. post med revisionssikker eksport</summary>
 	<summary lang="nl">Verantwoordingsstaten voor gesubsidieerde projecten: tijd- en bonnenregistratie per post met audit-proof export</summary>
@@ -553,36 +553,36 @@ Incluye plantillas de financiadores como anbest-p; otros financiadores se config
 - MySQL o PostgreSQL
 	]]></description>
 	<description lang="fr"><![CDATA[
-# NachweisCheck : des saisies quotidiennes à un Verwendungsnachweis propre
+# Transformez les saisies quotidiennes en un Verwendungsnachweis propre pour votre financeur.
 
-Pour les projets financés sur fonds publics en Allemagne : NachweisCheck transforme les temps, justificatifs et encaissements que votre équipe saisit au fil de l'eau en le rapport de dépenses attendu par le bailleur, avec plans de financement versionnés, lots de travaux mappés aux lignes budgétaires, suivi des échéances et export à l'épreuve des audits.
+Transformez le temps, les reçus et les paiements que votre équipe saisit pour des projets financés par des fonds publics en Allemagne en le justificatif d’emploi attendu par un financeur avec NachweisCheck, en utilisant des plans de financement versionnés, des lots de travaux mappés sur les lignes budgétaires, un suivi des échéances et un export à l’épreuve de l’audit.
 
-Livré avec des modèles de bailleurs comme anbest-p ; d'autres bailleurs se configurent en modèles. Totalement autonome : aucune autre app requise.
+Démarrez avec des modèles de financeurs comme anbest-p et configurez d’autres financeurs comme modèles. Exploitez NachweisCheck en complète autonomie, sans aucune autre application requise.
 
-**App web gratuite** (AGPL-3.0-or-later). Une licence Pro optionnelle débloque les espaces multi-projets, la validation des feuilles de temps, le siège auditeur en lecture seule, la sortie e-facture et les sièges companion mobiles.
+Utilisez l’application web gratuitement — sans frais de licence (AGPL-3.0-or-later). Licenciez séparément les fonctionnalités Pro optionnelles pour débloquer les espaces multi-projets, la validation des feuilles de temps, le siège auditeur en lecture seule, la sortie e-facture et les sièges d’application mobile compagnon.
 
-## Ce qu'elle fait
+## Ce qu’elle fait
 
-- **Finanzierungsplan versionné** : postes avec codes, types et budgets ; préparez la version suivante en brouillon sans toucher à l'active
-- **Lots de travaux sur lignes budgétaires** : chaque heure et chaque justificatif atterrit sur le bon Einzelansatz
-- **Saisie du temps qui se tarife seule** : taux datés par personne ; feuilles de temps du brouillon à la signature
-- **Justificatifs avec ventilation par poste** : une facture, plusieurs lignes budgétaires
-- **Écarts avec motif obligatoire** : y compris la règle des 20 % par Einzelansatz selon le modèle de bailleur
-- **Échéances et report** : encaissements, report de crédits, rappels avant que les dates ne glissent
-- **Audit-readiness avant export** : une check-list signale d'abord justificatifs manquants, doublons et feuilles non signées
-- **Paquet Nachweis immuable** : zahlenmäßiger Nachweis, Belegliste, trame de Sachbericht et rapport de lacunes avec hash de manifeste ; les versions remplacées restent visibles
+- **Finanzierungsplan versionné** : postes avec codes, types et budgets ; préparez la version suivante en brouillon sans toucher à la version active
+- **Lots de travaux sur lignes budgétaires** : chaque heure et chaque reçu atterrit sur le bon Einzelansatz
+- **Une saisie du temps qui se tarife elle-même** : taux datés par personne ; feuilles de temps du brouillon à la signature
+- **Reçus avec ventilation par poste** : une facture, plusieurs lignes budgétaires
+- **Écarts avec motif obligatoire** : y compris la règle des 20 % par Einzelansatz selon le modèle de financeur
+- **Échéances et reports** : encaissements, suivi des reports, rappels avant que les dates ne glissent
+- **Prêt pour l’audit avant l’export** : une liste de contrôle signale d’abord les reçus manquants, les doublons et les feuilles de temps non signées
+- **Pack Nachweis immuable** : zahlenmäßiger Nachweis, Belegliste, trame de Sachbericht et rapport de lacunes avec hachage de manifeste ; les versions remplacées restent visibles
 - **Accès auditeur** : un siège en lecture seule pour la personne qui contrôle
 - **Import CSV** pour les données de projet existantes
 
 ## Limites claires
 
-- L'export est un paquet bien formé pour votre bailleur. Il ne remplace ni la revue du bailleur ni un conseil juridique.
-- Les modèles ciblent les dispositifs de financement public allemands : c'est une app à domaine allemand.
-- Bases déclarées : MySQL et PostgreSQL.
+- L’export est un pack bien formé pour votre financeur. Il ne remplace ni l’examen propre du financeur ni un conseil juridique.
+- Les modèles ciblent les dispositifs de financement public allemands ; c’est une application à domaine allemand.
+- Bases de données déclarées : MySQL et PostgreSQL.
 
 ## Vos retours sont les bienvenus
 
-Un angle rugueux, une règle de bailleur manquante ? Ouvrez un ticket GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou écrivez à info@software-by-design.de.
+Vous avez heurté une aspérité ou il manque une règle de financeur ? Ouvrez une GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou écrivez à info@software-by-design.de.
 
 ## Prérequis
 
