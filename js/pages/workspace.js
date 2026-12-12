@@ -137,7 +137,8 @@
 		unsigned_timesheets: 'Unsigned timesheets',
 		pending_drawdowns: 'Drawdowns still open',
 		open_claims: 'Open claims',
-		ap_steps_missing: 'Work packages without work steps'
+		ap_steps_missing: 'Work packages without work steps',
+		nebenbestimmungen_missing: 'Auxiliary provisions (Nebenbestimmungen) not filed'
 	};
 
 	function readinessCheckLabel(id) {

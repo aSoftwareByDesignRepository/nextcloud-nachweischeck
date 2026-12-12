@@ -48,6 +48,7 @@ class ReadinessServiceTest extends TestCase
 			'dd' => $this->createMock(DrawdownMapper::class),
 			'claim' => $this->createMock(ClaimMapper::class),
 			'steps' => $this->createMock(\OCA\NachweisCheck\Db\ApStepMapper::class),
+			'pdoc' => $this->createMock(\OCA\NachweisCheck\Db\ProjectDocumentMapper::class),
 		];
 		foreach ($over as $k => $v) {
 			$m[$k] = $v;
@@ -59,7 +60,8 @@ class ReadinessServiceTest extends TestCase
 		}
 		$m['entry']->method('findByProjectPeriod')->willReturn([]);
 		$m['dd']->method('findByProjectState')->willReturn([]);
-		$svc = new ReadinessService($m['finplan'], $m['ap'], $m['appos'], $m['receipt'], $m['entry'], $m['ts'], $m['dd'], $m['claim'], $this->l10n(), $m['steps']);
+		$m['pdoc']->method('countByProjectKind')->willReturn(0);
+		$svc = new ReadinessService($m['finplan'], $m['ap'], $m['appos'], $m['receipt'], $m['entry'], $m['ts'], $m['dd'], $m['claim'], $this->l10n(), $m['steps'], $m['pdoc']);
 		return ['svc' => $svc] + $m;
 	}
 
@@ -159,6 +161,35 @@ class ReadinessServiceTest extends TestCase
 		$draft->setState('draft');
 		$report2 = $svc->checklist($draft);
 		$this->assertNotContains('ap_steps_missing', array_column($report2['checks'], 'id'));
+	}
+
+	/** NH-01 soft gate: missing Nebenbestimmungen doc warns only from `active`. */
+	public function testNebenbestimmungenMissingWarningOnlyWhenActive(): void
+	{
+		$fp = $this->createMock(FinplanService::class);
+		$fp->method('activeFor')->willReturn(new FinplanVersion());
+		$pdoc = $this->createMock(\OCA\NachweisCheck\Db\ProjectDocumentMapper::class);
+		$pdoc->method('countByProjectKind')->willReturn(0);
+		['svc' => $svc] = $this->build(['finplan' => $fp, 'pdoc' => $pdoc]);
+
+		$active = $this->project();
+		$active->setState('active');
+		$report = $svc->checklist($active);
+		$ids = array_column($report['checks'], 'id');
+		$this->assertContains('nebenbestimmungen_missing', $ids);
+		$check = $report['checks'][array_search('nebenbestimmungen_missing', $ids, true)];
+		$this->assertSame('warning', $check['severity']);
+		$this->assertTrue($report['ready']); // soft gate never blocks
+
+		$draft = $this->project();
+		$draft->setState('draft');
+		$this->assertNotContains('nebenbestimmungen_missing', array_column($svc->checklist($draft)['checks'], 'id'));
+
+		// Filed document clears the warning.
+		$pdoc2 = $this->createMock(\OCA\NachweisCheck\Db\ProjectDocumentMapper::class);
+		$pdoc2->method('countByProjectKind')->willReturn(1);
+		['svc' => $svc2] = $this->build(['finplan' => $fp, 'pdoc' => $pdoc2]);
+		$this->assertNotContains('nebenbestimmungen_missing', array_column($svc2->checklist($active)['checks'], 'id'));
 	}
 
 	public function testMissingReceiptDataIsWarning(): void

@@ -43,6 +43,7 @@ class ReadinessService
 		private readonly ClaimMapper $claimMapper,
 		private readonly IL10N $l10n,
 		private readonly \OCA\NachweisCheck\Db\ApStepMapper $stepMapper,
+		private readonly \OCA\NachweisCheck\Db\ProjectDocumentMapper $pdocMapper,
 	) {
 	}
 
@@ -132,6 +133,18 @@ class ReadinessService
 					'items' => $noSteps,
 				];
 			}
+		}
+
+		// 2c. NH-01 soft gate: no Nebenbestimmungen filed yet — the grant
+		// notification's auxiliary provisions drive the rules the funder
+		// checks at audit time. Warns only from `active`; during
+		// draft|submitted the Bescheid usually is not issued yet.
+		if ($project->getState() === 'active'
+			&& $this->pdocMapper->countByProjectKind($project->getId(), 'nebenbestimmungen') === 0) {
+			$checks[] = [
+				'id' => 'nebenbestimmungen_missing', 'severity' => self::SEV_WARNING, 'count' => 1,
+				'items' => [$this->l10n->t('No auxiliary provisions (Nebenbestimmungen) filed — upload the document from your grant notification under Documents.')],
+			];
 		}
 
 		// 3. Receipt + time gaps — the exact same list the export prints.

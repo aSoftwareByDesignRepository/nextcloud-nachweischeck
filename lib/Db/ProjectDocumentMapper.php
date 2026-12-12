@@ -61,6 +61,16 @@ class ProjectDocumentMapper extends QBMapper
 		return $this->findEntities($qb);
 	}
 
+	/** Rows of one kind in a project (NH-01 readiness check). */
+	public function countByProjectKind(int $projectId, string $kind): int
+	{
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*'))->from($this->getTableName())
+			->where($qb->expr()->eq('project_id', $qb->createNamedParameter($projectId)))
+			->andWhere($qb->expr()->eq('kind', $qb->createNamedParameter($kind)));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
 	/** Rows one uploader created since $since (portal upload daily cap). */
 	public function countByUploaderSince(int $projectId, string $uid, \DateTime $since): int
 	{
