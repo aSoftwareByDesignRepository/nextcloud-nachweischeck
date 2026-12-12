@@ -23,6 +23,7 @@ use OCA\NachweisCheck\Service\PermissionService;
 use OCA\NachweisCheck\Service\ProjectService;
 use OCA\NachweisCheck\Service\TemplateService;
 use OCA\NachweisCheck\Service\WorkPackageService;
+use OCP\IDBConnection;
 use OCP\Lock\ILockingProvider;
 use Test\TestCase;
 
@@ -41,13 +42,14 @@ class ProjectServiceTest extends TestCase
 			'deadlines' => $this->createMock(DeadlineService::class),
 			'workPackages' => $this->createMock(WorkPackageService::class),
 			'guard' => new ConcurrencyGuard($this->createMock(ILockingProvider::class)),
+			'db' => $this->createMock(IDBConnection::class),
 		];
 		foreach ($over as $k => $v) {
 			$m[$k] = $v;
 		}
 		return ['svc' => new ProjectService($m['projects'], $m['members'], $m['planVers'],
 			$m['positions'], $m['templates'], $m['license'], $m['audit'], $m['deadlines'],
-			$m['workPackages'], $m['guard'])] + $m;
+			$m['workPackages'], $m['guard'], $m['db'])] + $m;
 	}
 
 	private function project(string $state = 'draft'): Project
@@ -320,6 +322,61 @@ class ProjectServiceTest extends TestCase
 			} catch (\OCA\NachweisCheck\Exception\ValidationException $e) {
 				$this->assertArrayHasKey('retention_years', $e->getFields());
 			}
+		}
+	}
+
+	// ---- draft delete -------------------------------------------------------
+
+	public function testDeleteDraftCommitsAfterProjectDeleteAndAudit(): void
+	{
+		$p = $this->project('draft');
+		$projects = $this->createMock(ProjectMapper::class);
+		$projects->method('findById')->willReturn($p);
+		$projects->expects($this->once())->method('delete')->with($p);
+		$db = $this->createMock(IDBConnection::class);
+		$db->method('tableExists')->willReturn(false);
+		$db->expects($this->once())->method('beginTransaction');
+		$db->expects($this->once())->method('commit');
+		$db->expects($this->never())->method('rollBack');
+		$audit = $this->createMock(AuditService::class);
+		$audit->expects($this->once())->method('record')
+			->with(1, 'project', 1, 'delete', 'admin');
+		$m = $this->svc(['projects' => $projects, 'db' => $db, 'audit' => $audit]);
+		$counts = $m['svc']->deleteDraft($p, 'admin');
+		$this->assertSame(1, $counts['nw_project']);
+	}
+
+	public function testDeleteDraftRollsBackAndKeepsProjectWhenAuditWriteFails(): void
+	{
+		$p = $this->project('draft');
+		$projects = $this->createMock(ProjectMapper::class);
+		$projects->method('findById')->willReturn($p);
+		$projects->expects($this->never())->method('delete');
+		$db = $this->createMock(IDBConnection::class);
+		$db->method('tableExists')->willReturn(false);
+		$db->expects($this->once())->method('beginTransaction');
+		$db->expects($this->never())->method('commit');
+		$db->expects($this->once())->method('rollBack');
+		$audit = $this->createMock(AuditService::class);
+		$audit->method('record')->willThrowException(new \RuntimeException('audit store failed'));
+		$m = $this->svc(['projects' => $projects, 'db' => $db, 'audit' => $audit]);
+		$this->expectException(\RuntimeException::class);
+		$m['svc']->deleteDraft($p, 'admin');
+	}
+
+	public function testDeleteDraftRejectsNonDraftBeforeOpeningTransaction(): void
+	{
+		$p = $this->project('active');
+		$projects = $this->createMock(ProjectMapper::class);
+		$projects->method('findById')->willReturn($p);
+		$db = $this->createMock(IDBConnection::class);
+		$db->expects($this->never())->method('beginTransaction');
+		$m = $this->svc(['projects' => $projects, 'db' => $db]);
+		try {
+			$m['svc']->deleteDraft($p, 'admin');
+			$this->fail('active project deletion must be refused');
+		} catch (ConflictException $e) {
+			$this->assertSame('NOT_DELETABLE', $e->getErrorCode());
 		}
 	}
 }

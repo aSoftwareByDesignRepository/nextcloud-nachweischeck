@@ -25,6 +25,8 @@ use OCA\NachweisCheck\Exception\ConflictException;
 use OCA\NachweisCheck\Exception\NotFoundException;
 use OCA\NachweisCheck\Exception\ValidationException;
 use OCA\NachweisCheck\Support\PeriodUtil;
+use OCP\DB\QueryBuilder\IQueryBuilder;
+use OCP\IDBConnection;
 
 class ProjectService
 {
@@ -38,9 +40,10 @@ class ProjectService
 		private readonly TemplateService $templates,
 		private readonly LicenseService $license,
 		private readonly AuditService $audit,
-	private readonly DeadlineService $deadlines,
+		private readonly DeadlineService $deadlines,
 		private readonly WorkPackageService $workPackages,
 		private readonly ConcurrencyGuard $guard,
+		private readonly IDBConnection $db,
 	) {
 	}
 
@@ -149,6 +152,207 @@ class ProjectService
 			throw new NotFoundException();
 		}
 		return $p;
+	}
+
+	/**
+	 * Delete a draft project as one atomic undo operation.
+	 *
+	 * Operational project-owned rows are removed inside the same transaction.
+	 * nw_audit_event is the deliberate exception: its project_id is a durable
+	 * historical correlation id, not an ownership reference requiring a live
+	 * project row, so the create/delete history survives the draft undo.
+	 *
+	 * @return array<string, int> deleted row counts by table
+	 */
+	public function deleteDraft(Project $project, string $actor): array
+	{
+		return $this->guard->run(ConcurrencyGuard::projectKey($project->getId()), function () use ($project, $actor): array {
+			$fresh = $this->projectMapper->findById($project->getId());
+			if ($fresh === null) {
+				throw new NotFoundException();
+			}
+			if ($fresh->getState() !== 'draft') {
+				throw new ConflictException('NOT_DELETABLE', 'Only draft projects can be deleted — a live project keeps its fiscal record.');
+			}
+
+			$projectId = (int)$fresh->getId();
+			$this->db->beginTransaction();
+			try {
+				$planVerIds = $this->idsBy('nw_finplan_ver', 'project_id', $projectId);
+				$positionIds = $this->idsIn('nw_position', 'plan_ver_id', $planVerIds);
+				$apIds = $this->idsBy('nw_workpackage', 'project_id', $projectId);
+				$receiptIds = $this->idsBy('nw_receipt', 'project_id', $projectId);
+				$grantIds = $this->idsBy('nw_auditor_grant', 'project_id', $projectId);
+				$partnerIds = $this->idsBy('nw_partner', 'project_id', $projectId);
+
+				$counts = [];
+				$counts['nw_ap_position'] = $this->deleteInAny('nw_ap_position', [
+					'ap_id' => $apIds,
+					'position_id' => $positionIds,
+				]);
+				$counts['nw_apstep'] = $this->deleteIn('nw_apstep', 'ap_id', $apIds);
+				$counts['nw_workreport'] = $this->deleteIn('nw_workreport', 'ap_id', $apIds);
+				$counts['nw_receipt_split'] = $this->deleteInAny('nw_receipt_split', [
+					'receipt_id' => $receiptIds,
+					'position_id' => $positionIds,
+					'ap_id' => $apIds,
+				]);
+				$counts['nw_auditor_read'] = $this->deleteIn('nw_auditor_read', 'grant_id', $grantIds);
+				$counts['nw_psess'] = $this->deleteIn('nw_psess', 'partner_id', $partnerIds);
+				$counts['nw_position'] = $this->deleteIn('nw_position', 'plan_ver_id', $planVerIds);
+
+				$directTables = [
+					'nw_project_member', 'nw_finplan_ver', 'nw_workpackage', 'nw_rate_history',
+					'nw_time_entry', 'nw_receipt', 'nw_deviation', 'nw_reallocation',
+					'nw_incoming_payment', 'nw_carryover', 'nw_timesheet', 'nw_nachweis',
+					'nw_auditor_grant', 'nw_deadline', 'nw_import_batch', 'nw_cofunder',
+					'nw_drawdown', 'nw_claim', 'nw_pdesc', 'nw_pdoc', 'nw_partner', 'nw_outbox',
+				];
+				foreach ($directTables as $table) {
+					$counts[$table] = $this->deleteBy($table, 'project_id', $projectId);
+				}
+
+				$remaining = [];
+				foreach ($directTables as $table) {
+					$remaining[$table] = $this->countBy($table, 'project_id', $projectId);
+				}
+				$remaining['nw_position'] = $this->countIn('nw_position', 'plan_ver_id', $planVerIds);
+				$remaining['nw_ap_position'] = $this->countInAny('nw_ap_position', ['ap_id' => $apIds, 'position_id' => $positionIds]);
+				$remaining['nw_apstep'] = $this->countIn('nw_apstep', 'ap_id', $apIds);
+				$remaining['nw_workreport'] = $this->countIn('nw_workreport', 'ap_id', $apIds);
+				$remaining['nw_receipt_split'] = $this->countInAny('nw_receipt_split', [
+					'receipt_id' => $receiptIds,
+					'position_id' => $positionIds,
+					'ap_id' => $apIds,
+				]);
+				$remaining['nw_auditor_read'] = $this->countIn('nw_auditor_read', 'grant_id', $grantIds);
+				$remaining['nw_psess'] = $this->countIn('nw_psess', 'partner_id', $partnerIds);
+				$remaining = array_filter($remaining, static fn(int $count): bool => $count > 0);
+				if ($remaining !== []) {
+					throw new \RuntimeException('Draft delete cascade incomplete: ' . json_encode($remaining));
+				}
+
+				$this->audit->record($projectId, 'project', $projectId, 'delete', $actor, [
+					'name' => $fresh->getName(),
+					'state' => $fresh->getState(),
+					'template_key' => $fresh->getTemplateKey(),
+				], [
+					'deleted' => true,
+					'cascade_counts' => $counts,
+				]);
+				$this->projectMapper->delete($fresh);
+				$this->db->commit();
+				$counts['nw_project'] = 1;
+				return $counts;
+			} catch (\Throwable $e) {
+				$this->db->rollBack();
+				throw $e;
+			}
+		});
+	}
+
+	/** @return list<int> */
+	private function idsBy(string $table, string $col, int $val): array
+	{
+		if (!$this->db->tableExists($table)) {
+			return [];
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select('id')->from($table)->where($qb->expr()->eq($col, $qb->createNamedParameter($val)));
+		return array_map('intval', $qb->executeQuery()->fetchFirstColumn());
+	}
+
+	/** @param list<int> $ids @return list<int> */
+	private function idsIn(string $table, string $col, array $ids): array
+	{
+		if ($ids === [] || !$this->db->tableExists($table)) {
+			return [];
+		}
+		$out = [];
+		foreach (array_chunk(array_values(array_unique($ids)), 500) as $chunk) {
+			$qb = $this->db->getQueryBuilder();
+			$qb->select('id')->from($table)
+				->where($qb->expr()->in($col, $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+			$out = array_merge($out, array_map('intval', $qb->executeQuery()->fetchFirstColumn()));
+		}
+		return $out;
+	}
+
+	private function countBy(string $table, string $col, int $val): int
+	{
+		if (!$this->db->tableExists($table)) {
+			return 0;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->select($qb->func()->count('*', 'n'))->from($table)
+			->where($qb->expr()->eq($col, $qb->createNamedParameter($val)));
+		return (int)$qb->executeQuery()->fetchOne();
+	}
+
+	/** @param list<int> $ids */
+	private function countIn(string $table, string $col, array $ids): int
+	{
+		return $this->countInAny($table, [$col => $ids]);
+	}
+
+	/**
+	 * Count is only used as a zero/non-zero oracle; overlapping rows may be
+	 * counted once per matching column.
+	 *
+	 * @param array<string, list<int>> $colIds
+	 */
+	private function countInAny(string $table, array $colIds): int
+	{
+		if (!$this->db->tableExists($table)) {
+			return 0;
+		}
+		$total = 0;
+		foreach ($colIds as $col => $ids) {
+			foreach (array_chunk(array_values(array_unique(array_map('intval', $ids))), 500) as $chunk) {
+				$qb = $this->db->getQueryBuilder();
+				$qb->select($qb->func()->count('*', 'n'))->from($table)
+					->where($qb->expr()->in($col, $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+				$total += (int)$qb->executeQuery()->fetchOne();
+			}
+		}
+		return $total;
+	}
+
+	private function deleteBy(string $table, string $col, int $val): int
+	{
+		if (!$this->db->tableExists($table)) {
+			return 0;
+		}
+		$qb = $this->db->getQueryBuilder();
+		$qb->delete($table)->where($qb->expr()->eq($col, $qb->createNamedParameter($val)));
+		return $qb->executeStatement();
+	}
+
+	/** @param list<int> $ids */
+	private function deleteIn(string $table, string $col, array $ids): int
+	{
+		return $this->deleteInAny($table, [$col => $ids]);
+	}
+
+	/**
+	 * @param array<string, list<int>> $colIds
+	 */
+	private function deleteInAny(string $table, array $colIds): int
+	{
+		if (!$this->db->tableExists($table)) {
+			return 0;
+		}
+		$total = 0;
+		foreach ($colIds as $col => $ids) {
+			$ids = array_values(array_unique(array_map('intval', $ids)));
+			foreach (array_chunk($ids, 500) as $chunk) {
+				$qb = $this->db->getQueryBuilder();
+				$qb->delete($table)
+					->where($qb->expr()->in($col, $qb->createNamedParameter($chunk, IQueryBuilder::PARAM_INT_ARRAY)));
+				$total += $qb->executeStatement();
+			}
+		}
+		return $total;
 	}
 
 	/**

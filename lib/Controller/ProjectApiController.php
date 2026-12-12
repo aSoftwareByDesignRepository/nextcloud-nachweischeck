@@ -11,7 +11,6 @@ namespace OCA\NachweisCheck\Controller;
 use OCA\NachweisCheck\Db\ProjectMapper;
 use OCA\NachweisCheck\Db\ProjectMember;
 use OCA\NachweisCheck\Db\ProjectMemberMapper;
-use OCA\NachweisCheck\Exception\ConflictException;
 use OCA\NachweisCheck\Exception\NotFoundException;
 use OCA\NachweisCheck\Exception\ValidationException;
 use OCA\NachweisCheck\Service\AccessDoorService;
@@ -130,11 +129,7 @@ class ProjectApiController extends NwApiController
 		$uid = $this->uid();
 		$this->perm->requireAdmin($projectId, $uid);
 		$p = $this->projects->getOrFail($projectId);
-		if ($p->getState() !== 'draft') {
-			throw new ConflictException('NOT_DELETABLE', 'Only draft projects can be deleted — a live project keeps its fiscal record.');
-		}
-		$this->projectMapper->delete($p);
-		$this->audit->record($projectId, 'project', $projectId, 'delete', $uid);
+		$this->projects->deleteDraft($p, $uid);
 		return $this->ok(['deleted' => true]);
 	}
 

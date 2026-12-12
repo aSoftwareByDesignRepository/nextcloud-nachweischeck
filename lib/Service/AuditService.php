@@ -8,6 +8,9 @@ declare(strict_types=1);
  * Append-only audit trail on every fiscal-relevant mutation (MH-06).
  * Records actor, entity, action and before/after JSON. No service exposes
  * update/delete on this table — there is intentionally no AuditService::delete.
+ * project_id is a historical correlation id, not a live ownership reference:
+ * when a draft project is undone, operational dependent rows are deleted
+ * while this audit history deliberately remains.
  *
  * PII discipline: callers pass already-shaped arrays; salary fields are only
  * reachable by finance/admin when read back (permission-filtered endpoint).
