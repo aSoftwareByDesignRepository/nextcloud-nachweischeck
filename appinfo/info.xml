@@ -10,7 +10,7 @@
 	<summary lang="de">Erstellen Sie Verwendungsnachweise für öffentlich geförderte Projekte: Erfassen Sie Zeiten und Belege positionsgenau und exportieren Sie prüfsicher</summary>
 	<summary lang="fr">Préparez des justificatifs d’emploi (Verwendungsnachweise) pour des projets financés par des fonds publics dans votre Nextcloud avec saisie du temps et des reçus par poste et un export probant</summary>
 	<summary lang="es">Prepare informes de gastos para proyectos con financiación pública en su Nextcloud con registro de tiempos y recibos por partida y exportación verificable en una auditoría.</summary>
-	<summary lang="da">Verwendungsnachweise til offentligt støttede projekter: tids- og bilagsregistrering pr. post med revisionssikker eksport</summary>
+	<summary lang="da">Udarbejd udgiftsrapporter til offentligt støttede projekter i Jeres Nextcloud med tids- og bilagsregistrering pr. post og revisionssikker eksport.</summary>
 	<summary lang="nl">Stel verantwoordingsrapporten op voor publiek gefinancierde projecten in uw Nextcloud, met tijd- en bonnenregistratie per post en een auditbestendige export</summary>
 	<summary lang="it">Prepari i rendiconti di spesa per progetti finanziati con fondi pubblici nella Sua Nextcloud con rilevazione di tempi e ricevute per voce ed export a prova di audit.</summary>
 	<summary lang="pl">Proszę przygotowywać sprawozdania wydatków dla projektów finansowanych publicznie w Państwa Nextcloud dzięki ewidencji czasu i paragonów na poziomie pozycji oraz eksportowi odpornemu na audyt.</summary>
@@ -477,36 +477,36 @@ Loopt u tegen een onhandigheid aan of mist u een financiersregel? Open een GitHu
 - MySQL of PostgreSQL
 	]]></description>
 	<description lang="da"><![CDATA[
-# NachweisCheck: fra hverdagsregistreringer til et rent Verwendungsnachweis
+# Omsæt daglige registreringer til et rent Verwendungsnachweis til Jeres bevillingsgiver
 
-For offentligt støttede projekter i Tyskland: NachweisCheck forvandler de timer, bilag og indbetalinger, jeres team registrerer undervejs, til den udgiftsrapport, bevillingsgiveren forventer, med versionerede finansieringsplaner, arbejdspakker mappet til budgetposter, fristovervågning og en revisionssikker eksport.
+Omsæt den tid, de bilag og de betalinger, Jeres team registrerer til offentligt støttede projekter i Tyskland, til den udgiftsrapport, som en bevillingsgiver forventer, med NachweisCheck ved hjælp af versionerede finansieringsplaner, arbejdspakker tilknyttet budgetposter, fristopfølgning og en revisionssikker eksport.
 
-Leveres med bevillingsgiverskabeloner som anbest-p; flere bevillingsgivere kan konfigureres som skabeloner. Fuldt selvstændig: ingen anden app nødvendig.
+Start med bevillingsgiverskabeloner som anbest-p, og konfigurér flere bevillingsgivere som skabeloner. Kør NachweisCheck helt selvstændigt uden andre apps.
 
-**Gratis webapp** (AGPL-3.0-or-later). En valgfri Pro-licens låser op for multi-projekt-arbejdsområder, timeseddel-godkendelse, skrivebeskyttet revisorsæde, e-faktura-output og mobile companion-sæder.
+Brug webappen gratis — ingen licensafgift (AGPL-3.0-or-later). Licensér de valgfrie Pro-funktioner separat for at låse op for arbejdsområder til flere projekter, godkendelse af timesedler, den skrivebeskyttede revisorplads, e-fakturaoutput og mobilledsagerlicenspladser.
 
-## Hvad den gør
+## Det gør appen
 
-- **Versioneret Finanzierungsplan**: poster med koder, typer og budgetter; udkast til næste version uden at røre den aktive
+- **Versioneret Finanzierungsplan**: poster med koder, typer og budgetter; udarbejd næste version som udkast uden at røre den aktive
 - **Arbejdspakker på budgetposter**: hver time og hvert bilag lander på den rette Einzelansatz
-- **Tidsregistrering, der prissætter sig selv**: datere­de satser pr. person; timesedler fra kladde til underskrift
+- **Tidsregistrering, som prissætter sig selv**: daterede satser pr. person; timesedler fra udkast til underskrift
 - **Bilag med postfordeling**: én faktura, flere budgetposter
-- **Afvigelser med obligatorisk begrundelse**: inklusive 20-%-Einzelansatz-reglen pr. bevillingsgiverskabelon
-- **Frister og overførsel**: indbetalinger, mid­teloverførsel, påmindelser før datoer glipper
-- **Revisionsparathed før eksport**: en tjekliste flagger først manglende bilag, dubletter og uunderskrevne timesedler
-- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelet og hulrapport med manifest-hash; erstattede versioner forbliver synlige
-- **Revisoradgang**: et skrivebeskyttet sæde til den, der kontrollerer
+- **Afvigelser med obligatorisk begrundelse**: herunder 20-%-Einzelansatz-reglen pr. bevillingsgiverskabelon
+- **Frister og overførsel**: indgående betalinger, overførselsopfølgning, påmindelser, før datoer glipper
+- **Revisionsparathed før eksport**: en tjekliste markerer først manglende bilag, dubletter og usignerede timesedler
+- **Uforanderlig Nachweis-pakke**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelet og gabrapport med manifest-hash; erstattede versioner forbliver synlige
+- **Revisoradgang**: en skrivebeskyttet plads til den person, som kontrollerer
 - **CSV-import** til eksisterende projektdata
 
 ## Klare grænser
 
-- Eksporten er en velformet pakke til jeres bevillingsgiver. Den erstatter hverken bevillingsgiverens egen gennemgang eller juridisk rådgivning.
-- Skabelonerne sigter mod tyske offentlige støtteordninger: dette er en app med tysk domæne.
-- Erklærede databaser: MySQL og PostgreSQL.
+- Eksporten er en velformet pakke til Jeres bevillingsgiver. Pakken erstatter hverken bevillingsgiverens egen gennemgang eller juridisk rådgivning.
+- Skabelonerne retter sig mod tyske offentlige støtteordninger; dette er en app til det tyske domæne.
+- Deklarerede databaser: MySQL og PostgreSQL.
 
-## Feedback velkommen
+## Feedback er velkommen
 
-En skarp kant eller en manglende bevillingsregel? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv til info@software-by-design.de.
+En ujævnhed eller en manglende bevillingsregel? Åbn et GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues), eller skriv til info@software-by-design.de.
 
 ## Krav
 
