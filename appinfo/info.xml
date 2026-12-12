@@ -20,7 +20,7 @@
 	<summary lang="tr">Hazırlayın kamu kaynaklı projelerinizin harcama raporlarını Nextcloud'unuzda; kalem düzeyinde zaman ve makbuz kaydı ile denetime dayanıklı dışa aktarımla birlikte kullanın.</summary>
 	<summary lang="ru">Готовьте отчёты о расходах по проектам с публичным финансированием в вашем Nextcloud с учётом времени и чеков по позициям и экспортом, устойчивым к аудиту.</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中为公共资助项目编制支出报告，按科目记录工时和票据，并导出可审计的报告包</summary>
-	<summary lang="zh-hant">公共資助專案的使用證明：按科目記錄工時與票據，可稽核匯出</summary>
+	<summary lang="zh-hant">在您的 Nextcloud 中為公共資助專案準備支出報告，具科目層級時間與收據擷取及可稽核匯出</summary>
 	<description><![CDATA[
 # Turn everyday entries into a clean Verwendungsnachweis for your funder
 
@@ -97,36 +97,36 @@ Eine Stelle stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (h
 - MySQL oder PostgreSQL
 	]]></description>
 	<description lang="zh-hant"><![CDATA[
-# NachweisCheck: 從日常記錄到乾淨的 Verwendungsnachweis
+# 將日常記錄轉為資助方需要的乾淨 Verwendungsnachweis
 
-面向德國公共資助專案：NachweisCheck 把團隊隨手記錄的工時、票據和到帳款項變成資助方期待的開支報告，支援版本化融資計畫、映射到預算科目的工作包、期限追蹤和可稽核匯出。
+使用 NachweisCheck，將團隊為德國公共資助專案擷取的時間、收據與付款，轉為資助方期待的支出報告，具版本化融資計畫、對應到預算科目的工作包、期限追蹤，以及可稽核的匯出。
 
-隨附 anbest-p 等資助方範本；其他資助方可設定為範本。完全獨立：不需要其他應用。
+可由 anbest-p 等資助方範本開始，並將更多資助方設定為範本。NachweisCheck 可完全獨立執行，不需要其他應用程式。
 
-**免費網頁應用**（AGPL-3.0-or-later）。可選的 Pro 授權解鎖多專案工作區、工時表簽核、唯讀稽核員席位、電子發票輸出和行動 companion 席位。
+使用網頁應用程式免費 — 無授權費（AGPL-3.0-or-later）。另行授權可選的 Pro 功能，以解鎖多專案工作區、工時表簽核、唯讀稽核員授權席位、電子發票輸出與移動與終端應用授權席位。
 
-## 它能做什麼
+## 功能
 
-- **版本化 Finanzierungsplan**：帶編碼、類型和預算的科目；草擬下一版而不動現行版本
-- **工作包掛在預算科目上**：每一小時和每一張票據都落到正確的 Einzelansatz
-- **自動計價的工時記錄**：按人按日期定費率；工時表從草稿到簽名
-- **帶科目拆分的票據**：一張發票，多個預算科目
-- **偏差必須有理由**：包括按資助方範本的每 Einzelansatz 20% 規則
-- **期限與結轉**：到帳款項、資金結轉、日期溜走前的提醒
-- **匯出前的稽核就緒**：檢查清單先標出缺失票據、重複項和未簽工時表
-- **不可變 Nachweis 包**：zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架和帶清單雜湊的缺口報告；被替代的版本保持可見
-- **稽核員存取**：供檢查者使用的唯讀席位
+- **版本化 Finanzierungsplan**：具代碼、類型與預算的科目；草擬下一版而不動現行版本
+- **預算科目上的工作包**：每小時與每張收據都落到正確的 Einzelansatz
+- **會自行計價的時間擷取**：依人員區分的日期費率；工時表從草稿到已簽名
+- **具科目拆分的收據**：一張發票，多個預算科目
+- **偏差必填理由**：包括依資助方範本的每 Einzelansatz 20% 規則
+- **期限與結轉**：到帳款項、結轉追蹤，以及日期溜失前的提醒
+- **匯出前的稽核就緒狀態**：清單會先標示遺失收據、重複項與未簽名工時表
+- **不可變 Nachweis 套件**：zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架，以及具清單雜湊的缺口報告；已取代版本仍可見
+- **稽核員存取權**：供檢查人員使用的唯讀授權席位
 - **CSV 匯入**既有專案資料
 
 ## 明確邊界
 
-- 匯出是面向資助方的規範資料包。它不替代資助方自己的審查或法律意見。
-- 範本面向德國公共資助計畫：這是一個德國領域的應用。
-- 聲明的資料庫：MySQL 和 PostgreSQL。
+- 匯出是給資助方的格式正確套件，不取代資助方自己的審查或法律意見。
+- 範本面向德國公共資助計畫；本應用程式為德國領域應用程式。
+- 已宣告的資料庫：MySQL 與 PostgreSQL。
 
 ## 歡迎回饋
 
-遇到粗糙之處或缺少某個資助方規則？請在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues）或致信 info@software-by-design.de。
+遇到粗糙之處或遺漏某項資助方規則？請在 GitHub 開啟 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues），或寫信給 info@software-by-design.de。
 
 ## 環境需求
 
