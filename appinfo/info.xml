@@ -17,7 +17,7 @@
 	<summary lang="sv">Förbered utgiftsrapporter för offentligt finansierade projekt i er Nextcloud med tids- och kvittoregistrering per post och revisionssäker export.</summary>
 	<summary lang="nb">Forbered utgiftsrapporter for offentlig finansierte prosjekter i deres Nextcloud med tids- og kvitteringsregistrering per post og revisjonssikker eksport</summary>
 	<summary lang="pt">Preparem relatórios de despesas para projetos financiados por fundos públicos no vosso Nextcloud com registo de tempo e recibos por posição e exportação à prova de auditoria.</summary>
-	<summary lang="tr">Kamu destekli projeler için kullanım belgeleri: kalem bazında zaman ve makbuz kaydı, denetime dayanıklı dışa aktarım</summary>
+	<summary lang="tr">Hazırlayın kamu kaynaklı projelerinizin harcama raporlarını Nextcloud'unuzda; kalem düzeyinde zaman ve makbuz kaydı ile denetime dayanıklı dışa aktarımla birlikte kullanın.</summary>
 	<summary lang="ru">Исполнительные отчёты для госфинансируемых проектов: позиционный учёт времени и чеков, аудитоустойчивый экспорт</summary>
 	<summary lang="zh-hans">公共资助项目的使用证明：按科目记录工时与票据，可审计导出</summary>
 	<summary lang="zh-hant">公共資助專案的使用證明：按科目記錄工時與票據，可稽核匯出</summary>
@@ -211,43 +211,43 @@ Eine Stelle stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (h
 - MySQL или PostgreSQL
 	]]></description>
 	<description lang="tr"><![CDATA[
-# NachweisCheck: günlük kayıtlardan temiz bir Verwendungsnachweis'e
+# Dönüştürün günlük kayıtlarınızı finansörünüz için temiz bir Verwendungsnachweis'e
 
-Almanya'da kamu fonlarıyla desteklenen projeler için: NachweisCheck, ekibinizin yol boyunca kaydettiği saatleri, makbuzları ve tahsilatları finansörün beklediği harcama raporuna dönüştürür; sürümlendirilmiş finansman planları, bütçe kalemlerine eşlenmiş iş paketleri, son tarih takibi ve denetime dayanıklı dışa aktarımla.
+Almanya'da kamu fonlarıyla desteklenen projeler için ekibinizin kaydettiği zamanı, makbuzları ve ödemeleri NachweisCheck ile finansörün beklediği harcama raporuna dönüştürün; sürümlendirilmiş finansman planları, bütçe kalemlerine eşlenmiş iş paketleri, son tarih takibi ve denetime dayanıklı dışa aktarım kullanın.
 
-anbest-p gibi finansör şablonlarıyla gelir; başka finansörler şablon olarak yapılandırılabilir. Tamamen bağımsız: başka uygulama gerekmez.
+anbest-p gibi finansör şablonlarıyla başlayın ve daha fazla finansörü şablon olarak yapılandırın. NachweisCheck'i tamamen bağımsız, başka bir uygulama gerekmeden çalıştırın.
 
-**Ücretsiz web uygulaması** (AGPL-3.0-or-later). İsteğe bağlı bir Pro lisansı çok projeli çalışma alanlarını, puantaj onayını, salt okunur denetçi koltuğunu, e-fatura çıktısını ve mobil companion koltuklarını açar.
+Web uygulamasını ücretsiz kullanın — lisans ücreti yok (AGPL-3.0-or-later). Çok projeli çalışma alanlarının, puantaj onayının, salt okunur denetçi lisans koltuğunun, e-fatura çıktısının ve mobil uygulama lisans koltuklarının kilidini açmak için isteğe bağlı Pro özelliklerini ayrıca lisanslayın.
 
 ## Ne yapar
 
-- **Sürümlendirilmiş Finanzierungsplan**: kodlu, türlü ve bütçeli kalemler; etkin olanı değiştirmeden bir sonraki sürümü taslak olarak hazırlayın
-- **Bütçe kalemlerine oturan iş paketleri**: her saat ve her makbuz doğru Einzelansatz'a düşer
-- **Kendini fiyatlandıran zaman kaydı**: kişi başına tarihli tarifeler; puantajlar taslaktan imzaya
-- **Kalem bölüşümlü makbuzlar**: bir fatura, birden çok bütçe kalemi
-- **Zorunlu gerekçeli sapmalar**: finansör şablonuna göre Einzelansatz başına %20 kuralı dahil
-- **Son tarihler ve devir**: gelen ödemeler, fon devri, tarihler kaçmadan hatırlatmalar
-- **Dışa aktarımdan önce denetim hazırlığı**: bir kontrol listesi önce eksik makbuzları, mükerrerleri ve imzasız puantajları işaretler
-- **Değiştirilemez Nachweis paketi**: zahlenmäßiger Nachweis, Belegliste, Sachbericht iskeleti ve manifest hash'li boşluk raporu; geçersiz kılınan sürümler görünür kalır
-- **Denetçi erişimi**: kontrol eden kişi için salt okunur koltuk
-- **CSV içe aktarım** mevcut proje verileri için
+- **Sürümlendirilmiş Finanzierungsplan kullanın**: kodlu, türlü ve bütçeli kalemler; etkin sürüme dokunmadan sonraki sürümü taslak olarak hazırlayın
+- **İş paketlerini bütçe kalemlerine oturtun**: her saat ve her makbuz doğru Einzelansatz'a düşer
+- **Kendini fiyatlandıran zaman kaydı kullanın**: kişi başına tarihli tarifeler; taslaktan imzaya puantajlar
+- **Kalem bölüşümlü makbuzlar işleyin**: bir fatura, birden çok bütçe kalemine bölünür
+- **Zorunlu gerekçeli sapmalar yönetin**: finansör şablonuna göre Einzelansatz başına %20 kuralı dahil
+- **Son tarihleri ve devri izleyin**: gelen ödemeler, fon devri takibi, tarihler kaçmadan önce hatırlatmalar
+- **Dışa aktarımdan önce denetim hazırlığı yapın**: bir denetim listesi önce eksik makbuzları, mükerrerleri ve imzasız puantajları işaretler
+- **Değiştirilemez Nachweis paketi oluşturun**: zahlenmäßiger Nachweis, Belegliste, Sachbericht iskeleti ve manifest hash'li boşluk raporu; geçersiz kılınan sürümler görünür kalır
+- **Denetçi erişimi sağlayın**: kontrol eden kişi için salt okunur lisans koltuğu kullanın
+- **CSV içe aktarımı kullanın**: mevcut proje verilerinizi içe aktarın
 
 ## Net sınırlar
 
-- Dışa aktarım, finansörünüz için iyi biçimlendirilmiş bir pakettir. Ne finansörün kendi incelemesinin ne de hukuki danışmanlığın yerine geçer.
-- Şablonlar Alman kamu finansman programlarını hedefler: bu, Almanya alanlı bir uygulamadır.
+- Dışa aktarım, finansörünüz için iyi biçimlendirilmiş bir pakettir. Finansörün kendi incelemesinin veya hukuki danışmanlığın yerini tutmaz.
+- Şablonlar Alman kamu finansman programlarını hedefler; bu, Alman alanına özgü bir uygulamadır.
 - Bildirilen veritabanları: MySQL ve PostgreSQL.
 
-## Geri bildirim bekliyoruz
+## Geri bildiriminizi bekleriz
 
-Bir pürüz mü var, bir finansör kuralı mı eksik? GitHub'da sorun açın (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) veya info@software-by-design.de adresine yazın.
+Bir pürüzle mi karşılaştınız veya bir finansör kuralı mı eksik? Bir GitHub Issue açın (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) veya info@software-by-design.de adresine yazın.
 
 ## Gereksinimler
 
 - Nextcloud 32–35
 - PHP 8.2–8.5
 - MySQL veya PostgreSQL
-	]]></description>
+]]></description>
 	<description lang="pt"><![CDATA[
 # Transformem registos do dia a dia num Verwendungsnachweis limpo para o vosso financiador
 
