@@ -16,7 +16,7 @@
 	<summary lang="pl">Proszę przygotowywać sprawozdania wydatków dla projektów finansowanych publicznie w Państwa Nextcloud dzięki ewidencji czasu i paragonów na poziomie pozycji oraz eksportowi odpornemu na audyt.</summary>
 	<summary lang="sv">Verwendungsnachweise för offentligt finansierade projekt: tids- och kvittoregistrering per post med revisionssäker export</summary>
 	<summary lang="nb">Verwendungsnachweise for offentlig finansierte prosjekter: tids- og kvitteringsregistrering per post med revisjonssikker eksport</summary>
-	<summary lang="pt">Comprovativos de aplicação para projetos financiados: registo de tempos e recibos por posição, exportação à prova de auditoria</summary>
+	<summary lang="pt">Preparem relatórios de despesas para projetos financiados por fundos públicos no vosso Nextcloud com registo de tempo e recibos por posição e exportação à prova de auditoria.</summary>
 	<summary lang="tr">Kamu destekli projeler için kullanım belgeleri: kalem bazında zaman ve makbuz kaydı, denetime dayanıklı dışa aktarım</summary>
 	<summary lang="ru">Исполнительные отчёты для госфинансируемых проектов: позиционный учёт времени и чеков, аудитоустойчивый экспорт</summary>
 	<summary lang="zh-hans">公共资助项目的使用证明：按科目记录工时与票据，可审计导出</summary>
@@ -249,36 +249,36 @@ Bir pürüz mü var, bir finansör kuralı mı eksik? GitHub'da sorun açın (ht
 - MySQL veya PostgreSQL
 	]]></description>
 	<description lang="pt"><![CDATA[
-# NachweisCheck: das entradas do dia a dia a um Verwendungsnachweis limpo
+# Transformem registos do dia a dia num Verwendungsnachweis limpo para o vosso financiador
 
-Para projetos financiados por fundos públicos na Alemanha: o NachweisCheck transforma os tempos, recibos e recebimentos que a vossa equipa regista no caminho no relatório de despesas que o financiador espera, com planos de financiamento versionados, pacotes de trabalho mapeados em rubricas orçamentais, seguimento de prazos e exportação à prova de auditoria.
+Transformem o tempo, os recibos e os pagamentos que a vossa equipa regista para projetos financiados por fundos públicos na Alemanha no relatório de despesas que um financiador espera com o NachweisCheck, utilizando planos de financiamento versionados, pacotes de trabalho mapeados para rubricas orçamentais, acompanhamento de prazos e uma exportação à prova de auditoria.
 
-Entregue com modelos de financiador como o anbest-p; outros financiadores configuram-se como modelos. Totalmente autónoma: nenhuma outra app necessária.
+Comecem com modelos de financiador como o anbest-p e configurem mais financiadores como modelos. Giram o NachweisCheck de forma totalmente autónoma, sem qualquer outra aplicação necessária.
 
-**App web gratuita** (AGPL-3.0-or-later). Uma licença Pro opcional desbloqueia espaços multi-projeto, aprovação de folhas de horas, o lugar de auditor só de leitura, saída e-fatura e lugares companion móveis.
+Utilizem a aplicação web gratuitamente — sem taxa de licença (AGPL-3.0-or-later). Licenciem separadamente as funcionalidades Pro opcionais para desbloquear espaços de trabalho com vários projetos, aprovação de folhas de horas, o lugar de auditor apenas de leitura, a saída de e-fatura e lugares de aplicações móveis complementares.
 
 ## O que faz
 
-- **Finanzierungsplan versionado**: rubricas com códigos, tipos e orçamentos; preparem a versão seguinte em rascunho sem tocar na ativa
-- **Pacotes de trabalho em rubricas orçamentais**: cada hora e cada recibo cai no Einzelansatz certo
-- **Registo de tempo que se tarifa sozinho**: tarifas datadas por pessoa; folhas de horas do rascunho à assinatura
-- **Recibos com repartição por rubrica**: uma fatura, várias rubricas orçamentais
-- **Desvios com motivo obrigatório**: incluindo a regra dos 20 % por Einzelansatz conforme o modelo do financiador
-- **Prazos e transição**: recebimentos, transição de fundos, lembretes antes de as datas fugirem
-- **Prontidão de auditoria antes da exportação**: uma checklist sinaliza primeiro recibos em falta, duplicados e folhas por assinar
-- **Pacote Nachweis imutável**: zahlenmäßiger Nachweis, Belegliste, esqueleto de Sachbericht e relatório de lacunas com hash de manifesto; versões substituídas ficam visíveis
-- **Acesso de auditor**: um lugar só de leitura para quem verifica
+- **Finanzierungsplan versionado**: posições com códigos, tipos e orçamentos; preparem a próxima versão em rascunho sem tocar na ativa
+- **Pacotes de trabalho em rubricas orçamentais**: cada hora e cada recibo vai para o Einzelansatz correto
+- **Registo de tempo que se tarifa a si próprio**: tarifas datadas por pessoa; folhas de horas de rascunho a assinadas
+- **Recibos com repartição por posição**: uma fatura, várias rubricas orçamentais
+- **Desvios com motivo obrigatório**: incluindo a regra dos 20 % por Einzelansatz por modelo de financiador
+- **Prazos e transição**: pagamentos recebidos, acompanhamento de transição, lembretes antes de as datas escaparem
+- **Prontidão para auditoria antes da exportação**: uma lista de verificação assinala primeiro recibos em falta, duplicados e folhas de horas não assinadas
+- **Pacote Nachweis imutável**: zahlenmäßiger Nachweis, Belegliste, esqueleto de Sachbericht e relatório de lacunas com hash de manifesto; as versões substituídas permanecem visíveis
+- **Acesso de auditor**: um lugar apenas de leitura para a pessoa que verifica
 - **Importação CSV** para dados de projeto existentes
 
 ## Limites claros
 
-- A exportação é um pacote bem formado para o vosso financiador. Não substitui nem a revisão do financiador nem aconselhamento jurídico.
-- Os modelos visam os regimes de financiamento público alemães: é uma app de domínio alemão.
-- Bases declaradas: MySQL e PostgreSQL.
+- A exportação é um pacote bem formado para o vosso financiador. Não substitui a revisão própria do financiador nem aconselhamento jurídico.
+- Os modelos visam regimes de financiamento público alemães; trata-se de uma aplicação de domínio alemão.
+- Bases de dados declaradas: MySQL e PostgreSQL.
 
 ## O vosso feedback é bem-vindo
 
-Uma aresta ou uma regra de financiador em falta? Abram um issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou escrevam para info@software-by-design.de.
+Encontraram uma aresta ou uma regra de financiador em falta? Abram um GitHub Issue (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou escrevam para info@software-by-design.de.
 
 ## Requisitos
 
