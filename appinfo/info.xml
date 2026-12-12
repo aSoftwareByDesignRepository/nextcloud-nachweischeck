@@ -14,7 +14,7 @@
 	<summary lang="nl">Stel verantwoordingsrapporten op voor publiek gefinancierde projecten in uw Nextcloud, met tijd- en bonnenregistratie per post en een auditbestendige export</summary>
 	<summary lang="it">Prepari i rendiconti di spesa per progetti finanziati con fondi pubblici nella Sua Nextcloud con rilevazione di tempi e ricevute per voce ed export a prova di audit.</summary>
 	<summary lang="pl">Proszę przygotowywać sprawozdania wydatków dla projektów finansowanych publicznie w Państwa Nextcloud dzięki ewidencji czasu i paragonów na poziomie pozycji oraz eksportowi odpornemu na audyt.</summary>
-	<summary lang="sv">Verwendungsnachweise för offentligt finansierade projekt: tids- och kvittoregistrering per post med revisionssäker export</summary>
+	<summary lang="sv">Förbered utgiftsrapporter för offentligt finansierade projekt i er Nextcloud med tids- och kvittoregistrering per post och revisionssäker export.</summary>
 	<summary lang="nb">Verwendungsnachweise for offentlig finansierte prosjekter: tids- og kvitteringsregistrering per post med revisjonssikker eksport</summary>
 	<summary lang="pt">Preparem relatórios de despesas para projetos financiados por fundos públicos no vosso Nextcloud com registo de tempo e recibos por posição e exportação à prova de auditoria.</summary>
 	<summary lang="tr">Kamu destekli projeler için kullanım belgeleri: kalem bazında zaman ve makbuz kaydı, denetime dayanıklı dışa aktarım</summary>
@@ -325,36 +325,36 @@ En ujevn kant eller en manglende tilskuddsregel? Åpne et GitHub-issue (https://
 - MySQL eller PostgreSQL
 	]]></description>
 	<description lang="sv"><![CDATA[
-# NachweisCheck: från vardagsregistreringar till ett rent Verwendungsnachweis
+# Förvandla vardagliga poster till ett rent Verwendungsnachweis för er beviljare
 
-För offentligt finansierade projekt i Tyskland: NachweisCheck förvandlar de timmar, kvitton och inbetalningar ert team registrerar löpande till den utgiftsrapport som beviljaren förväntar sig, med versionerade finansieringsplaner, arbetspaket mappade till budgetposter, deadline-spårning och en revisionssäker export.
+Förvandla den tid, de kvitton och de betalningar ert team registrerar för offentligt finansierade projekt i Tyskland till den utgiftsrapport beviljaren förväntar sig med NachweisCheck, med versionerade finansieringsplaner, arbetspaket mappade till budgetposter, fristuppföljning och en revisionssäker export.
 
-Levereras med beviljarmallar som anbest-p; fler beviljare kan konfigureras som mallar. Helt fristående: ingen annan app krävs.
+Börja med beviljarmallar som anbest-p och konfigurera fler beviljare som mallar. Kör NachweisCheck helt fristående, utan att någon annan app krävs.
 
-**Gratis webbapp** (AGPL-3.0-or-later). En valfri Pro-licens låser upp flerprojekt-arbetsytor, tidrapportgodkännande, skrivskyddad revisorplats, e-fakturaoutput och mobila companion-platser.
+Använd webbappen gratis — ingen licensavgift (AGPL-3.0-or-later). Licensiera de valfria Pro-funktionerna separat för att låsa upp arbetsytor för flera projekt, godkännande av tidrapporter, den skrivskyddade revisorplatsen, e-fakturaoutput och platser för mobil-companionen.
 
 ## Vad den gör
 
 - **Versionerad Finanzierungsplan**: poster med koder, typer och budgetar; utkast till nästa version utan att röra den aktiva
-- **Arbetspaket på budgetposter**: varje timme och varje kvitto landar på rätt Einzelansatz
-- **Tidregistrering som prissätter sig själv**: daterade satser per person; tidrapporter från utkast till underskrift
-- **Kvitton med postfördelning**: en faktura, flera budgetposter
-- **Avvikelser med obligatorisk motivering**: inklusive 20-%-Einzelansatz-regeln per beviljarmall
-- **Deadlines och överföring**: inbetalningar, medelsöverföring, påminnelser innan datum hinner glipa
+- **Arbetspaket på budgetposter**: varje timme och varje kvitto hamnar på rätt Einzelansatz
+- **Tidsregistrering som prissätter sig själv**: daterade satser per person; tidrapporter från utkast till underskrift
+- **Kvitton med postuppdelningar**: en faktura, flera budgetposter
+- **Avvikelser med obligatorisk anledning**: inklusive 20-%-regeln för Einzelansatz per beviljarmall
+- **Frister och överföring**: inkommande betalningar, uppföljning av överföring, påminnelser innan datum glider
 - **Revisionsberedskap före export**: en checklista flaggar först saknade kvitton, dubbletter och osignerade tidrapporter
-- **Oföränderlig Nachweis-paket**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelett och luckrapport med manifest-hash; ersatta versioner förblir synliga
+- **Oföränderligt Nachweis-paket**: zahlenmäßiger Nachweis, Belegliste, Sachbericht-skelett och luckrapport med en manifesthash; ersatta versioner förblir synliga
 - **Revisoråtkomst**: en skrivskyddad plats för den som granskar
 - **CSV-import** för befintlig projektdata
 
 ## Tydliga gränser
 
-- Exporten är ett välformat paket för er beviljare. Det ersätter varken beviljarens egen granskning eller juridisk rådgivning.
-- Mallarna riktar sig mot tyska offentliga finansieringsprogram: detta är en app med tysk domän.
+- Exporten är ett välformat paket för er beviljare. Den ersätter varken beviljarens egen granskning eller juridisk rådgivning.
+- Mallarna riktar sig mot tyska offentliga finansieringsprogram; detta är en app med tysk domän.
 - Deklarerade databaser: MySQL och PostgreSQL.
 
-## Feedback välkommen
+## Feedback är välkommen
 
-En vass kant eller en saknad beviljarregel? Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv till info@software-by-design.de.
+Stötte ni på en ojämnhet eller saknade ni en regel från beviljaren? Öppna ett GitHub-ärende (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) eller skriv till info@software-by-design.de.
 
 ## Krav
 
