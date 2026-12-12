@@ -19,7 +19,7 @@
 	<summary lang="pt">Preparem relatórios de despesas para projetos financiados por fundos públicos no vosso Nextcloud com registo de tempo e recibos por posição e exportação à prova de auditoria.</summary>
 	<summary lang="tr">Hazırlayın kamu kaynaklı projelerinizin harcama raporlarını Nextcloud'unuzda; kalem düzeyinde zaman ve makbuz kaydı ile denetime dayanıklı dışa aktarımla birlikte kullanın.</summary>
 	<summary lang="ru">Готовьте отчёты о расходах по проектам с публичным финансированием в вашем Nextcloud с учётом времени и чеков по позициям и экспортом, устойчивым к аудиту.</summary>
-	<summary lang="zh-hans">公共资助项目的使用证明：按科目记录工时与票据，可审计导出</summary>
+	<summary lang="zh-hans">在您的 Nextcloud 中为公共资助项目编制支出报告，按科目记录工时和票据，并导出可审计的报告包</summary>
 	<summary lang="zh-hant">公共資助專案的使用證明：按科目記錄工時與票據，可稽核匯出</summary>
 	<description><![CDATA[
 # Turn everyday entries into a clean Verwendungsnachweis for your funder
@@ -135,36 +135,36 @@ Eine Stelle stört oder eine Förderregel fehlt? Öffnen Sie ein GitHub Issue (h
 - MySQL 或 PostgreSQL
 	]]></description>
 	<description lang="zh-hans"><![CDATA[
-# NachweisCheck: 从日常记录到干净的 Verwendungsnachweis
+# 将日常记录转化为供资助方使用的规范 Verwendungsnachweis
 
-面向德国公共资助项目：NachweisCheck 把团队随手记录的工时、票据和到账款项变成资助方期待的开支报告，支持版本化融资计划、映射到预算科目的工作包、期限跟踪和可审计导出。
+使用 NachweisCheck，将团队为德国公共资助项目记录的工时、票据和到账款项转化为资助方期待的支出报告，并使用版本化的融资计划、映射到预算科目的工作包、期限跟踪和可审计的导出功能。
 
-随附 anbest-p 等资助方模板；其他资助方可配置为模板。完全独立：不需要其他应用。
+从 anbest-p 等资助方模板开始使用，并将更多资助方配置为模板。NachweisCheck 可完全独立运行，无需其他应用。
 
-**免费网页应用**（AGPL-3.0-or-later）。可选的 Pro 许可证解锁多项目工作区、工时表签核、只读审计员席位、电子发票输出和移动 companion 席位。
+免费使用网页应用 — 无许可证费（AGPL-3.0-or-later）。可选的 Pro 功能须单独授权，可解锁多项目工作区、工时表签核、只读审计员许可席位、电子发票输出和移动应用许可席位。
 
-## 它能做什么
+## 功能说明
 
-- **版本化 Finanzierungsplan**：带编码、类型和预算的科目；草拟下一版而不动现行版本
-- **工作包挂在预算科目上**：每一小时和每一张票据都落到正确的 Einzelansatz
-- **自动计价的工时记录**：按人按日期定费率；工时表从草稿到签名
-- **带科目拆分的票据**：一张发票，多个预算科目
-- **偏差必须有理由**：包括按资助方模板的每 Einzelansatz 20% 规则
-- **期限与结转**：到账款项、资金结转、日期溜走前的提醒
-- **导出前的审计就绪**：检查清单先标出缺失票据、重复项和未签工时表
-- **不可变 Nachweis 包**：zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架和带清单哈希的缺口报告；被替代的版本保持可见
-- **审计员访问**：供检查者使用的只读席位
-- **CSV 导入**既有项目数据
+- **使用版本化的 Finanzierungsplan**：为每个科目记录编码、类型和预算，起草下一版本时不影响现行版本
+- **将工作包挂到预算科目上**：将每一小时工时和每一张票据都记录到正确的 Einzelansatz 上
+- **自动计价地记录工时**：按人员和日期设置费率，并管理从草稿到已签署的工时表
+- **拆分票据到多个科目**：将一张发票拆分到多个预算科目
+- **为偏差填写强制理由**：包括每个资助方模板中的每 Einzelansatz 20% 规则
+- **跟踪期限和结转**：记录到账款项和资金结转，并在日期临近时发出提醒
+- **在导出前做好审计准备**：使用检查清单先标记缺失的票据、重复项和未签署的工时表
+- **生成不可更改的 Nachweis 报告包**：生成 zahlenmäßiger Nachweis、Belegliste、Sachbericht 骨架和带清单哈希的缺口报告，并保留已被新版本替代的版本供查看
+- **提供审计员访问**：为检查员提供只读许可席位
+- **通过 CSV 导入现有项目数据**：导入已有项目数据
 
 ## 明确边界
 
-- 导出是面向资助方的规范数据包。它不替代资助方自己的审查或法律意见。
-- 模板面向德国公共资助计划：这是一个德国领域的应用。
-- 声明的数据库：MySQL 和 PostgreSQL。
+- 导出文件是供资助方使用的规范数据包。它不替代资助方自身的审查，也不提供法律意见。
+- 模板面向德国公共资助计划；这是面向德国领域的应用。
+- 声明支持的数据库：MySQL 和 PostgreSQL。
 
 ## 欢迎反馈
 
-遇到粗糙之处或缺少某个资助方规则？请在 GitHub 提 issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues）或致信 info@software-by-design.de。
+遇到未完善之处或缺少某个资助方规则？请在 GitHub 提交 Issue（https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues），或致信 info@software-by-design.de。
 
 ## 环境要求
 
