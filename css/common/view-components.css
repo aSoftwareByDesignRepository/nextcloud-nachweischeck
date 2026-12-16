@@ -308,3 +308,45 @@ button.nw-stat-tile:hover, button.nw-stat-tile:focus-visible {
 	.nw-table--cards td[colspan] { display: block; text-align: center; }
 	.nw-table--cards td[colspan]::before { content: none; }
 }
+
+/* ── UX-02 row-action kebab (sync: app prefixes nw = kzc …) ── */
+/* Discovery without permanent chrome: hidden on pointer:fine until the
+   row is hovered or focused-within; always visible on touch (hover:none)
+   and forced-colors. Esc/click-outside handled by CheckViewComponents.kebabMenu. */
+.nw-kebab__host { position: relative; display: inline-flex; }
+.nw-kebab {
+	width: 44px; height: 44px; min-width: 44px;
+	display: inline-flex; align-items: center; justify-content: center;
+	font-size: var(--nw-fs-lg, 1.125rem); line-height: 1;
+	color: var(--nw-muted, var(--color-text-maxcontrast));
+	background: transparent; border: 0; border-radius: var(--nw-radius-md, 8px);
+	cursor: pointer; padding: 0;
+	opacity: 0;
+	transition: opacity .12s ease;
+}
+.nw-kebab:focus-visible { opacity: 1; outline: 2px solid var(--nw-primary, var(--color-primary-element)); outline-offset: -2px; }
+.nw-kebab[aria-expanded="true"] { opacity: 1; background: var(--color-background-hover); }
+@media (hover: none) { .nw-kebab { opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .nw-kebab { transition: none; } }
+.nw-kebab-menu {
+	position: absolute; inset-inline-end: 0; top: 100%; z-index: 30;
+	min-width: 160px;
+	display: flex; flex-direction: column; gap: 2px;
+	padding: var(--nw-space-1, 4px);
+	background: var(--nw-card, var(--color-main-background));
+	border: 1px solid var(--nw-border, var(--color-border));
+	border-radius: var(--nw-radius-md, 8px);
+	box-shadow: 0 4px 16px rgba(0, 0, 0, .18);
+}
+.nw-kebab-menu__item {
+	display: block; width: 100%; min-height: 40px; text-align: start;
+	padding: var(--nw-space-2, 8px) var(--nw-space-3, 12px);
+	font: inherit; color: inherit; background: transparent; border: 0;
+	border-radius: var(--nw-radius-sm, 6px); cursor: pointer;
+}
+.nw-kebab-menu__item:hover, .nw-kebab-menu__item:focus-visible { background: var(--color-background-hover); outline: none; }
+.nw-kebab-menu__item--danger { color: var(--nw-danger, var(--color-error)); }
+@media (forced-colors: active) {
+	.nw-kebab { opacity: 1; }
+	.nw-kebab-menu { border: 1px solid ButtonText; box-shadow: none; }
+}
