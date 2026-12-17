@@ -6,18 +6,18 @@
 <info xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:noNamespaceSchemaLocation="https://apps.nextcloud.com/schema/apps/info.xsd">
 	<id>nachweischeck</id>
 	<name>NachweisCheck</name>
-	<summary>Prepare expenditure reports for publicly funded projects in your Nextcloud with position-level time and receipt capture and audit-proof export</summary>
+	<summary>Expenditure reports for funded projects in Nextcloud: time and receipt capture per position, audit-proof exports.</summary>
 	<summary lang="de">Erstellen Sie Verwendungsnachweise für öffentlich geförderte Projekte mit positionsgenauer Zeit- und Belegerfassung</summary>
-	<summary lang="fr">Préparez des justificatifs d’emploi (Verwendungsnachweise) pour des projets financés par des fonds publics dans votre Nextcloud, avec saisie du temps et des reçus par poste et export probant.</summary>
-	<summary lang="es">Prepare informes de gastos para proyectos con financiación pública en su Nextcloud con registro de tiempos y recibos por partida y exportación verificable en una auditoría.</summary>
+	<summary lang="fr">Justificatifs d’emploi (Verwendungsnachweise) pour projets publics : temps et reçus par poste, export probant.</summary>
+	<summary lang="es">Informes de gastos para proyectos con financiación pública: tiempos y recibos por partida, exportación verificable.</summary>
 	<summary lang="da">Opret Verwendungsnachweise til offentligt finansierede projekter med positionspræcis tids og kvitteringsregistrering</summary>
 	<summary lang="nl">Maak Verwendungsnachweise voor publiek gesubsidieerde projecten met nauwkeurige registratie van uren en bonnen per positie.</summary>
-	<summary lang="it">Rendiconti di spesa per progetti finanziati con fondi pubblici in Nextcloud, con tempi e ricevute per voce ed export verificabile.</summary>
-	<summary lang="pl">Przygotowywanie sprawozdań z wydatków dla projektów finansowanych publicznie w Nextcloud: ewidencja czasu i paragonów na poziomie pozycji oraz eksport odporny na audyt.</summary>
-	<summary lang="sv">Förbered utgiftsrapporter för offentligt finansierade projekt i din Nextcloud, med tids- och kvittoregistrering per post och revisionssäker export.</summary>
-	<summary lang="nb">Forbered utgiftsrapporter for offentlig finansierte prosjekter i din Nextcloud, med tids- og kvitteringsregistrering per post og revisjonssikker eksport.</summary>
-	<summary lang="pt">Prepare relatórios de despesas para projetos financiados por fundos públicos no seu Nextcloud, com registo de tempo, recibos por rubrica e exportação à prova de auditoria.</summary>
-	<summary lang="tr">Nextcloud'unuzda kamu fonlu projelerinizin kullanım kanıtını hazırlayın. Kalem düzeyinde zaman ve belge kaydı ile denetime dayanıklı dışa aktarım dahildir</summary>
+	<summary lang="it">Rendiconti di spesa per progetti con fondi pubblici: tempi e ricevute per voce, export verificabile.</summary>
+	<summary lang="pl">Sprawozdania z wydatków dla projektów publicznych: czas i paragony na poziomie pozycji, eksport audytowy.</summary>
+	<summary lang="sv">Utgiftsrapporter för offentligt finansierade projekt: tids- och kvittoregistrering per post, revisionssäker export.</summary>
+	<summary lang="nb">Utgiftsrapporter for offentlig finansierte prosjekter: tids- og kvitteringsregistrering per post, revisjonssikker eksport.</summary>
+	<summary lang="pt">Relatórios de despesas para projetos com fundos públicos: tempo e recibos por rubrica, exportação auditável.</summary>
+	<summary lang="tr">Kamu finansmanlı projeler için kullanım kanıtı: kalem bazında zaman ve belge kaydı, denetime dayanıklı dışa aktarım.</summary>
 	<summary lang="ru">Создавайте отчёты об использовании средств по публично финансируемым проектам с точным учётом времени и чеков по позициям</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中为公共资助项目编制支出报告，按科目记录工时和票据，并导出可审计的报告包</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 為公共資助專案準備支出報告，包含科目層級的時間與收據記錄及可稽核匯出。</summary>
