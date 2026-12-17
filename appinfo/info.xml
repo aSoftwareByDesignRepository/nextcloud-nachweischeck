@@ -625,6 +625,7 @@ Une aspérité ou une règle de financeur manquante ? Ouvrez une GitHub Issue (h
 			<step>OCA\NachweisCheck\Repair\EnsureAgentTables</step>
 		</install>
 		<pre-migration>
+			<step>OCA\NachweisCheck\Repair\VerifyDeployedTree</step>
 			<step>OCA\NachweisCheck\Repair\BackupBeforeUpdate</step>
 		</pre-migration>
 

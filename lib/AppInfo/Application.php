@@ -46,6 +46,7 @@ use OCP\Files\IRootFolder;
 use OCP\IAppConfig;
 use OCP\IDBConnection;
 use OCP\IUserManager;
+use OCA\NachweisCheck\Repair\VerifyDeployedTree;
 
 class Application extends App implements IBootstrap
 {
@@ -58,6 +59,9 @@ class Application extends App implements IBootstrap
 
 	public function register(IRegistrationContext $context): void
 	{
+		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
+			return new VerifyDeployedTree();
+		});
 		// Registered FIRST: dispatcher consults afterException middlewares in
 		// reverse order, so this is the last-chance JSON envelope.
 		$context->registerMiddleware(ApiExceptionMiddleware::class);
