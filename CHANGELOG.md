@@ -5,6 +5,53 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.1 - 2026-12-17
+
+### Fixed
+
+- alphabetize push_outbox in schema/uninstall table catalogs
+- resync self-contained dropzone focus ring
+- cascade draft deletion transactionally
+- complete catalog translations and license variants
+- normalize support-us catalog mirrors
+- DI factory arity (agent gate args) + nullable-boolean migrations; upgrade-backup catalog sync
+- file-pick for workspace import + portal upload
+
+### Added
+
+- warn active projects without filed Nebenbestimmungen (NH-01)
+- transcreate store descriptions + summaries into 13 locales
+- concurrency guard, description service + l10n refresh
+
+### Changed
+
+- sync pending worktree changes
+- resync config-transfer
+- commit pending worktree changes
+- resync app-feedback, config-transfer and support-us consumer copies
+- import table catalog in backup integrity test
+- resync support-us/license l10n outputs
+- resync file-drop + l10n regen + store metadata
+- resync config-transfer hidden-input pin
+- resync config-transfer disclosure affordance
+- resync shared engine (apply locks released post-commit, REPLACE wipe in locked window)
+- rewrite ZH-Hant app-store texts (summary/description)
+- rewrite ZH app-store texts (summary/description)
+- rewrite RU app-store texts (summary/description)
+- rewrite TR app-store texts (summary/description)
+- rewrite NB app-store texts (summary/description)
+- rewrite DA app-store texts (summary/description)
+- rewrite SV app-store texts (summary/description)
+- rewrite PT app-store texts (summary/description)
+- rewrite PL app-store texts (summary/description)
+- drop dead table catalog import
+- rewrite IT app-store texts (summary/description)
+- rewrite NL app-store texts (summary/description)
+- rewrite ES app-store texts (summary/description)
+- polish fr summary + description copy
+- polish de summary + description copy
+- pixel-leg proofs — portal shell, Hinweise callout, planning gate, nav
+
 ## 0.7.0 - 2026-12-10
 
 ### Added
