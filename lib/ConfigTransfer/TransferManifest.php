@@ -44,6 +44,9 @@ final class TransferManifest extends AbstractTransferManifest
 			// THIS instance's licensing posture ('pro'|'free'|'' = auto from
 			// the vendor-signed nw_license_state row). Never transferred.
 			'nw_license_mode' => ['class' => 'env', 'section' => 'license'],
+			// ── agent self-service mint policy — security posture, not a
+			// credential. Issued tokens and their audit rows stay instance-bound.
+			'agent_self_mint' => ['class' => 'plain', 'security' => true, 'section' => 'agent'],
 			// ── internal bookkeeping — never transferred ──
 			'uninstall_repair_pass' => 'internal',
 			'upgrade_backup_last_snapshot_id' => 'internal',
@@ -84,6 +87,11 @@ final class TransferManifest extends AbstractTransferManifest
 				'natural_key' => ['project_id', 'uid'],
 				'fk' => ['project_id' => 'nw_project'], 'depends_on' => ['nw_project'],
 				'uid_ref' => ['uid']],
+			// One Antragstext row per project; the unique project key is the
+			// natural key and the text columns have no instance-bound references.
+			'nw_pdesc' => ['class' => 'business', 'strategy' => 'upsert-natural-key',
+				'natural_key' => ['project_id'],
+				'fk' => ['project_id' => 'nw_project'], 'depends_on' => ['nw_project']],
 
 			// ══ financial plan structure ══
 			'nw_finplan_ver' => ['class' => 'business', 'strategy' => 'upsert-natural-key',
@@ -105,6 +113,11 @@ final class TransferManifest extends AbstractTransferManifest
 				'natural_key' => ['ap_id', 'position_id'],
 				'fk' => ['ap_id' => 'nw_workpackage', 'position_id' => 'nw_position'],
 				'depends_on' => ['nw_workpackage', 'nw_position']],
+			// Work-step rows are project content. created_at is immutable and
+			// disambiguates repeated titles under the same work package.
+			'nw_apstep' => ['class' => 'business', 'strategy' => 'upsert-natural-key',
+				'natural_key' => ['ap_id', 'title', 'created_at'],
+				'fk' => ['ap_id' => 'nw_workpackage'], 'depends_on' => ['nw_workpackage']],
 			'nw_reallocation' => ['class' => 'business', 'strategy' => 'upsert-natural-key',
 				'natural_key' => ['project_id', 'plan_ver_id', 'from_position_id', 'to_position_id', 'amount_minor', 'created_at'],
 				'fk' => [
@@ -180,6 +193,28 @@ final class TransferManifest extends AbstractTransferManifest
 				'uid_ref' => ['nc_uid']],
 
 			// ══ never transferred ══
+			// Portal partner rows cannot yet travel safely: team roster rows and
+			// partner-authored reports reference the SOURCE numeric partner id
+			// through the synthetic string uid `partner:<id>`. The generic engine
+			// remaps real fk columns, not embedded virtual references, and it has
+			// no post-import reconciliation hook that could recreate those mirrors
+			// against target ids. Exporting nw_partner alone would activate portal
+			// identities while hiding them from the team roster — fail closed until
+			// that virtual-reference contract exists.
+			'nw_partner' => ['class' => 'internal'],
+			// Project documents are links to source-instance Files nodes by
+			// numeric file_id. The column is NOT NULL, so the engine's env-column
+			// nulling cannot produce a valid row; the blob/relink contract is not
+			// part of this schema yet.
+			'nw_pdoc' => ['class' => 'internal'],
+			// Mail queue rows carry instance-encrypted recipients, retry state,
+			// and idempotency keys. Replaying them on another instance can send
+			// duplicate or unintended mail.
+			'nw_outbox' => ['class' => 'internal'],
+			// Portal sessions and OTP/magic codes are bearer-credential state
+			// (hashes, expiry, attempt counters) and never move between instances.
+			'nw_psess' => ['class' => 'internal'],
+			'nw_otp' => ['class' => 'internal'],
 			// Polymorphic scope table: ref_id holds a nw_position.id or a
 			// nw_workpackage.id depending on scope — a single-column engine
 			// fk cannot remap that conditionally, and a verbatim numeric
