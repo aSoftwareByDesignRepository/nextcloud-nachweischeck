@@ -1,0 +1,11 @@
+# Reviewed Norwegian Bokmål vocabulary missing from the flat nb_NO wordlist.
+medfinansiør # reviewed — established Norwegian funding-domain term for a co-funder.
+medfinansiører # reviewed — plural inflection of the funding-domain term medfinansiør.
+medfinansiøren # reviewed — definite inflection of the funding-domain term medfinansiør.
+tokenet # loanword — accepted Norwegian technical definite form of “token” (neuter).
+tokenen # loanword — accepted Norwegian technical definite form of “token” (masculine/feminine variant used in the catalog).
+deaktivert # reviewed — correct past participle of deaktivere; the flat wordlist omits this inflection.
+dedupliseringsnøkkel # reviewed — valid technical compound deduplisering+nøkkel (“deduplication key”).
+åååå # abbrev — localized year placeholder in the ÅÅÅÅ-MM date-format cue, not prose vocabulary.
+tilgangstokenet # reviewed — valid technical compound tilgang+token in definite form (“the access token”).
+påminnet # reviewed — correct past participle of påminne (“reminded”); the flat wordlist omits this inflection.

@@ -1,0 +1,6 @@
+# Reviewed Swedish vocabulary missing from the flat sv_SE wordlist.
+revisorsvy # reviewed — valid compound revisor+s+vy (“auditor view”); the flat wordlist cannot decompose the two-letter head noun “vy”.
+tokenet # loanword — accepted Swedish technical neuter definite form of “token”; the base loanword is in sv_SE but the -et inflection is missing.
+åååå # abbrev — localized year placeholder in the ÅÅÅÅ-MM date-format cue, not prose vocabulary.
+åtkomsttokenet # reviewed — valid technical compound åtkomst+token in definite form (“the access token”).
+flödestokenet # reviewed — valid technical compound flöde+token in definite form (“the feed token”).

@@ -1,0 +1,3 @@
+# Reviewed Polish vocabulary missing from the flat pl_PL wordlist.
+rrrr # abbrev — conventional Polish year placeholder in the RRRR-MM date-format cue, not prose vocabulary.
+javascriptu # loanword — correct Polish genitive form of the proper technical name JavaScript.
