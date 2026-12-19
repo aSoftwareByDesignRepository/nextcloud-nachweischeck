@@ -24,10 +24,29 @@ const MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, 'screenshot-mat
 const OUT = path.resolve(__dirname, '../../../../.cursor/atlas-farm-v3/artifacts/nachweischeck', MANIFEST.outDir);
 
 
+function parseChannel(token, numberScale) {
+	const m = String(token).trim().match(/^([+-]?(?:\d+(?:\.\d*)?|\.\d+)(?:e[+-]?\d+)?)(%)?$/i);
+	if (!m) return Number.NaN;
+	const n = Number.parseFloat(m[1]);
+	return m[2] ? (n * 255) / 100 : n * numberScale;
+}
+
 function rgbChannels(value) {
-	const m = String(value).match(/rgba?\(([^)]+)\)/);
-	if (!m) return null;
-	const parts = m[1].split(',').slice(0, 3).map((x) => Number.parseFloat(x));
+	const input = String(value).trim();
+	const colorMatch = input.match(/^color\(\s*srgb\s+([^)]*)\)$/i);
+	if (colorMatch) {
+		const parts = colorMatch[1].split('/')[0].trim().split(/\s+/).slice(0, 3)
+			.map((x) => parseChannel(x, 255));
+		return parts.length === 3 && parts.every((x) => Number.isFinite(x)) ? parts : null;
+	}
+	const rgbMatch = input.match(/^rgba?\(\s*([^)]*)\)$/i);
+	if (!rgbMatch) return null;
+	const body = rgbMatch[1].trim();
+	const commaSyntax = body.includes(',');
+	const channelSource = commaSyntax ? body : body.split('/')[0];
+	const parts = (commaSyntax ? channelSource.split(',') : channelSource.trim().split(/\s+/))
+		.slice(0, 3)
+		.map((x) => parseChannel(x, 1));
 	return parts.length === 3 && parts.every((x) => Number.isFinite(x)) ? parts : null;
 }
 
@@ -110,8 +129,18 @@ test.describe('Planung pixel legs (FM-09 shell / FM-10)', () => {
 				const cs = window.getComputedStyle(node);
 				return { color: cs.color, background: cs.backgroundColor };
 			});
+			const ratio = contrastRatio(painted.color, painted.background);
+			fs.mkdirSync(OUT, { recursive: true });
+			fs.writeFileSync(path.join(OUT, 'nw-pixel-portal-error-contrast.json'), `${JSON.stringify({
+				surface: 'portal-error',
+				foreground: painted.color,
+				background: painted.background,
+				ratio,
+				threshold: 4.5,
+				pass: ratio >= 4.5,
+			}, null, 2)}\n`);
 			expect(
-				contrastRatio(painted.color, painted.background),
+				ratio,
 				`portal error contrast too low: ${JSON.stringify(painted)}`,
 			).toBeGreaterThanOrEqual(4.5);
 		} finally {
