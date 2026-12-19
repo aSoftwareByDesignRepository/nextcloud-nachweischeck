@@ -206,7 +206,7 @@ class CsvImportService
 		}
 		$s = str_replace(['.', ','], ['', '.'], $s); // 1.234,56 → 1234.56
 		if (!is_numeric($s)) {
-			throw new ValidationException(['amount' => 'Unparseable amount: ' . $v]);
+			throw new ValidationException(['amount' => 'Unparseable amount: %s'], 'Validation failed.', ['amount' => [$v]]);
 		}
 		return (int)round(((float)$s) * 100);
 	}

@@ -22,6 +22,8 @@ class NwException extends Exception
 		string $message = '',
 		private readonly int $httpStatus = 400,
 		private readonly array $fields = [],
+		private readonly array $messageParams = [],
+		private readonly array $fieldParams = [],
 	) {
 		parent::__construct($message !== '' ? $message : $errorCode, $httpStatus);
 	}
@@ -40,5 +42,17 @@ class NwException extends Exception
 	public function getFields(): array
 	{
 		return $this->fields;
+	}
+
+	/** @return list<string|int|float> parameters for the message msgid */
+	public function getMessageParams(): array
+	{
+		return $this->messageParams;
+	}
+
+	/** @return array<string, list<string|int|float>> field => parameters for its msgid */
+	public function getFieldParams(): array
+	{
+		return $this->fieldParams;
 	}
 }

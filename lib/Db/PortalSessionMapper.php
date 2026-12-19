@@ -12,7 +12,13 @@ use OCP\AppFramework\Db\DoesNotExistException;
 use OCP\AppFramework\Db\QBMapper;
 use OCP\IDBConnection;
 
-/** @template-extends QBMapper<PortalSession> */
+/**
+ * unique-conflict:ok revoke/slide updates in this mapper never SET the
+ * unique-indexed token_hash column; session INSERTs execute only through
+ * PortalSessionService::create(), which catches REASON_UNIQUE and remints.
+ *
+ * @template-extends QBMapper<PortalSession>
+ */
 class PortalSessionMapper extends QBMapper
 {
 	public function __construct(IDBConnection $db)

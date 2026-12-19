@@ -22,12 +22,14 @@ use OCP\AppFramework\Http;
 use OCP\AppFramework\Http\JSONResponse;
 use OCP\AppFramework\Middleware;
 use OCP\IRequest;
+use OCP\L10N\IFactory;
 use Psr\Log\LoggerInterface;
 
 class ApiExceptionMiddleware extends Middleware
 {
 	public function __construct(
 		private readonly IRequest $request,
+		private readonly IFactory $l10nFactory,
 		private readonly LoggerInterface $logger,
 	) {
 	}
@@ -41,12 +43,20 @@ class ApiExceptionMiddleware extends Middleware
 			throw $exception;
 		}
 
+		$l10n = $this->l10nFactory->get('nachweischeck', $this->requestLocale());
 		if ($exception instanceof NwException) {
+			// Throw sites carry stable English msgids. Translate at the wire
+			// boundary so services do not need session/locale plumbing; a catalog
+			// miss is IL10N's safe identity passthrough.
+			$fields = [];
+			foreach ($exception->getFields() as $field => $message) {
+				$fields[$field] = is_string($message) ? $l10n->t($message, $exception->getFieldParams()[$field] ?? []) : $message;
+			}
 			$payload = [
 				'success' => false,
 				'error' => $exception->getErrorCode(),
-				'message' => $exception->getMessage(),
-				'fields' => (object)$exception->getFields(),
+				'message' => $l10n->t($exception->getMessage(), $exception->getMessageParams()),
+				'fields' => $fields === [] ? (object)[] : $fields,
 			];
 			return new JSONResponse($payload, $exception->getHttpStatus());
 		}
@@ -58,7 +68,7 @@ class ApiExceptionMiddleware extends Middleware
 		return new JSONResponse([
 			'success' => false,
 			'error' => 'INTERNAL',
-			'message' => 'An internal error occurred.',
+			'message' => $l10n->t('An internal error occurred.'),
 			'fields' => (object)[],
 		], Http::STATUS_INTERNAL_SERVER_ERROR);
 	}
@@ -70,6 +80,19 @@ class ApiExceptionMiddleware extends Middleware
 		}
 		$accept = strtolower((string)$this->request->getHeader('Accept'));
 		return str_contains($accept, 'application/json') || str_contains($accept, '+json');
+	}
+
+	private function requestLocale(): string
+	{
+		$lang = $this->request->getParam('locale');
+		if (is_string($lang) && preg_match('/^[a-zA-Z_-]{2,10}$/', $lang)) {
+			return str_replace('-', '_', $lang);
+		}
+		$accept = $this->request->getHeader('Accept-Language');
+		if (is_string($accept) && preg_match('/^\s*([a-zA-Z]{2,3}(?:[-_][A-Za-z]{2})?)/', $accept, $m)) {
+			return str_replace('-', '_', $m[1]);
+		}
+		return 'en';
 	}
 
 	private function normalizedPath(): string

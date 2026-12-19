@@ -79,4 +79,42 @@ class PortalSubmissionServiceTest extends TestCase
 			@unlink($tmp);
 		}
 	}
+	public function testDeleteDocFailsClosedWhenFileDeleteFails(): void
+	{
+		$partner = new \OCA\NachweisCheck\Db\Partner();
+		$partner->setId(7);
+		$partner->setProjectId(42);
+		$doc = new \OCA\NachweisCheck\Db\ProjectDocument();
+		$doc->setId(8);
+		$doc->setProjectId(42);
+		$doc->setFileId(99);
+		$doc->setUploadedBy('partner:7');
+		$doc->setSource(\OCA\NachweisCheck\Service\ProjectDocumentService::SOURCE_PARTNER);
+		$doc->setNeedsReview(true);
+
+		$documents = $this->createMock(ProjectDocumentMapper::class);
+		$documents->method('findById')->with(8)->willReturn($doc);
+		$documents->expects($this->never())->method('delete');
+		$root = $this->createMock(IRootFolder::class);
+		$root->method('getById')->with(99)->willThrowException(new \RuntimeException('storage offline'));
+		$svc = new PortalSubmissionService(
+			$this->createMock(ProjectMapper::class),
+			$this->createMock(WorkPackageMapper::class),
+			$this->createMock(ApStepMapper::class),
+			$this->createMock(DeadlineMapper::class),
+			$this->createMock(WorkReportMapper::class),
+			$documents,
+			$this->createMock(AuditService::class),
+			$root,
+		);
+
+		try {
+			$svc->deleteDoc($partner, 8);
+			$this->fail('expected delete failure');
+		} catch (NwException $e) {
+			$this->assertSame('UPLOAD_DELETE_FAILED', $e->getErrorCode());
+			$this->assertSame(500, $e->getHttpStatus());
+		}
+	}
+
 }

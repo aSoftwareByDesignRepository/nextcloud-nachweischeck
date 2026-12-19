@@ -23,6 +23,31 @@ const { BASE, APP, loginAs, nwApi } = require('./helpers/auth-guard');
 const MANIFEST = JSON.parse(fs.readFileSync(path.join(__dirname, 'screenshot-matrix.json'), 'utf8'));
 const OUT = path.resolve(__dirname, '../../../../.cursor/atlas-farm-v3/artifacts/nachweischeck', MANIFEST.outDir);
 
+
+function rgbChannels(value) {
+	const m = String(value).match(/rgba?\(([^)]+)\)/);
+	if (!m) return null;
+	const parts = m[1].split(',').slice(0, 3).map((x) => Number.parseFloat(x));
+	return parts.length === 3 && parts.every((x) => Number.isFinite(x)) ? parts : null;
+}
+
+function relativeLuminance(rgb) {
+	const linear = rgb.map((v) => {
+		const c = v / 255;
+		return c <= 0.03928 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4;
+	});
+	return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2];
+}
+
+function contrastRatio(fgValue, bgValue) {
+	const fg = rgbChannels(fgValue);
+	const bg = rgbChannels(bgValue);
+	if (!fg || !bg) return 0;
+	const a = relativeLuminance(fg);
+	const b = relativeLuminance(bg);
+	return (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
+}
+
 async function shot(page, name) {
 	fs.mkdirSync(OUT, { recursive: true });
 	const file = path.join(OUT, name);
@@ -71,6 +96,24 @@ test.describe('Planung pixel legs (FM-09 shell / FM-10)', () => {
 			// or an asset-loading failure leaves this empty.
 			await expect(page.locator('#nw-portal-view .nw-portal__form')).toBeVisible({ timeout: 30_000 });
 			await shot(page, 'nw-pixel-portal-shell-desktop.png');
+
+			// Negative path render proof: the error notice must use strong semantic
+			// ink on a background-mixed tint, not the pale --color-error fill token.
+			await page.locator('#nw-portal-email').fill(`atlas-portal-${Date.now()}-${Math.random().toString(16).slice(2)}@example.invalid`);
+			await page.locator('#nw-portal-view button[type="submit"]').click();
+			await expect(page.locator('#nw-portal-code')).toBeVisible({ timeout: 30_000 });
+			await page.locator('#nw-portal-code').fill('000000');
+			await page.locator('#nw-portal-view button[type="submit"]').click();
+			const error = page.locator('.nw-portal__error').first();
+			await expect(error).toBeVisible({ timeout: 30_000 });
+			const painted = await error.evaluate((node) => {
+				const cs = window.getComputedStyle(node);
+				return { color: cs.color, background: cs.backgroundColor };
+			});
+			expect(
+				contrastRatio(painted.color, painted.background),
+				`portal error contrast too low: ${JSON.stringify(painted)}`,
+			).toBeGreaterThanOrEqual(4.5);
 		} finally {
 			await ctx.close().catch(() => {});
 		}

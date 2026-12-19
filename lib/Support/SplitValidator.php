@@ -38,16 +38,16 @@ final class SplitValidator
 			$pos = $s['position_id'] ?? null;
 			if (!is_int($amount) || (is_string($amount) && !preg_match('/^-?\d+$/', $amount))) {
 				if (!is_numeric($amount) || (string)(int)$amount !== (string)$amount) {
-					throw new ValidationException(['splits' => "Split #{$i}: amount must be an integer minor unit."]);
+					throw new ValidationException(['splits' => 'Split #%1$d: amount must be an integer minor unit.'], 'Validation failed.', ['splits' => [$i]]);
 				}
 				$amount = (int)$amount;
 			}
 			$amount = (int)$amount;
 			if ($amount <= 0) {
-				throw new ValidationException(['splits' => "Split #{$i}: amount must be positive."]);
+				throw new ValidationException(['splits' => 'Split #%1$d: amount must be positive.'], 'Validation failed.', ['splits' => [$i]]);
 			}
 			if (!is_numeric($pos) || (int)$pos <= 0) {
-				throw new ValidationException(['splits' => "Split #{$i}: invalid position."]);
+				throw new ValidationException(['splits' => 'Split #%1$d: invalid position.'], 'Validation failed.', ['splits' => [$i]]);
 			}
 			$sum += $amount;
 		}

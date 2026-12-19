@@ -13,8 +13,9 @@ namespace OCA\NachweisCheck\Exception;
 
 class ConflictException extends NwException
 {
-	public function __construct(string $code = 'CONFLICT', string $message = 'Conflict — reload and retry.')
+	/** @param list<string|int|float> $messageParams parameters for the message msgid */
+	public function __construct(string $code = 'CONFLICT', string $message = 'Conflict — reload and retry.', array $messageParams = [])
 	{
-		parent::__construct($code, $message, 409);
+		parent::__construct($code, $message, 409, [], $messageParams);
 	}
 }

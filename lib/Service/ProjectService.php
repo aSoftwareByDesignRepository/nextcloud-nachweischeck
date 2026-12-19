@@ -436,7 +436,7 @@ class ProjectService
 				$unmappedAps = $this->workPackages->unmappedFor($p->getId());
 				if ($unmappedAps !== []) {
 					$codes = implode(', ', array_map(static fn(array $a): string => (string)$a['code'], $unmappedAps));
-					throw new ValidationException(['work_packages' => 'Unmapped work packages: ' . $codes]);
+					throw new ValidationException(['work_packages' => 'Unmapped work packages: %s'], 'Validation failed.', ['work_packages' => [$codes]]);
 				}
 				$activeProjectCount = 0;
 				foreach ($this->projectMapper->findForUid($actor) as $other) {
@@ -466,7 +466,7 @@ class ProjectService
 		];
 		$from = $p->getState();
 		if (!in_array($target, $allowed[$from] ?? [], true)) {
-			throw new ConflictException('INVALID_STATE', "Cannot move {$from} → {$target}.");
+			throw new ConflictException('INVALID_STATE', 'Cannot move %1$s → %2$s.', [$from, $target]);
 		}
 		$p->setState($target);
 		$p->setUpdatedAt(new \DateTime());

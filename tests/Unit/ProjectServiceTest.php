@@ -196,8 +196,9 @@ class ProjectServiceTest extends TestCase
 		try {
 			$m['svc']->activate($this->project(), 'admin');
 		} catch (ValidationException $e) {
-			$this->assertArrayHasKey('work_packages', $e->getFields());
-			$this->assertStringContainsString('AP1', $e->getFields()['work_packages']);
+ 			$this->assertArrayHasKey('work_packages', $e->getFields());
+			$this->assertSame('Unmapped work packages: %s', $e->getFields()['work_packages']);
+			$this->assertSame(['AP1, AP2'], $e->getFieldParams()['work_packages']);
 			throw $e;
 		}
 	}

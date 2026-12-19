@@ -78,7 +78,7 @@ class WorkReportService
 	{
 		$allowed = ['draft' => ['submitted'], 'submitted' => ['accepted', 'draft']];
 		if (!in_array($target, $allowed[$wr->getState()] ?? [], true)) {
-			throw new ConflictException('INVALID_STATE', "Cannot move {$wr->getState()} → {$target}.");
+			throw new ConflictException('INVALID_STATE', 'Cannot move %1$s → %2$s.', [$wr->getState(), $target]);
 		}
 		$from = $wr->getState();
 		$wr->setState($target);

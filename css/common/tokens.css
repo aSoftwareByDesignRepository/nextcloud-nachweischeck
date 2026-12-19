@@ -144,6 +144,9 @@ body,
 	--nw-danger-fill: var(--color-element-error, var(--color-error));
 	--nw-danger-on-fill: var(--color-primary-element-text, var(--color-primary-text));
 	--nw-danger-ink: var(--color-error-text, var(--color-error));
+	/* Canonical aliases consumed by the synced view-components pack. */
+	--nw-card: var(--color-main-background);
+	--nw-danger: var(--nw-danger-ink);
 
 	/*
 	 * Notification icon wells — pale tint + semantic stroke (see .nw-page-header__icon).

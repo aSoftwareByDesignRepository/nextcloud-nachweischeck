@@ -245,7 +245,7 @@ class ReceiptService
 		}
 		foreach ($splits as $i => $s) {
 			if (!isset($valid[(int)$s['position_id']])) {
-				throw new ValidationException(['splits' => "Split #{$i}: position not in active plan."]);
+				throw new ValidationException(['splits' => 'Split #%1$d: position not in active plan.'], 'Validation failed.', ['splits' => [$i]]);
 			}
 		}
 	}

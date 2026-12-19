@@ -295,17 +295,22 @@ class PortalSubmissionService
 		if (!(bool)$doc->getNeedsReview()) {
 			throw new ConflictException('INVALID_STATE', 'Only a not yet reviewed document can be deleted.');
 		}
-		$this->documents->delete($doc);
 		$fileId = $doc->getFileId();
 		if ($fileId !== null && $fileId > 0) {
 			try {
 				$node = $this->rootFolder->getById($fileId)[0] ?? null;
 				$node?->delete();
-			} catch (\Throwable) {
-				// row is gone; a leftover node is visible to the project
-				// creator and never linked — logged by ops, not fatal here
+			} catch (FileNotFound) {
+				$node = null;
+				// The backing node is already gone; unlinking the stale row is
+				// still the correct compensating action.
+			} catch (\Throwable $e) {
+				// Keep the document row linked when the file write failed so the
+				// user can retry and no untracked/orphaned state is created.
+				throw new NwException('UPLOAD_DELETE_FAILED', 'The file could not be deleted. Please try again.', 500);
 			}
 		}
+		$this->documents->delete($doc);
 		$this->audit->record($partner->getProjectId(), 'project_document', $id, 'delete', self::authorUid($partner), [
 			'kind' => $doc->getKind(),
 			'file_id' => $fileId,
