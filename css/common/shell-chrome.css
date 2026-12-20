@@ -362,7 +362,7 @@
 	padding-right: max(var(--nw-space-5), env(safe-area-inset-right, 0px));
 	padding-bottom: max(var(--nw-space-7), env(safe-area-inset-bottom, 0px));
 	box-sizing: border-box;
-}
+	flex-shrink: 0;}
 #app-content.nw-app--dashboard .nw-dashboard-alerts .nw-callout {
 	margin: 0;
 }
