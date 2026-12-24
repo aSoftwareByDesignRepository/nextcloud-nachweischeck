@@ -21,6 +21,7 @@
 	<summary lang="ru">Создавайте отчёты об использовании средств по публично финансируемым проектам с точным учётом времени и чеков по позициям</summary>
 	<summary lang="zh-hans">在您的 Nextcloud 中为公共资助项目编制支出报告，按科目记录工时和票据，并导出可审计的报告包</summary>
 	<summary lang="zh-hant">在您的 Nextcloud 為公共資助專案準備支出報告，包含科目層級的時間與收據記錄及可稽核匯出。</summary>
+	<summary lang="pt-br">Relatórios de despesas para projetos financiados com recursos públicos: horas e comprovantes por item, com exportação auditável</summary>
 	<description><![CDATA[
 # Turn everyday entries into a clean Verwendungsnachweis for your funder
 
@@ -587,6 +588,42 @@ Une aspérité ou une règle de financeur manquante ? Ouvrez une GitHub Issue (h
 - PHP 8.2 à 8.5
 - MySQL ou PostgreSQL
 	]]></description>
+	<description lang="pt-br"><![CDATA[# Transforme os registros do dia a dia em um Verwendungsnachweis limpo para o seu financiador
+
+Com o NachweisCheck, o tempo, os comprovantes e os pagamentos que a sua equipe registra em projetos financiados com recursos públicos na Alemanha se transformam no relatório de despesas que o financiador espera. Você usa planos de financiamento versionados, pacotes de trabalho vinculados às linhas orçamentárias, acompanhamento de prazos e uma exportação à prova de auditoria.
+
+Comece com modelos de financiador como o anbest-p e configure outros financiadores como modelos. O NachweisCheck funciona de forma totalmente independente, sem precisar de outro aplicativo.
+
+Use o aplicativo web gratuitamente. Não há taxa de licença (AGPL-3.0-or-later). As funções Pro opcionais são licenciadas à parte e liberam espaços de trabalho com vários projetos, aprovação de folhas de ponto, a posição de auditor somente leitura, a emissão de notas fiscais eletrônicas e posições para o aplicativo móvel complementar.
+
+## O que ele faz
+
+- **Finanzierungsplan versionado**: itens com códigos, tipos e orçamentos. Prepare a próxima versão como rascunho sem mexer na versão ativa
+- **Pacotes de trabalho em linhas orçamentárias**: cada hora e cada comprovante fica no Einzelansatz certo
+- **Registro de horas com preços próprios**: tarifas datadas por pessoa e folhas de ponto do rascunho até a assinatura
+- **Comprovantes divididos por item**: uma nota fiscal distribuída em várias linhas orçamentárias
+- **Desvios com justificativa obrigatória**: incluindo a regra de 20 % por Einzelansatz de cada modelo de financiador
+- **Prazos e reporte**: pagamentos recebidos, acompanhamento do reporte e lembretes antes de as datas atrasarem
+- **Prontidão para auditoria antes da exportação**: uma lista de verificação aponta primeiro comprovantes ausentes, duplicados e folhas de ponto sem assinatura
+- **Pacote Nachweis imutável**: zahlenmäßiger Nachweis, Belegliste, esqueleto do Sachbericht e relatório de lacunas com hash de manifesto. As versões substituídas continuam visíveis
+- **Acesso do auditor**: uma posição somente leitura para quem confere
+- **Importação CSV** para dados de projeto existentes
+
+## Limites claros
+
+- A exportação é um pacote bem formado para o seu financiador. Ela não substitui a análise do próprio financiador nem orientação jurídica.
+- Os modelos são voltados aos regimes alemães de fomento público. Este é um aplicativo do domínio alemão.
+- Bancos de dados declarados: MySQL e PostgreSQL.
+
+## Feedback bem-vindo
+
+Encontrou algo que não funciona bem ou sentiu falta de uma regra do financiador? Abra uma Issue no GitHub (https://github.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/issues) ou escreva para info@software-by-design.de.
+
+## Requisitos
+
+- Nextcloud 32 a 35
+- PHP 8.2 a 8.5
+- MySQL ou PostgreSQL]]></description>
 	<version>0.7.2</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
@@ -603,10 +640,34 @@ Une aspérité ou une règle de financeur manquante ? Ouvrez une GitHub Issue (h
 	<screenshot small-thumbnail="https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/main/screenshots/appstore/06.png">https://raw.githubusercontent.com/aSoftwareByDesignRepository/nextcloud-nachweischeck/main/screenshots/appstore/06.png</screenshot>
 	<dependencies>
 		<php min-version="8.2" max-version="8.5"/>
-		<nextcloud min-version="32" max-version="35"/>
 		<database>mysql</database>
 		<database>pgsql</database>
-	</dependencies>
+	<nextcloud min-version="32" max-version="35"/>
+		</dependencies>
+	<background-jobs>
+		<job>OCA\NachweisCheck\BackgroundJob\DeadlineReminderJob</job>
+		<job>OCA\NachweisCheck\BackgroundJob\MailOutboxJob</job>
+		<job>OCA\NachweisCheck\BackgroundJob\GapReminderJob</job>
+	</background-jobs>
+<repair-steps>
+		<pre-migration>
+			<step>OCA\NachweisCheck\Repair\VerifyDeployedTree</step>
+			<step>OCA\NachweisCheck\Repair\BackupBeforeUpdate</step>
+		</pre-migration>
+
+		<post-migration>
+			<step>OCA\NachweisCheck\Repair\EnsureNachweisCheckSchema</step>
+			<step>OCA\NachweisCheck\Repair\EnsureAgentTables</step>
+		</post-migration>
+		<install>
+			<step>OCA\NachweisCheck\Repair\EnsureNachweisCheckSchema</step>
+			<step>OCA\NachweisCheck\Repair\EnsureAgentTables</step>
+		</install>
+		<uninstall>
+			<step>OCA\NachweisCheck\Repair\UninstallDropTables</step>
+			<step>OCA\NachweisCheck\Repair\UninstallAgentTables</step>
+		</uninstall>
+	</repair-steps>
 	<commands>
 		<command>OCA\NachweisCheck\Command\UpgradeBackupCommand</command>
 		<command>OCA\NachweisCheck\Command\ConfigExportCommand</command>
@@ -619,28 +680,4 @@ Une aspérité ou une règle de financeur manquante ? Ouvrez une GitHub Issue (h
 			<provider>OCA\NachweisCheck\Activity\Provider</provider>
 		</providers>
 	</activity>
-	<repair-steps>
-		<install>
-			<step>OCA\NachweisCheck\Repair\EnsureNachweisCheckSchema</step>
-			<step>OCA\NachweisCheck\Repair\EnsureAgentTables</step>
-		</install>
-		<pre-migration>
-			<step>OCA\NachweisCheck\Repair\VerifyDeployedTree</step>
-			<step>OCA\NachweisCheck\Repair\BackupBeforeUpdate</step>
-		</pre-migration>
-
-		<post-migration>
-			<step>OCA\NachweisCheck\Repair\EnsureNachweisCheckSchema</step>
-			<step>OCA\NachweisCheck\Repair\EnsureAgentTables</step>
-		</post-migration>
-		<uninstall>
-			<step>OCA\NachweisCheck\Repair\UninstallDropTables</step>
-			<step>OCA\NachweisCheck\Repair\UninstallAgentTables</step>
-		</uninstall>
-	</repair-steps>
-	<background-jobs>
-		<job>OCA\NachweisCheck\BackgroundJob\DeadlineReminderJob</job>
-		<job>OCA\NachweisCheck\BackgroundJob\MailOutboxJob</job>
-		<job>OCA\NachweisCheck\BackgroundJob\GapReminderJob</job>
-	</background-jobs>
-</info>
+	</info>

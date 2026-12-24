@@ -36,10 +36,33 @@ function occ(args) {
 	);
 }
 
+// DB credentials come from the instance's own config, never a hardcoded lab
+// convention: generated dev stacks (and production-shaped installs) use
+// different passwords, and a stale literal turns this spec into a false red.
+let dbConfig = null;
+function sqlConfig() {
+	if (dbConfig === null) {
+		const get = (key) => {
+			const r = spawnSync(
+				'docker',
+				['compose', 'exec', '-T', 'nextcloud', 'php', 'occ', 'config:system:get', key],
+				{ cwd: COMPOSE_ROOT, encoding: 'utf8', timeout: 60_000 },
+			);
+			if (r.status !== 0) {
+				throw new Error(`occ config:system:get ${key} failed: ${r.stderr || r.stdout}`);
+			}
+			return r.stdout.trim();
+		};
+		dbConfig = { user: get('dbuser'), pass: get('dbpassword'), name: get('dbname') };
+	}
+	return dbConfig;
+}
+
 function sql(stmt) {
+	const cfg = sqlConfig();
 	return spawnSync(
 		'docker',
-		['compose', 'exec', '-T', 'mariadb', 'mariadb', '-unextcloud', '-pnextcloud_password', 'nextcloud', '-e', stmt],
+		['compose', 'exec', '-T', '-e', `MYSQL_PWD=${cfg.pass}`, 'mariadb', 'mariadb', `-u${cfg.user}`, cfg.name, '-e', stmt],
 		{ cwd: COMPOSE_ROOT, encoding: 'utf8', timeout: 30_000 },
 	);
 }

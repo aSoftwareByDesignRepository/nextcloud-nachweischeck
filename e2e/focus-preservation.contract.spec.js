@@ -101,16 +101,23 @@ test.describe('FOCUS_PRESERVATION_CONTRACT', () => {
 	});
 
 	test('interim decoy inside wiped hood does not end the rescue', async () => {
+		// The shared helper re-focuses the FIRST match of `target` and
+		// identifies the rescue by aria-label/text only. A bare <input> wins
+		// that race (TARGET lists inputs before buttons) and has no signature,
+		// so the leg could never assert. Restrict the target to controls that
+		// carry a signature; the helper then focuses the same one we measure.
+		const SIGNABLE = ['button', 'a[href]', 'summary', '[role="button"]', '[role="link"]']
+			.map((s) => `#nw-main ${s}`).join(', ');
 		const sig = await adminPage.evaluate(`(() => {
-			const el = document.querySelector(${JSON.stringify(TARGET)});
+			const el = document.querySelector(${JSON.stringify(SIGNABLE)});
 			if (!el) return null;
 			el.focus();
-			return el.getAttribute('aria-label') || (el.textContent || '').trim().slice(0, 80);
+			return el.getAttribute('aria-label') || (el.textContent || '').trim().slice(0, 80) || null;
 		})()`);
-		test.skip(!sig, 'no focusable target in main content');
+		test.skip(!sig, 'no signable control in main content');
 
 		await assertInterimDecoyDoesNotEndRescue(adminPage, {
-			target: TARGET,
+			target: SIGNABLE,
 			wipe: () => adminPage.evaluate(`(() => {
 				const a = document.activeElement;
 				const container = ${SURGERY_CONTAINER};
