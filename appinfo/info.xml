@@ -624,7 +624,7 @@ Encontrou algo que não funciona bem ou sentiu falta de uma regra do financiador
 - Nextcloud 32 a 35
 - PHP 8.2 a 8.5
 - MySQL ou PostgreSQL]]></description>
-	<version>0.7.2</version>
+	<version>0.7.3</version>
 	<licence>agpl</licence>
 	<author>Software by Design</author>
 	<namespace>NachweisCheck</namespace>

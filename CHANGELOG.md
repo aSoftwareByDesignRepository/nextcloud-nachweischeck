@@ -5,6 +5,14 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## 0.7.3 - 2026-12-25
+
+### Fixed
+
+- Portal write paths repaired; responsive surfaces and API-side localization restored (locale-aware responses, plus full msgid coverage across the shipped catalogs).
+- Config transfer covers app data and config freshness again (new export/freshness tests); synced shared-pack drift resolved.
+- Localized catalog consistency fixes across da/de/es/fr/it/nb/nl/pl.
+
 ## 0.7.2 - 2026-12-17
 
 ### Fixed
