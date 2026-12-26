@@ -1,0 +1,1627 @@
+parameters:
+	ignoreErrors:
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:auditor\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:deviation\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:emit\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:finplan\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:nachweis\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:onAuditEvent\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:projectOnly\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:projectState\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Activity\\ActivityService\:\:reallocation\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Activity/ActivityService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Agent\\AgentException\:\:__construct\(\) has parameter \$details with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentException.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Agent\\AgentManifest\:\:isBatchForbidden\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Agent\\AgentManifest\:\:isMutating\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Agent\\AgentManifest\:\:requiresConfirm\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Agent\\AgentManifest\:\:supportsDryRun\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Agent/AgentManifest.php
+
+		-
+			message: '#^Right side of \|\| is always false\.$#'
+			identifier: booleanOr.rightAlwaysFalse
+			count: 1
+			path: lib/Agent/AgentSettingsPayload.php
+
+		-
+			message: '#^Call to an undefined method OCA\\NachweisCheck\\Agent\\AgentToken\:\:getReadWindowStart\(\)\.$#'
+			identifier: method.notFound
+			count: 1
+			path: lib/Agent/AgentTokenService.php
+
+		-
+			message: '#^Parameter \#1 \$container of static method OCA\\NachweisCheck\\Support\\NavGate\:\:register\(\) expects OCP\\AppFramework\\IAppContainer, Psr\\Container\\ContainerInterface given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/AppInfo/Application.php
+
+		-
+			message: '#^Cannot access offset ''host'' on array\{scheme\?\: string, host\?\: string, port\?\: int\<0, 65535\>, user\?\: string, pass\?\: string, path\?\: string, query\?\: string, fragment\?\: string\}\|false\.$#'
+			identifier: offsetAccess.nonOffsetAccessible
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Comparison operation "\>" between 13 and 5 is always true\.$#'
+			identifier: greater.alwaysTrue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\BackgroundJob\\AgentWebhookDeliverJob\:\:deliver\(\) has parameter \$argument with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/BackgroundJob/AgentWebhookDeliverJob.php
+
+		-
+			message: '#^Parameter \#2 \$content of method OCP\\Files\\SimpleFS\\ISimpleFolder\:\:newFile\(\) expects resource\|string\|null, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/BackgroundJob/NachweisExportJob.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\ConfigTransfer\\TransferHooks\:\:decodePolicy\(\) has parameter \$kv with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<non\-empty\-string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/ConfigTransfer/TransferHooks.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\ConfigTransfer\\TransferService\:\:planRow\(\) has parameter \$bundleTables with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/ConfigTransfer/TransferService.php
+
+		-
+			message: '#^Call to function array_key_exists\(\) with ''mail_remind'' and array\{entry_date\: string, minutes\: int, note\: string\} will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Call to function array_key_exists\(\) with ''role'' and array\{entry_date\: string, minutes\: int, note\: string\} will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 5
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\AdminApiController\:\:serializeGrant\(\) has parameter \$g with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''admins'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''display_name'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''email'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''firm'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''groups'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''locale'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''mail_remind'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''mode'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''name'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''nc_uid'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''notify_deadlines'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''org_name'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''pack'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''q'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''role'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''scope'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''uid'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 3
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''userId'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''users'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''valid_from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Offset ''valid_to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Result of && is always true\.$#'
+			identifier: booleanAnd.alwaysTrue
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 2
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between array\{\} and array\{\} will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 2
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: lib/Controller/AdminApiController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of static method OCA\\NachweisCheck\\Agent\\AgentScopeChecker\:\:validateGrantRequest\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentTokenController.php
+
+		-
+			message: '#^Parameter \#1 \$requested of method OCA\\NachweisCheck\\Controller\\AgentWebhookController\:\:validateEvents\(\) expects list\<mixed\>, array\<mixed, mixed\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/AgentWebhookController.php
+
+		-
+			message: '#^Offset ''done'' on array\{entry_date\: string, minutes\: int, note\: string\} in empty\(\) does not exist\.$#'
+			identifier: empty.offset
+			count: 1
+			path: lib/Controller/ApStepApiController.php
+
+		-
+			message: '#^Offset ''sort'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ApStepApiController.php
+
+		-
+			message: '#^Offset ''text'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ApStepApiController.php
+
+		-
+			message: '#^Offset ''title'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ApStepApiController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Controller/ApStepApiController.php
+
+		-
+			message: '#^Parameter \#2 \$token of method OCA\\NachweisCheck\\Controller\\CalendarApiController\:\:feedUrl\(\) expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Controller/CalendarApiController.php
+
+		-
+			message: '#^Offset ''kind'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/DeviationApiController.php
+
+		-
+			message: '#^Offset ''reason_text'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/DeviationApiController.php
+
+		-
+			message: '#^Offset ''ref_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/DeviationApiController.php
+
+		-
+			message: '#^Offset ''scope'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/DeviationApiController.php
+
+		-
+			message: '#^Comparison operation "\<\=" between 0 and 0 is always true\.$#'
+			identifier: smallerOrEqual.alwaysTrue
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Comparison operation "\>" between \*NEVER\* and 100000 results in an error\.$#'
+			identifier: greater.invalid
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Match arm comparison between '''' and ''receive'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Match arm comparison between '''' and ''reject'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\FinanceApiController\:\:serializeClaim\(\) has parameter \$c with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\FinanceApiController\:\:serializeCofunder\(\) has parameter \$c with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\FinanceApiController\:\:serializeDrawdown\(\) has parameter \$d with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\FinanceApiController\:\:serializeRealloc\(\) has parameter \$r with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''amount_minor'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 4
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''call_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''contact'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''decided_by'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''decision'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''doc_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''external_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''from_position_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''from_year'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''name'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''payment_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''rate_bp'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''rate_minor'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''reason_text'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''received_date'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''requested_date'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''role_key'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''to_position_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''to_year'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''uid'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Offset ''valid_from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Ternary operator condition is always false\.$#'
+			identifier: ternary.alwaysFalse
+			count: 1
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Controller/FinanceApiController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/FinplanApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\FinplanApiController\:\:serializeVer\(\) has parameter \$v with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/FinplanApiController.php
+
+		-
+			message: '#^Offset ''base_version'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinplanApiController.php
+
+		-
+			message: '#^Offset ''positions'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/FinplanApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/FinplanApiController.php
+
+		-
+			message: '#^Offset ''csv'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/ImportApiController.php
+
+		-
+			message: '#^Offset ''filename'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/ImportApiController.php
+
+		-
+			message: '#^Offset ''preset'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/ImportApiController.php
+
+		-
+			message: '#^Call to function is_string\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/LicenseApiController.php
+
+		-
+			message: '#^Offset ''key'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/LicenseApiController.php
+
+		-
+			message: '#^Result of \|\| is always true\.$#'
+			identifier: booleanOr.alwaysTrue
+			count: 1
+			path: lib/Controller/LicenseApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/LicenseApiController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Offset ''ap_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Offset ''external_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Offset ''from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Offset ''splits'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Offset ''to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/MobileApiController.php
+
+		-
+			message: '#^Comparison operation "\<" between ''9999\-12\-31'' and ''0001\-01\-01'' is always false\.$#'
+			identifier: smaller.alwaysFalse
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\NachweisApiController\:\:serialize\(\) has parameter \$n with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''gegenkonto'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''kind'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''period_from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''period_to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''reason'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''supersedes_id'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Offset ''to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Parameter \#1 \$data of class OCP\\AppFramework\\Http\\DataDownloadResponse constructor expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Controller/NachweisApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\NwApiController\:\:params\(\) should return array\{entry_date\: string, minutes\: int, note\: string\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Controller/NwApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\PortalPageController\:\:render\(\) return type with generic class OCP\\AppFramework\\Http\\Template\\PublicTemplateResponse does not specify its types\: H, S$#'
+			identifier: missingType.generics
+			count: 1
+			path: lib/Controller/PortalPageController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\PortalPageController\:\:shell\(\) return type with generic class OCP\\AppFramework\\Http\\Template\\PublicTemplateResponse does not specify its types\: H, S$#'
+			identifier: missingType.generics
+			count: 1
+			path: lib/Controller/PortalPageController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\PortalPageController\:\:shellToken\(\) return type with generic class OCP\\AppFramework\\Http\\Template\\PublicTemplateResponse does not specify its types\: H, S$#'
+			identifier: missingType.generics
+			count: 1
+			path: lib/Controller/PortalPageController.php
+
+		-
+			message: '#^Match arm comparison between ''pdf'' and ''csv'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Match arm comparison between ''pdf'' and ''ods'' is always false\.$#'
+			identifier: match.alwaysFalse
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Match arm comparison between ''pdf'' and ''pdf'' is always true\.$#'
+			identifier: match.alwaysTrue
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\ProjectApiController\:\:serializeProject\(\) has parameter \$p with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''bew_start'' does not exist on array\{entry_date\: string, minutes\: int, note\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''format'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''funder_name'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''funder_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''name'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ProjectApiController.php
+
+		-
+			message: '#^Offset ''file_id'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ProjectPlanningApiController.php
+
+		-
+			message: '#^Offset ''kind'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ProjectPlanningApiController.php
+
+		-
+			message: '#^Offset ''label'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ProjectPlanningApiController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Controller/ProjectPlanningApiController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Comparison operation "\<\=" between 0 and 0 is always true\.$#'
+			identifier: smallerOrEqual.alwaysTrue
+			count: 1
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Offset ''file_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Offset ''kind'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Offset ''path'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Offset ''splits'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 3
+			path: lib/Controller/ReceiptApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\ReportApiController\:\:serializeReport\(\) has parameter \$wr with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\ReportApiController\:\:serializeTs\(\) has parameter \$ts with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''ap_id'' on array\{entry_date\: string, minutes\: int, note\: string\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''ap_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''outcome'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''period'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 2
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''reason'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''summary'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''uid'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Controller/ReportApiController.php
+
+		-
+			message: '#^Offset ''ap_id'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/TimeEntryApiController.php
+
+		-
+			message: '#^Offset ''external_ref'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/TimeEntryApiController.php
+
+		-
+			message: '#^Offset ''from'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/TimeEntryApiController.php
+
+		-
+			message: '#^Offset ''to'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/TimeEntryApiController.php
+
+		-
+			message: '#^Offset ''uid'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/TimeEntryApiController.php
+
+		-
+			message: '#^Call to function is_array\(\) with null will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Controller\\WorkPackageApiController\:\:serializeAp\(\) has parameter \$ap with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Offset ''code'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Offset ''owner_uid'' does not exist on array\{entry_date\: string, minutes\: int, note\: string\}\.$#'
+			identifier: offsetAccess.notFound
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Offset ''position_ids'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Offset ''title'' on array\{entry_date\: string, minutes\: int, note\: string\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 1
+			path: lib/Controller/WorkPackageApiController.php
+
+		-
+			message: '#^Method OCP\\DB\\QueryBuilder\\IFunctionBuilder\:\:max\(\) invoked with 2 parameters, 1 required\.$#'
+			identifier: arguments.count
+			count: 1
+			path: lib/Db/MailOutboxMapper.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Db\\ReceiptSplitMapper\:\:sumByPositions\(\) has parameter \$receiptIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Db/ReceiptSplitMapper.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Exception\\NwException\:\:__construct\(\) has parameter \$fieldParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Exception/NwException.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Exception\\NwException\:\:__construct\(\) has parameter \$fields with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Exception/NwException.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Exception\\NwException\:\:__construct\(\) has parameter \$messageParams with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Exception/NwException.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Exception\\NwException\:\:getMessageParams\(\) should return list\<float\|int\|string\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Exception/NwException.php
+
+		-
+			message: '#^Constant OCA\\NachweisCheck\\Middleware\\AgentAuthMiddleware\:\:AGENT_PREFIX is unused\.$#'
+			identifier: classConstant.unused
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Middleware\\AgentAuthMiddleware\:\:assertNoUnknownParams\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Middleware\\AgentAuthMiddleware\:\:writeAudit\(\) has parameter \$tool with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Middleware/AgentAuthMiddleware.php
+
+		-
+			message: '#^Parameter \#1 \$text of method OCP\\IL10N\:\:t\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Middleware/ApiExceptionMiddleware.php
+
+		-
+			message: '#^Call to method getInner\(\) on an unknown class OC\\DB\\ConnectionAdapter\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Call to method getWrappedSchema\(\) on an unknown class OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Class OC\\DB\\ConnectionAdapter not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Instantiated class OC\\DB\\SchemaWrapper not found\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Repair\\EnsureAgentTables\:\:createSchemaWrapper\(\) has invalid return type OC\\DB\\SchemaWrapper\.$#'
+			identifier: class.notFound
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Parameter \#1 \$schema of static method OCA\\NachweisCheck\\Migration\\AgentTablesSchema\:\:apply\(\) expects OCP\\DB\\ISchemaWrapper, OC\\DB\\SchemaWrapper given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Repair/EnsureAgentTables.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AccessDoorService\:\:saveConfig\(\) has parameter \$admins with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccessDoorService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AccessDoorService\:\:saveConfig\(\) has parameter \$groups with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccessDoorService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AccessDoorService\:\:saveConfig\(\) has parameter \$users with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AccessDoorService.php
+
+		-
+			message: '#^Parameter \#3 \$value of method OCP\\IAppConfig\:\:setValueString\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/AccessDoorService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AuditService\:\:record\(\) has parameter \$after with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AuditService\:\:record\(\) has parameter \$before with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\AuditEvent\:\:setAfterJson\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\AuditEvent\:\:setBeforeJson\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AuditService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\AuditorService\:\:grant\(\) has parameter \$scope with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/AuditorService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\AuditorGrant\:\:setScopeJson\(\) expects string\|null, string\|false\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/AuditorService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\CsvImportService\:\:closeBatch\(\) has parameter \$errors with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\CsvImportService\:\:importTimes\(\) should return array\{batch_id\: int, rows_ok\: int, rows_failed\: int, errors\: list\<array\{row\: int, error\: string\}\>\} but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\CsvImportService\:\:mapReceiptRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\CsvImportService\:\:mapTimeRow\(\) has parameter \$row with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fclose expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fgetcsv expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fgets expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function fwrite expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#1 \$stream of function rewind expects resource, resource\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#2 \$data of function fwrite expects string, string\|null given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 2
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Ternary operator condition is always true\.$#'
+			identifier: ternary.alwaysTrue
+			count: 1
+			path: lib/Service/CsvImportService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\DrawdownService\:\:forecast\(\) should return array\{received_minor\: int, used_minor\: int, cash_minor\: int, pending_drawdowns_minor\: int, budget_total_minor\: int, elapsed_months\: int, remaining_months\: int, burn_rate_minor\: int\|null, \.\.\.\} but returns array\{received_minor\: \(float\|int\), used_minor\: int, cash_minor\: \(float\|int\), pending_drawdowns_minor\: int, budget_total_minor\: int, elapsed_months\: int\<0, max\>, remaining_months\: int\<0, max\>, burn_rate_minor\: int\|null, \.\.\.\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/DrawdownService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ExportPackageBuilder\:\:sections\(\) should return array\<string, string\> but returns array\<string, string\|false\>\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/ExportPackageBuilder.php
+
+		-
+			message: '#^Comparison operation "\<\=" between \*NEVER\* and 0 results in an error\.$#'
+			identifier: smallerOrEqual.invalid
+			count: 1
+			path: lib/Service/FinplanService.php
+
+		-
+			message: '#^Offset ''cofunder_id'' on array\{code\: string, title\: string, kind\: string, budget_minor\: int\} in isset\(\) does not exist\.$#'
+			identifier: isset.offset
+			count: 1
+			path: lib/Service/FinplanService.php
+
+		-
+			message: '#^Offset ''cofunder_id'' on array\{code\: string, title\: string, kind\: string, budget_minor\: int\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Service/FinplanService.php
+
+		-
+			message: '#^Result of && is always false\.$#'
+			identifier: booleanAnd.alwaysFalse
+			count: 1
+			path: lib/Service/FinplanService.php
+
+		-
+			message: '#^Strict comparison using \!\=\= between null and null will always evaluate to false\.$#'
+			identifier: notIdentical.alwaysFalse
+			count: 1
+			path: lib/Service/FinplanService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\MailOutboxService\:\:enqueue\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MailOutboxService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\MailOutboxService\:\:send\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MailOutboxService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\MailRenderer\:\:render\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/MailRenderer.php
+
+		-
+			message: '#^Parameter \#1 \$receipts of static method OCA\\NachweisCheck\\Support\\GapCollector\:\:collect\(\) expects list\<array\<string, mixed\>\>, array\<array\{id\: mixed, vendor\: mixed, file_id\: mixed, invoice_no\: mixed, payment_date\: mixed\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NachweisService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\Nachweis\:\:setPayloadJson\(\) expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NachweisService.php
+
+		-
+			message: '#^Parameter \#2 \$timeEntries of static method OCA\\NachweisCheck\\Support\\GapCollector\:\:collect\(\) expects list\<array\<string, mixed\>\>, array\<array\{id\: mixed, uid\: mixed, entry_date\: mixed, rate_minor\: mixed, amount_minor\: mixed\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/NachweisService.php
+
+		-
+			message: '#^Match expression does not handle remaining value\: string$#'
+			identifier: match.unhandled
+			count: 1
+			path: lib/Service/ProjectDescriptionService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ProjectService\:\:updateSettings\(\) has parameter \$in with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#2 \$colIds of method OCA\\NachweisCheck\\Service\\ProjectService\:\:countInAny\(\) expects array\<string, list\<int\>\>, array\{ap_id\: list\<int\>, position_id\: array\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#2 \$colIds of method OCA\\NachweisCheck\\Service\\ProjectService\:\:countInAny\(\) expects array\<string, list\<int\>\>, array\{receipt_id\: list\<int\>, position_id\: array, ap_id\: list\<int\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#2 \$colIds of method OCA\\NachweisCheck\\Service\\ProjectService\:\:deleteInAny\(\) expects array\<string, list\<int\>\>, array\{ap_id\: list\<int\>, position_id\: array\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Parameter \#2 \$colIds of method OCA\\NachweisCheck\\Service\\ProjectService\:\:deleteInAny\(\) expects array\<string, list\<int\>\>, array\{receipt_id\: list\<int\>, position_id\: array, ap_id\: list\<int\>\} given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ProjectService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\RateService\:\:history\(\) should return list\<OCA\\NachweisCheck\\Db\\RateHistory\> but returns array\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Service/RateService.php
+
+		-
+			message: '#^Parameter \#1 \$receipts of static method OCA\\NachweisCheck\\Support\\GapCollector\:\:collect\(\) expects list\<array\<string, mixed\>\>, array\<array\{id\: mixed, vendor\: mixed, file_id\: mixed, invoice_no\: mixed, payment_date\: mixed\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ReadinessService.php
+
+		-
+			message: '#^Parameter \#2 \$timeEntries of static method OCA\\NachweisCheck\\Support\\GapCollector\:\:collect\(\) expects list\<array\<string, mixed\>\>, array\<array\{id\: mixed, uid\: mixed, entry_date\: mixed, rate_minor\: mixed, amount_minor\: mixed\}\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ReadinessService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ReceiptService\:\:assertPositionsInActivePlan\(\) has parameter \$splits with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReceiptService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ReceiptService\:\:replaceSplits\(\) has parameter \$splits with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReceiptService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ReceiptService\:\:update\(\) has parameter \$in with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReceiptService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\ReceiptService\:\:writeSplits\(\) has parameter \$splits with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/ReceiptService.php
+
+		-
+			message: '#^Parameter \#2 \$splits of static method OCA\\NachweisCheck\\Support\\SplitValidator\:\:validate\(\) expects list\<array\{position_id\: mixed, amount_minor\: mixed, ap_id\?\: mixed\}\>, array given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/ReceiptService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\TemplateService\:\:installPack\(\) has parameter \$ruleFlags with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\TemplateService\:\:installPack\(\) has parameter \$skeleton with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\Template\:\:setRuleFlags\(\) expects string\|null, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Parameter \#1 \$v of method OCA\\NachweisCheck\\Db\\Template\:\:setSkeleton\(\) expects string\|null, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Service/TemplateService.php
+
+		-
+			message: '#^Call to function in_array\(\) with arguments string, array\{\} and true will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Empty array passed to foreach\.$#'
+			identifier: foreach.emptyArray
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\UpgradeBackupService\:\:copyFolderTree\(\) is unused\.$#'
+			identifier: method.unused
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\UpgradeBackupService\:\:restoreAppDataFolders\(\) returns void but does not have any side effects\.$#'
+			identifier: void.pure
+			count: 1
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Unreachable statement \- code above always terminates\.$#'
+			identifier: deadCode.unreachable
+			count: 2
+			path: lib/Service/UpgradeBackupService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Service\\WorkPackageService\:\:setPositions\(\) has parameter \$positionIds with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Service/WorkPackageService.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Support\\Chrome\:\:route\(\) has parameter \$params with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/Chrome.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Support\\Chrome\:\:sectionLabel\(\) has parameter \$l10n with no type specified\.$#'
+			identifier: missingType.parameter
+			count: 1
+			path: lib/Support/Chrome.php
+
+		-
+			message: '#^Offset ''state'' on array\{id\: int, name\: string, caps\: array\<string, bool\>\} on left side of \?\? does not exist\.$#'
+			identifier: nullCoalesce.offset
+			count: 1
+			path: lib/Support/Chrome.php
+
+		-
+			message: '#^Parameter \#1 \$routeName of method OCP\\IURLGenerator\:\:linkToRoute\(\) expects non\-empty\-string, string given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Support/Chrome.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Support\\ERechnungParser\:\:parse\(\) should return array\{ok\: bool, reason\?\: string, draft\?\: array\{vendor\: string, invoice_no\: string, invoice_date\: string, payment_date\: string\|null, net_minor\: int, tax_minor\: int, total_minor\: int, currency\: string\}\} but returns array\{ok\: bool, reason\?\: string, draft\?\: array\}\.$#'
+			identifier: return.type
+			count: 1
+			path: lib/Support/ERechnungParser.php
+
+		-
+			message: '#^Method OCA\\NachweisCheck\\Support\\ManifestHasher\:\:hash\(\) has parameter \$payload with no value type specified in iterable type array\.$#'
+			identifier: missingType.iterableValue
+			count: 1
+			path: lib/Support/ManifestHasher.php
+
+		-
+			message: '#^Parameter \#2 \$data of function hash expects string, string\|false given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Support/ManifestHasher.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string, strong\?\: bool\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 2
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{label\: string, value\: string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<array\{string, string\}\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<float\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<list\<string\>\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$array \(list\<string\>\) of array_values is already a list, call has no effect\.$#'
+			identifier: arrayValues.list
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Parameter \#1 \$pageContents of static method OCA\\NachweisCheck\\Support\\SimplePdfBuilder\:\:assemble\(\) expects list\<string\>, non\-empty\-array\<int\<0, max\>, string\> given\.$#'
+			identifier: argument.type
+			count: 1
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Right side of && is always true\.$#'
+			identifier: booleanAnd.rightAlwaysTrue
+			count: 2
+			path: lib/Support/SimplePdfBuilder.php
+
+		-
+			message: '#^Call to function is_string\(\) with int will always evaluate to false\.$#'
+			identifier: function.impossibleType
+			count: 1
+			path: lib/Support/SplitValidator.php
