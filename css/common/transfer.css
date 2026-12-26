@@ -4,6 +4,7 @@
    self-contained even in apps whose own CSS names them differently. */
 .nw-section__header { margin: 0 0 var(--nw-space-4, 16px); }
 .nw-section__sub { color: var(--color-text-maxcontrast, #6b6b6b); margin: var(--nw-space-1, 4px) 0 0; }
+.nw-callout .nw-section__sub { color: var(--nw-muted-on-tint, color-mix(in srgb, var(--color-text-maxcontrast) 55%, var(--color-main-text))); }
 .nw-form-row { margin: 0 0 var(--nw-space-4, 16px); }
 /* The transfer forms are wrap-flex containers at ≥1024 and column stacks
    below (.nw-form is app css). Direct children are flex items — and a
