@@ -153,6 +153,7 @@ class MailOutboxService
 		$message->setTo([$to => $to]);
 		$message->setSubject(str_replace(["\r", "\n"], ' ', $mail['subject']));
 		$message->setPlainBody($mail['text']);
+		// outbound-mail-guard:ok — durable outbox; enqueue bounded by MAX_PENDING + per-project daily cap, sends only claimed pending rows
 		$this->mailer->send($message);
 	}
 
