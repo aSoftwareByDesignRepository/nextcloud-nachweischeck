@@ -36,11 +36,11 @@ final class UpgradeBackupIntegrationTest extends TestCase
 
 	public function testCreateListAndRestoreRoundTrip(): void
 	{
-		if (!$this->db->tableExists('nw_ap_position')) {
+		if (!$this->db->tableExists('nw_agent_audit')) {
 			self::markTestSkipped('NachweisCheck tables not present in this instance.');
 		}
 
-		$before = $this->countRows('nw_ap_position');
+		$before = $this->countRows('nw_agent_audit');
 
 		$result = $this->backupService->createSnapshot('integration-test');
 		$snapshotId = $result['id'];
@@ -53,12 +53,12 @@ final class UpgradeBackupIntegrationTest extends TestCase
 		self::assertContains($snapshotId, $ids, 'listSnapshots must find the snapshot just created');
 
 		$this->db->getQueryBuilder()
-			->delete('nw_ap_position')
+			->delete('nw_agent_audit')
 			->executeStatement();
-		self::assertSame(0, $this->countRows('nw_ap_position'));
+		self::assertSame(0, $this->countRows('nw_agent_audit'));
 
 		$this->backupService->restoreSnapshot($snapshotId, false);
-		self::assertSame($before, $this->countRows('nw_ap_position'));
+		self::assertSame($before, $this->countRows('nw_agent_audit'));
 	}
 
 	public function testRestoreRejectsInvalidSnapshotId(): void

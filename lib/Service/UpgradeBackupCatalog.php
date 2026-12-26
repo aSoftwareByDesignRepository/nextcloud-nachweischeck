@@ -36,6 +36,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const BACKUP_TABLES = [
+		'nw_agent_audit',
+		'nw_agent_tokens',
+		'nw_agent_webhooks',
 		'nw_ap_position',
 		'nw_apstep',
 		'nw_audit_event',
@@ -75,6 +78,9 @@ final class UpgradeBackupCatalog
 
 	/** @var list<string> */
 	public const RESTORE_TABLE_ORDER = [
+		'nw_agent_audit',
+		'nw_agent_tokens',
+		'nw_agent_webhooks',
 		'nw_ap_position',
 		'nw_apstep',
 		'nw_audit_event',
