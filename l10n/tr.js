@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "Uygulama başlayınca kullanılabilir",
 	"awaiting review" : "inceleme bekliyor",
 	"Back to draft" : "Taslağa dön",
-	"Back to Nextcloud" : "Nextcloud'a dön",
+	"Back to %s" : "%s'a dön",
 	"Background" : "Arka plan",
 	"bescheid" : "Hibe kararı",
 	"Blocker" : "Engelleyici",

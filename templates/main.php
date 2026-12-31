@@ -6,6 +6,8 @@
 use OCA\NachweisCheck\Service\IconCatalog;
 
 if (($_['appAllowed'] ?? false) === false) {
+	$instanceName = trim((string)($_['instanceName'] ?? '')) !== '' ? (string)$_['instanceName'] : 'Nextcloud';
+	$homeLabel = (string)($_['homeLabel'] ?? $l->t('Back to %s', [$instanceName]));
 	// Access door: minimal shell + alert + one recovery CTA (Bachus
 	// no-dead-ends). Deliberately NOT the full page-start chrome — a nav
 	// sidebar of links the door refuses is a dead end, and the duplicated
@@ -22,7 +24,7 @@ if (($_['appAllowed'] ?? false) === false) {
 				<p class="nw-denied__text"><?php p($l->t('Your account is not allowed to use NachweisCheck. Ask an administrator to grant access.')); ?></p>
 				<p class="nw-denied__hint"><?php p($l->t('If you believe this is a mistake, contact your Nextcloud administrator.')); ?></p>
 				<a class="nw-btn nw-btn--primary" href="<?php p((string)($_['homeUrl'] ?? '/')); ?>">
-					<?php p($l->t('Back to Nextcloud')); ?>
+					<?php p($homeLabel); ?>
 				</a>
 			</main>
 		</div>

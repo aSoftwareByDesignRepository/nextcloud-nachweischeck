@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "Disponible dès le début de la mise en œuvre",
 	"awaiting review" : "en attente de relecture",
 	"Back to draft" : "Retour au brouillon",
-	"Back to Nextcloud" : "Retour à Nextcloud",
+	"Back to %s" : "Retour à %s",
 	"Background" : "Contexte",
 	"bescheid" : "Décision de subvention",
 	"Blocker" : "Blocage",

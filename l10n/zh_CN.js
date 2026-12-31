@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "实施开始后可用",
 	"awaiting review" : "等待审核",
 	"Back to draft" : "返回草稿",
-	"Back to Nextcloud" : "返回 Nextcloud",
+	"Back to %s" : "返回 %s",
 	"Background" : "背景",
 	"bescheid" : "资助决定",
 	"Blocker" : "阻碍项",

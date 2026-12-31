@@ -29,6 +29,7 @@ if (!class_exists(\horstoeko\zugferd\ZugferdDocumentReader::class, false) && is_
 }
 unset($nwAutoload);
 use OCA\NachweisCheck\Service\AccessDoorService;
+use OCA\NachweisCheck\Service\InstanceBrandService;
 use OCA\NachweisCheck\Service\UpgradeBackupService;
 use OCA\NachweisCheck\Support\NavGate;
 use OCA\NachweisCheck\Repair\BackupBeforeUpdate;
@@ -61,6 +62,9 @@ class Application extends App implements IBootstrap
 	{
 		$context->registerService(VerifyDeployedTree::class, function ($c): VerifyDeployedTree {
 			return new VerifyDeployedTree();
+		});
+		$context->registerService(InstanceBrandService::class, function ($c): InstanceBrandService {
+			return new InstanceBrandService($c->get(\OCP\IConfig::class));
 		});
 		// Registered FIRST: dispatcher consults afterException middlewares in
 		// reverse order, so this is the last-chance JSON envelope.
