@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "Tillgänglig när genomförandet börjar",
 	"awaiting review" : "väntar på granskning",
 	"Back to draft" : "Tillbaka till utkast",
-	"Back to Nextcloud" : "Tillbaka till Nextcloud",
+	"Back to %s" : "Tillbaka till %s",
 	"Background" : "Bakgrund",
 	"bescheid" : "Bidragsbeslut",
 	"Blocker" : "Blockering",

@@ -11,6 +11,7 @@ namespace OCA\NachweisCheck\Controller;
 use OCA\NachweisCheck\ConfigTransfer\TransferReceiptStore;
 use OCA\NachweisCheck\Db\ProjectMapper;
 use OCA\NachweisCheck\Service\AccessDoorService;
+use OCA\NachweisCheck\Service\InstanceBrandService;
 use OCA\NachweisCheck\Service\LicenseService;
 use OCA\NachweisCheck\Service\PermissionService;
 use OCA\NachweisCheck\Support\AssetRegistrar;
@@ -49,8 +50,14 @@ class PageController extends Controller
 		private readonly IGroupManager $groupManager,
 		private readonly \OCP\IUserManager $userManager,
 		private readonly \OCA\NachweisCheck\Agent\AgentSettingsPayload $agentSettings,
+		private readonly ?InstanceBrandService $instanceBrand = null,
 	) {
 		parent::__construct($appName, $request);
+	}
+
+	private function brandName(): string
+	{
+		return $this->instanceBrand?->name() ?? InstanceBrandService::FALLBACK_NAME;
 	}
 
 	#[NoAdminRequired]
@@ -64,6 +71,8 @@ class PageController extends Controller
 			$resp = new TemplateResponse('nachweischeck', 'main', [
 				'appAllowed' => false,
 				'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+				'homeLabel' => $this->l10n->t('Back to %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			]);
 			$resp->setStatus(Http::STATUS_FORBIDDEN);
 			return $resp;
@@ -131,6 +140,8 @@ class PageController extends Controller
 			$resp = new TemplateResponse('nachweischeck', 'main', [
 				'appAllowed' => false,
 				'homeUrl' => $this->urlGenerator->linkToDefaultPageUrl(),
+				'homeLabel' => $this->l10n->t('Back to %s', [$this->brandName()]),
+				'instanceName' => $this->brandName(),
 			]);
 			$resp->setStatus(Http::STATUS_FORBIDDEN);
 			return $resp;

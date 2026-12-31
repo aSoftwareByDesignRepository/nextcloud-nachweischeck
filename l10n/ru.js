@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "Доступно после начала реализации",
 	"awaiting review" : "ожидает проверки",
 	"Back to draft" : "Назад к черновику",
-	"Back to Nextcloud" : "Назад в Nextcloud",
+	"Back to %s" : "Назад в %s",
 	"Background" : "Исходная ситуация",
 	"bescheid" : "Решение о гранте",
 	"Blocker" : "Блокер",

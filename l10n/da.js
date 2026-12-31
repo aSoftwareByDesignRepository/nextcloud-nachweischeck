@@ -150,7 +150,7 @@ OC.L10N.register(
 	"Available once implementation starts" : "Tilgængelig, når iværksættelsen begynder",
 	"awaiting review" : "afventer gennemgang",
 	"Back to draft" : "Tilbage til kladde",
-	"Back to Nextcloud" : "Tilbage til Nextcloud",
+	"Back to %s" : "Tilbage til %s",
 	"Background" : "Baggrund",
 	"bescheid" : "Bevillingsafgørelse",
 	"Blocker" : "Blokering",
